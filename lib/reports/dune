@@ -1,0 +1,20 @@
+; Documents rather than code: review packets, docs, diagrams, certificates and
+; assurance reports, diff and question reports, locks, the harden worklist and
+; published contracts
+
+(library
+ (name reports)
+ (libraries
+  ears
+  smt
+  lint
+  diff
+  migrate
+  model
+  traces
+  validate
+  spec_equiv
+  codegen
+  system
+  yojson
+  unix))

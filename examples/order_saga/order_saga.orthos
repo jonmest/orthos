@@ -1,0 +1,307 @@
+// Real-World Distributed E-Commerce Order & Fulfillment Saga
+// Coordinates fraud screening, multi-SKU warehouse inventory reservation,
+// payment capture, carrier shipment sub-machines, compensation on failure,
+// and post-delivery returns/refunds.
+
+import "./shipment.orthos" as Shipment
+
+domain OrderSaga {
+  // Amounts are never negative, and the three kinds of ids never mix: a
+  // SKU passed where a shipment id is expected is a type error.
+  type Cents = Int in 0..
+  type CustomerId = String
+  type Sku = String
+  type ShipmentId = String
+  entity Order {
+    customer_id: CustomerId,
+    subtotal_cents: Cents,
+    tax_cents: Cents,
+    discount_cents: Cents,
+    reserved_skus: Set<Sku>,
+    shipments: Map<ShipmentId, Shipment>,
+    fraud_score: Int,
+    fraud_cleared: Bool,
+    inventory_reserved: Bool,
+    payment_captured: Bool,
+    capture_refunded: Bool,
+    compensation_steps: Int
+  }
+  states {
+    Draft,
+    FraudReview,
+    ReservingInventory,
+    ChargingPayment,
+    AwaitingShipment,
+    InTransit,
+    Delivered,
+    Compensating,
+    Cancelled,
+    Refunded
+  }
+  initial Draft where customer_id == "" and subtotal_cents == 0 and tax_cents == 0
+    and discount_cents == 0 and fraud_score == 0 and compensation_steps == 0
+    and not fraud_cleared and not inventory_reserved and not payment_captured
+    and not capture_refunded
+  terminal Cancelled, Refunded
+  events {
+    SubmitOrder(cust_id: CustomerId, subtotal: Cents, tax: Cents, discount: Cents),
+    FraudPassed(score: Int),
+    FraudRejected(score: Int),
+    ReserveSku(sku: Sku) at-least-once,
+    InventoryConfirmed at-least-once,
+    InventoryOutOfStock at-least-once,
+    PaymentCaptured at-least-once,
+    PaymentDeclined(reason: String) at-least-once,
+    CompensationCompleted at-least-once,
+    CarrierPickedUp(shipment_id: ShipmentId) at-least-once,
+    CarrierDelivered(shipment_id: ShipmentId) at-least-once,
+    RequestRefund(reason: String)
+  }
+  commands {
+    ChargeCard(customer_id: CustomerId, subtotal_cents: Cents) replies PaymentCaptured | PaymentDeclined,
+    DispatchCarrier(shipment_id: ShipmentId),
+    IssueRefund(customer_id: CustomerId, subtotal_cents: Cents),
+    RunFraudCheck(cust_id: CustomerId, subtotal: Cents) replies FraudPassed | FraudRejected,
+    ReserveWarehouseStock(customer_id: CustomerId) replies InventoryConfirmed | InventoryOutOfStock
+      acquires stock,
+    NotifyOrderRejected(customer_id: CustomerId, score: Int),
+    LockSkuInventory(sku: Sku) acquires sku_lock,
+    ReleaseSkuLocks(skus: Set<Sku>) releases all sku_lock,
+    NotifyOutOfStock(customer_id: CustomerId),
+    CreateShipmentLabel(customer_id: CustomerId) releases stock and all sku_lock,
+    ReleaseWarehouseStock(customer_id: CustomerId) replies CompensationCompleted releases stock,
+    NotifyPaymentFailed(customer_id: CustomerId, reason: String),
+    RecordOrderCancelled(customer_id: CustomerId),
+    SendTrackingEmail(customer_id: CustomerId, shipment_id: ShipmentId),
+    SendDeliveryConfirmation(customer_id: CustomerId, shipment_id: ShipmentId),
+    ScheduleReturnPickup(customer_id: CustomerId, reason: String)
+  }
+}
+
+// --- Financial & Risk Invariants ---
+
+[ORD-01] Every Order shall have
+         discount_cents <= subtotal_cents
+         and fraud_score >= 0 and fraud_score <= 100
+         and compensation_steps >= 0.
+
+// --- Saga Stage Prerequisites ---
+
+[ORD-37] While in Draft, Order shall have compensation_steps == 0.
+
+[ORD-02] While in FraudReview, Order shall have
+         customer_id != "" and subtotal_cents > 0
+         and (not inventory_reserved) and (not payment_captured)
+         and compensation_steps == 0.
+
+[ORD-03] While in ReservingInventory, Order shall have
+         customer_id != "" and subtotal_cents > 0
+         and fraud_cleared and fraud_score < 80
+         and (not payment_captured) and compensation_steps == 0.
+
+[ORD-04] While in ChargingPayment, Order shall have
+         customer_id != "" and subtotal_cents > 0
+         and fraud_cleared and fraud_score < 80
+         and inventory_reserved and (not payment_captured).
+
+[ORD-05] While in AwaitingShipment, Order shall have
+         customer_id != "" and subtotal_cents > 0
+         and fraud_cleared and fraud_score < 80
+         and inventory_reserved and payment_captured.
+
+[ORD-06] While in InTransit, Order shall have
+         customer_id != "" and subtotal_cents > 0
+         and fraud_cleared and fraud_score < 80
+         and inventory_reserved and payment_captured.
+
+[ORD-07] While in Delivered, Order shall have
+         customer_id != "" and subtotal_cents > 0
+         and fraud_cleared and fraud_score < 80
+         and inventory_reserved and payment_captured.
+
+[ORD-08] While in Compensating, Order shall have
+         inventory_reserved and (not payment_captured) and compensation_steps == 1.
+
+[ORD-09] While in Cancelled, Order shall have
+         (not inventory_reserved) and (not payment_captured) and compensation_steps == 0.
+
+[ORD-10] While in Refunded, Order shall have not payment_captured.
+// --- Forbidden Side-Effect Boundaries ---
+
+[ORD-11] While in Draft, an Order shall not emit ChargeCard, DispatchCarrier, IssueRefund.
+[ORD-12] While in FraudReview, an Order shall not emit ChargeCard, DispatchCarrier, IssueRefund.
+[ORD-13] While in ReservingInventory, an Order shall not emit DispatchCarrier, IssueRefund.
+[ORD-14] While in ChargingPayment, an Order shall not emit DispatchCarrier.
+[ORD-15] While in Compensating, an Order shall not emit ChargeCard, DispatchCarrier.
+[ORD-16] While in Cancelled, an Order shall not emit ChargeCard, DispatchCarrier, IssueRefund.
+
+// --- Order of Steps ---
+
+// Goods ship, and money goes back, only once the payment was captured.
+[ORD-45] The system shall emit DispatchCarrier only after PaymentCaptured.
+[ORD-46] The system shall emit IssueRefund only after PaymentCaptured.
+// A declined order never ships, even when a capture arrives late.
+[ORD-47] After PaymentDeclined, the system shall never emit DispatchCarrier.
+
+// --- Saga Transitions ---
+
+[ORD-17] When SubmitOrder(cust_id: CustomerId, subtotal: Cents, tax: Cents, discount: Cents) occurs,
+         if status == Draft and cust_id != "" and subtotal > 0
+            and discount <= subtotal
+            and (not inventory_reserved) and (not payment_captured),
+         the system shall transition to FraudReview
+         and set customer_id = cust_id, subtotal_cents = subtotal,
+                 tax_cents = tax, discount_cents = discount,
+                 fraud_cleared = false
+         and emit RunFraudCheck(cust_id, subtotal).
+
+[ORD-18] When FraudPassed(score: Int) occurs,
+         if status == FraudReview and score >= 0 and score < 80,
+         the system shall transition to ReservingInventory
+         and set fraud_score = score, fraud_cleared = true
+         and emit ReserveWarehouseStock(customer_id).
+
+[ORD-19] When FraudRejected(score: Int) occurs,
+         if status == FraudReview and score >= 80 and score <= 100
+            and compensation_steps == 0,
+         the system shall transition to Cancelled
+         and set fraud_score = score, fraud_cleared = false
+         and emit NotifyOrderRejected(customer_id, score).
+
+[ORD-20] When ReserveSku(sku: Sku) occurs,
+         if status == ReservingInventory and sku != "" and not (sku in reserved_skus),
+         the system shall stay in ReservingInventory
+         and set reserved_skus = add(reserved_skus, sku)
+         and emit LockSkuInventory(sku).
+
+[ORD-21] When InventoryConfirmed() occurs,
+         if status == ReservingInventory,
+         the system shall transition to ChargingPayment
+         and set inventory_reserved = true
+         and emit ChargeCard(customer_id, subtotal_cents).
+
+// Out of stock cancels at once: whatever the warehouse and the SKU locks
+// hold is given back without waiting for the release to complete.
+[ORD-22] When InventoryOutOfStock() occurs,
+         if status == ReservingInventory and compensation_steps == 0,
+         the system shall transition to Cancelled
+         and set inventory_reserved = false
+         and emit ReleaseWarehouseStock(customer_id), ReleaseSkuLocks(reserved_skus),
+                  NotifyOutOfStock(customer_id).
+
+[ORD-23] When PaymentCaptured() occurs,
+         if status == ChargingPayment,
+         the system shall transition to AwaitingShipment
+         and set payment_captured = true
+         and emit CreateShipmentLabel(customer_id).
+
+// Every decline compensates, with or without a reason: a declined payment
+// that is rejected would leave the order waiting for a reply that has come.
+[ORD-24] When PaymentDeclined(reason: String) occurs,
+         if status == ChargingPayment,
+         the system shall transition to Compensating
+         and set compensation_steps = 1
+         and emit ReleaseWarehouseStock(customer_id), ReleaseSkuLocks(reserved_skus),
+                  NotifyPaymentFailed(customer_id, reason).
+
+[ORD-25] When CompensationCompleted() occurs,
+         if status == Compensating and compensation_steps == 1,
+         the system shall transition to Cancelled
+         and set inventory_reserved = false, compensation_steps = 0
+         and emit RecordOrderCancelled(customer_id).
+
+// The order creates the shipment in its initial state; the shipment then
+// advances through its own events. A parent cannot force a child into a
+// state whose invariants constrain the child's own data.
+[ORD-26] When CarrierPickedUp(shipment_id: ShipmentId) occurs,
+         if status == AwaitingShipment and shipment_id != "",
+         the system shall transition to InTransit
+         and set shipments = set_status(shipments, shipment_id, Shipment::PendingLabel)
+         and emit DispatchCarrier(shipment_id), SendTrackingEmail(customer_id, shipment_id).
+
+[ORD-27] When CarrierDelivered(shipment_id: ShipmentId) occurs,
+         if status == InTransit and shipment_id in shipments,
+         the system shall transition to Delivered
+         and emit SendDeliveryConfirmation(customer_id, shipment_id).
+
+[ORD-28] When RequestRefund(reason: String) occurs,
+         if status == Delivered and reason != "",
+         the system shall transition to Refunded
+         and set payment_captured = false
+         and emit IssueRefund(customer_id, subtotal_cents), ScheduleReturnPickup(customer_id, reason).
+
+// --- Inconsistent fraud verdicts ---
+// A fraud verdict is the reply the order waits for in FraudReview, so it is
+// never rejected. A verdict whose score contradicts it fails closed: the
+// order is cancelled.
+
+[ORD-30] When FraudPassed(score: Int) occurs,
+         if status == FraudReview and (score < 0 or score >= 80),
+         the system shall transition to Cancelled
+         and set fraud_cleared = false
+         and emit NotifyOrderRejected(customer_id, score).
+
+[ORD-31] When FraudRejected(score: Int) occurs,
+         if status == FraudReview and (score < 80 or score > 100),
+         the system shall transition to Cancelled
+         and set fraud_cleared = false
+         and emit NotifyOrderRejected(customer_id, score).
+
+// --- Rejected Inputs ---
+
+[ORD-29] When SubmitOrder(cust_id: CustomerId, subtotal: Cents, tax: Cents, discount: Cents) occurs,
+         if status == Draft
+            and (cust_id == "" or subtotal <= 0 or discount > subtotal),
+         the system shall reject with "an order needs a customer, a positive subtotal, and a discount no larger than the subtotal".
+
+[ORD-32] When ReserveSku(sku: Sku) occurs,
+         if status == ReservingInventory and sku == "",
+         the system shall reject with "a SKU must not be empty".
+
+[ORD-38] When ReserveSku(sku: Sku) occurs,
+         if status == ReservingInventory and sku != "" and sku in reserved_skus,
+         the system shall ignore because "the SKU is already locked: a redelivered reservation".
+
+[ORD-39] When CompensationCompleted() occurs,
+         if status == Cancelled,
+         the system shall ignore because "an order cancelled for lack of stock does not wait for the release to complete".
+
+// --- Late replies ---
+// Stock and payment replies come as webhooks, which can arrive late and in
+// either order: each rule below says what a reply does after its sibling.
+
+[ORD-40] When InventoryOutOfStock() occurs,
+         if status == ChargingPayment,
+         the system shall ignore because "the warehouse confirmed the stock: an out-of-stock report after the confirmation is stale".
+
+[ORD-41] When InventoryConfirmed() occurs,
+         if status == Cancelled,
+         the system shall ignore because "the order was cancelled for lack of stock and has released what it reserved".
+
+[ORD-42] When PaymentDeclined(reason: String) occurs,
+         if status == AwaitingShipment,
+         the system shall ignore because "the payment was captured: a decline after the capture is stale".
+
+// A capture after a decline took the customer's money for an order that
+// is being cancelled: refund it, once.
+[ORD-43] When PaymentCaptured() occurs,
+         if status == Compensating and not capture_refunded,
+         the system shall stay
+         and set capture_refunded = true
+         and emit IssueRefund(customer_id, subtotal_cents).
+
+[ORD-44] When PaymentCaptured() occurs,
+         if status == Compensating and capture_refunded,
+         the system shall ignore because "the late capture is refunded already: a redelivered capture".
+
+[ORD-34] When CarrierPickedUp(shipment_id: ShipmentId) occurs,
+         if status == AwaitingShipment and shipment_id == "",
+         the system shall reject with "a pickup must name the shipment".
+
+[ORD-35] When CarrierDelivered(shipment_id: ShipmentId) occurs,
+         if status == InTransit and not (shipment_id in shipments),
+         the system shall reject with "only a shipment that was picked up can be delivered".
+
+[ORD-36] When RequestRefund(reason: String) occurs,
+         if status == Delivered and reason == "",
+         the system shall reject with "a refund request must give a reason".

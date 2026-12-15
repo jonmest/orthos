@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orthos: check state machines and generate code from them</title>
+<meta name="claude:search" content="Website for Orthos, a command-line tool that checks state machine specs (payments, orders, sign-up flows, UI wizards, jobs) and generates TypeScript, Rust, or OCaml code that runs on a server or in a browser. Styled as a plain academic home page: one serif column of prose, code blocks and a table. Follows one refund rule from the bug lint finds, through its fix, code generation, spec diffs, and limits. Also: landing page, state machine checker, spec linter.">
+<meta name="description" content="Orthos checks the states, events, and rules of anything with a lifecycle, written in a short .orthos spec file, shows the event sequences that break them, and generates TypeScript, Rust, or OCaml code.">
+<script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
+<style>
+:root{color-scheme:light;--bg:#fffff8;--ink:#111;--soft:#555;--rule:#999;--line:#ccc;--box:#bbb;--pre:#fff;--link:#00e;--visited:#551a8b;--mark:#ffef9f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1a1916;--ink:#e8e3d8;--soft:#a8a296;--rule:#5c574d;--line:#3a3731;--box:#45413a;--pre:#22211d;--link:#9fc3ff;--visited:#d0a8ff;--mark:#5a4a14}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1a1916;--ink:#e8e3d8;--soft:#a8a296;--rule:#5c574d;--line:#3a3731;--box:#45413a;--pre:#22211d;--link:#9fc3ff;--visited:#d0a8ff;--mark:#5a4a14}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+main,header,footer{max-width:42rem;margin:0 auto;padding:0 20px}
+header{padding-top:56px;text-align:center}
+h1{font-size:2.2rem;font-weight:normal;margin:0;letter-spacing:.02em}
+.sub{font-style:italic;margin:.3em 0 0}
+.meta{font-size:.9rem;margin:.6em 0 0}
+.lead{margin:2.2em 0 0}
+h2{font-size:1.35rem;font-weight:normal;margin:2.4em 0 .6em;border-bottom:1px solid var(--rule)}
+h3{font-size:1rem;font-style:italic;font-weight:normal;margin:1.4em 0 .4em}
+a{color:var(--link)}a:visited{color:var(--visited)}
+code,pre{font-family:"Courier New",Courier,ui-monospace,monospace}
+code{font-size:.88em;overflow-wrap:anywhere}
+pre{font-size:14px;line-height:1.45;margin:0;padding:10px 12px;border:1px solid var(--box);background:var(--pre);overflow-x:auto;white-space:pre-wrap}
+figure{margin:1.4em 0}
+mark{background:var(--mark);color:inherit}
+details{margin:.6em 0}summary{cursor:pointer}
+details pre{max-height:26rem;overflow:auto;margin-top:.4em;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin-top:.6em}
+th,td{text-align:left;vertical-align:top;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--ink);font-weight:normal;font-variant:small-caps}
+td code{font-size:.82em}
+footer{margin-top:3em;padding-bottom:48px;font-size:.9rem;border-top:1px solid var(--rule);padding-top:1em}
+.theme{font-size:.85rem;color:var(--soft);margin:.4em 0 0}
+.theme button{font:inherit;color:var(--link);background:none;border:0;padding:4px 2px;cursor:pointer;text-decoration:underline}
+.theme button[aria-pressed=true]{color:var(--ink);text-decoration:none;cursor:default}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:560px){body{font-size:17px}.bugs td:nth-child(2),.bugs th:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Orthos</h1>
+<p class="sub">Checking state machines before they are written</p>
+<p class="meta"><a href="https://github.com/jonmest/orthos">Source</a> · <a href="https://github.com/jonmest/orthos/tree/main/docs/site/src">Documentation</a> · <a href="https://github.com/jonmest/orthos/tree/main/examples">Examples</a></p>
+<p class="theme" role="group" aria-label="Color theme">Theme: <button type="button" data-set="system">system</button> · <button type="button" data-set="light">light</button> · <button type="button" data-set="dark">dark</button></p>
+</header>
+
+<main id="top">
+<p class="lead">Orthos checks state machines. You describe the states, events, and rules of anything with a lifecycle in a short <code>.orthos</code> spec file: a payment, an order, a sign-up flow, a multi-step form, a background job. <code>orthos lint</code> finds the exact sequence of events, duplicates, retries, or crashes that breaks a rule. <code>orthos gen</code> turns the fixed spec into a pure, dependency-free <code>step</code> function in TypeScript, Rust, or OCaml, so the same rules run on a server or in a browser.</p>
+
+<section id="example"><h2>An example: the double refund</h2>
+<p>When a refund request arrives for a captured payment, the rule below sends the money and saves. It looks fine.</p>
+<figure><pre id="draft"></pre></figure>
+<p>Refund requests come from a webhook, and webhooks can be delivered more than once. <code>orthos lint</code> finds the sequence in which the same webhook is delivered twice, so the customer pays 1 and gets 2 back.</p>
+<figure><pre id="finding"></pre></figure>
+<p>Lint finds two more bugs in this rule: a crash before the save pays twice, and a large request refunds more than the customer paid.</p>
+<details><summary>Full <code>orthos lint</code> output for the first rule</summary><pre id="output" tabindex="0"></pre></details>
+</section>
+
+<section id="how"><h2>Fixing the rule, then generating the code</h2>
+<p>You fix the bugs in the spec, before any handler exists. The fixed rule accepts only the exact amount, moves the payment to <code>Refunding</code>, and saves before it sends. With a few more rules for the new state, lint passes.</p>
+<figure><pre id="fixed"></pre></figure>
+<details><summary>The full fixed spec, and its lint result</summary><pre id="spec" tabindex="0"></pre></details>
+<p>Once <code>orthos lint</code> comes back clean, <code>orthos gen</code> generates a pure function, <code>step(state, event)</code>. Your handler calls <code>step</code> and runs the commands it returns, in order. You write the code that saves state and sends the transfer.</p>
+<figure><pre tabindex="0">const r = step(state, event);
+
+if (r.outcome === "transitioned") {
+  for (const cmd of r.commands) {
+    await runCommand(handlers, cmd);
+  }
+}</pre></figure>
+</section>
+
+<section id="changes"><h2>Keeping later changes from weakening a rule</h2>
+<p>Shipping the refund handler is only the start. Months later, someone opens a pull request to allow goodwill refunds of up to 500 over the payment amount. The spec has a safety rule, <code>PAY-01</code>, that a refund never exceeds the payment, and this edit loosens it:</p>
+<table><thead><tr><th></th><th>PAY-01</th></tr></thead><tbody>
+<tr><td>Was</td><td><code>refunded &lt;= amount</code></td></tr>
+<tr><td>Now</td><td><code>refunded &lt;= amount + 500</code></td></tr></tbody></table>
+<p>In a git diff, it looks small. <code>orthos diff</code> compares the old and new specs by behavior, reports that the change weakens <code>PAY-01</code> so a refund can now exceed what the customer paid, and fails CI until someone accepts it.</p>
+<details><summary>Full <code>orthos diff</code> report</summary><pre id="diff" tabindex="0"></pre></details>
+<p>You can also lock approved rules with <code>orthos lock</code>. Once <code>PAY-01</code> is locked, <code>orthos lock --check</code> fails CI if a teammate or coding agent weakens or removes it.</p>
+</section>
+
+<section id="catches"><h2>What it catches</h2>
+<p>Refunds are one example. Any flow across webhooks, retries, queues, or database migrations hits the same failures: each handler looks fine alone, and money or stock goes missing when events combine. Orthos checks for these failures:</p>
+<table class="bugs"><thead><tr><th>Bug</th><th>What Orthos reports</th><th>Check</th></tr></thead><tbody id="cases"></tbody></table>
+</section>
+
+<section id="limits"><h2>What Orthos proves, and what you still own</h2>
+<p>Orthos labels the evidence behind each rule. Some rules get a full proof across all states the spec can reach; other checks search only to a fixed depth (eight steps by default). The report tells you which you have.</p>
+<h3>What a clean run gives you</h3><ul>
+<li>A rule marked proved holds in every state your spec can reach, regardless of how many events arrive.</li>
+<li>The same spec gets the same checks every time. No AI model is involved.</li>
+<li>Every call to <code>step(state, event)</code> returns a named outcome (<code>transitioned</code>, <code>rejected</code>, <code>ignored</code>, or <code>unhandled</code>), so nothing is silently dropped.</li></ul>
+<h3>What you still own</h3><ul>
+<li>Whether the rules are the right ones. A consistent spec can still describe the wrong business rule.</li>
+<li>Your I/O code. <code>orthos lint</code> does not check your database, queue, or HTTP handlers.</li>
+<li>Retries and provider keys. In the refund example, your code schedules the retry and gives the payment provider an idempotency key (a unique key the provider uses to ignore a repeat request), because a retry can send the same transfer twice.</li></ul>
+</section>
+
+<section id="start"><h2>Getting started</h2>
+<p>Clone the repository, build the Docker image, and run <code>orthos lint</code> on an example payment spec. Then write a spec for one flow of your own before you write the code for it.</p>
+<pre tabindex="0">git clone https://github.com/jonmest/orthos
+cd orthos
+just docker-build
+just docker-run lint examples/payment/payment.orthos</pre>
+<p>This needs Docker and <a href="https://just.systems">just</a>. The first build is slow because it compiles the Z3 solver from source.</p>
+</section>
+</main>
+
+<footer><p>Orthos checks state machine specs and generates TypeScript, Rust, or OCaml code. The tool output on this page was recorded from Orthos itself.</p></footer>
+
+<!-- Written by site/build.mjs: run `just site`, do not edit by hand. -->
+<script type="application/json" id="recorded">
+{
+ "draft": {
+  "spec": "domain Payment {\n  entity Payment { amount: Int, refunded: Int }\n  states { Pending, Captured }\n  initial Pending where amount > 0 and refunded == 0\n  events { Capture, Refund(req: Int) at-least-once }\n  commands {\n    PersistState persists,\n    TransferFunds(amount: Int) irreversible\n  }\n}\n\n[PAY-01] Every Payment shall have refunded >= 0 and refunded \u003c= amount.\n[PAY-02] When Capture occurs, if status == Pending,\n         the system shall transition to Captured and emit PersistState.\n[PAY-03] When Refund(req) occurs, if status == Captured and req > 0,\n         the system shall stay and set refunded = refunded + req\n         and emit TransferFunds(req), PersistState.\n[PAY-04] When Refund(req) occurs, if status == Captured and req \u003c= 0,\n         the system shall reject with \"refund must be positive\".\n",
+  "output": "payment.orthos:15: error[invariant-violation] PAY-03, PAY-01: transition PAY-03 violates invariant PAY-01 on a path from a valid initial state (counterexample below; witness is the pre-state of its last step)\n  witness: status = Captured, amount = 1, refunded = 0, req = 2\n  counterexample (2 steps from the initial state):\n    0. initial: status = Pending, amount = 1, refunded = 0\n    1. Capture [PAY-02]\n         status: Pending -> Captured\n         emit PersistState\n    2. Refund(req = 2) [PAY-03]\n         refunded: 0 -> 2\n         emit TransferFunds(2), PersistState\npayment.orthos:15: error[non-idempotent] PAY-03: PAY-03 is not idempotent: Refund is delivered at least once, and a duplicate delivered right after PAY-03 handled it (same params) fires PAY-03 again, which emits TransferFunds, PersistState again: the last two steps of the counterexample below are the original and the duplicate; make the duplicate a no-op: exclude the rule's own post-state from its guard (for example with a condition its updates make false) and handle the repeat with `shall ignore because`, or deduplicate the event in the shell and drop `at-least-once`\n  witness: status = Captured, req = 1\n  counterexample (3 steps from the initial state):\n    0. initial: status = Pending, amount = 1, refunded = 0\n    1. Capture [PAY-02]\n         status: Pending -> Captured\n         emit PersistState\n    2. Refund(req = 1) [PAY-03]\n         refunded: 0 -> 1\n         emit TransferFunds(1), PersistState\n    3. Refund(req = 1) [PAY-03]\n         refunded: 1 -> 2\n         emit TransferFunds(1), PersistState\npayment.orthos:15: error[effect-before-persist] PAY-03: PAY-03 emits TransferFunds (command 1 of 2) before PersistState (command 2), which saves the state: a crash after the effect leaves the entity in the state before Refund, and Refund, delivered at least once, comes again, fires PAY-03 again and emits TransferFunds a second time; the counterexample's last step fires PAY-03; emit PersistState first, before TransferFunds, so that a redelivery finds the new state (commands after it must be safe to retry: give the receiver an idempotency key)\n  witness: status = Captured, req = 2\n  counterexample (2 steps from the initial state):\n    0. initial: status = Pending, amount = 1, refunded = 0\n    1. Capture [PAY-02]\n         status: Pending -> Captured\n         emit PersistState\n    2. Refund(req = 2) [PAY-03]\n         refunded: 0 -> 2\n         emit TransferFunds(2), PersistState\npayment.orthos: 3 errors, 0 warnings"
+ },
+ "fixed": {
+  "spec": "domain Payment {\n  entity Payment { amount: Int, refunded: Int }\n  states { Pending, Captured, Refunding, Refunded }\n  initial Pending where amount > 0 and refunded == 0\n  terminal Refunded\n  events {\n    Capture, Refund(req: Int) at-least-once,\n    TransferSettled at-least-once, RetryDue timeout\n  }\n  commands {\n    PersistState persists,\n    TransferFunds(amount: Int) irreversible replies TransferSettled\n  }\n}\n\n[PAY-01] Every Payment shall have refunded >= 0 and refunded \u003c= amount.\n[PAY-02] When Capture occurs, if status == Pending,\n         the system shall transition to Captured and emit PersistState.\n[PAY-03] When Refund(req) occurs, if status == Captured and req == amount,\n         the system shall transition to Refunding and set refunded = req\n         and emit PersistState, TransferFunds(req).\n[PAY-04] When Refund(req) occurs, if status == Captured and req != amount,\n         the system shall reject with \"refund must match the payment\".\n[PAY-05] When Refund(req) occurs, if status == Refunding or status == Refunded,\n         the system shall ignore because \"already refunding\".\n[PAY-06] When TransferSettled occurs, if status == Refunding,\n         the system shall transition to Refunded and emit PersistState.\n[PAY-07] When RetryDue occurs, if status == Refunding,\n         the system shall stay and emit PersistState, TransferFunds(refunded).\n[PAY-08] When RetryDue occurs, if status == Refunded,\n         the system shall ignore because \"already settled\".\n[PAY-09] When TransferSettled occurs, if status == Refunded,\n         the system shall ignore because \"already settled\".\n",
+  "output": "OK: Payment (9 rules verified consistent; 1 safety rule proved for all reachable states)"
+ },
+ "diff": "# Payment — spec diff\n\n`main.orthos` → `branch.orthos`\n\n**WEAKENS 1 safety rule: PAY-01 · 2 rules changed · 1 behaviour change · 1 guarantee lost**\n\nBehaviour is compared with Z3 over the states both versions consider valid; each change comes with a concrete witness.\n\n## Safety\n\n- ⚠ **this change WEAKENS PAY-01**: now allowed: `refunded > amount`, e.g. `amount = 0, refunded = 1`\n  - was: `refunded >= 0 and refunded \u003c= amount`\n  - now: `refunded >= 0 and refunded \u003c= amount + 500`\n\n## Lost guarantees\n\n- **warning** (`unstated-guarantee-lost`): PAY-01 held in every reachable state of the old spec (`refunded >= 0 and refunded \u003c= amount`); the new spec no longer states it and reaches a state that breaks it, so the change is not only on paper. If that is intended, nothing to do; otherwise restore PAY-01 (e.g. `Pending → Capture [PAY-02] → Captured → Refund(req = 2) [PAY-03] → Refunding`)\n\n## Rules\n\n- **PAY-03** changed\n  - guard wider: `status == Captured and req == amount` → `status == Captured and req >= amount and req \u003c= amount + 500`; newly admitted input, e.g. `status = Captured, amount = 0, req = 1`\n- **PAY-04** changed\n  - guard narrower: `status == Captured and req != amount` → `status == Captured and (req \u003c amount or req > amount + 500)`; newly excluded input, e.g. `status = Captured, amount = 0, req = 1`\n\n## Behaviour by state and event\n\n| State | Event | Before | After | e.g. |\n| --- | --- | --- | --- | --- |\n| Captured | `Refund` | reject (PAY-04) | → Refunding (PAY-03) | `amount = 0, req = 1` |\nERROR: the change weakens PAY-01; review it, then pass --allow-weakening to accept it"
+}
+</script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const recorded = JSON.parse($("recorded").textContent);
+
+$("cases").innerHTML = [
+  ["A webhook arrives twice, and you pay twice", "Finds the duplicate event that fires your rule again", "non-idempotent"],
+  ["Your process crashes between paying and saving", "Flags any transfer or external call sent before state is saved", "effect-before-persist"],
+  ["A bad request or sequence breaks a safety rule", "Prints a sequence of events that violates the rule", "invariant-violation"],
+  ["An event arrives in a state no rule handles", "Lists the state and event that would fall through unhandled", "coverage-gap"],
+  ["Async replies arrive out of order", "Shows how swapping two replies produces different outcomes", "order-dependent"],
+  ["A cancelled order leaves stock or a lock held", "Shows the path to a finished state that never releases the resource", "leaked-obligation"],
+  ["A deploy breaks records already in flight", "Checks that stored records migrate cleanly and keep working under the new rules", "orthos migrate check"],
+  ["A pull request weakens a safety rule", "Fails CI, shows what is newly allowed, and blocks changes that weaken locked rules", "orthos diff, orthos lock"],
+].map(([bug, does, id]) => `<tr><td>${bug}</td><td>${does}</td><td><code>${id}</code></td></tr>`).join("");
+// PAY-03 with one clause per line; line breaks mean nothing in a spec.
+const refundRule = (spec) => spec.match(/\[PAY-03\][\s\S]*?(?=\n\[PAY-04\])/)[0]
+  .replace(/\s+/g, " ").replace(/ (?=When |if |the system|and set|and emit)/g, "\n");
+$("draft").textContent = refundRule(recorded.draft.spec);
+// The finding's first line is cut after the rule ID; the full text is further down the page.
+const [, header, path] = recorded.draft.output.match(/(\S+ error\[non-idempotent\] PAY-03)[\s\S]*?\n  counterexample[^\n]*\n([\s\S]*?)(?=\npayment\.orthos)/);
+$("finding").innerHTML = esc(`${header}\n\n${path.replace(/^ {4}/gm, "")}`).replace(/TransferFunds\(1\)/g, "<mark>$&</mark>");
+$("fixed").textContent = refundRule(recorded.fixed.spec);
+$("output").textContent = recorded.draft.output;
+$("spec").textContent = `${recorded.fixed.spec}\n$ orthos lint payment.orthos\n${recorded.fixed.output}`;
+$("diff").textContent = recorded.diff;
+// The theme switch: system follows the OS setting; light and dark are kept.
+const root = document.documentElement;
+const buttons = document.querySelectorAll(".theme button");
+const show = () => {
+  const current = root.dataset.theme ?? "system";
+  for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.set === current));
+};
+for (const b of buttons) b.addEventListener("click", () => {
+  const t = b.dataset.set;
+  if (t === "system") delete root.dataset.theme; else root.dataset.theme = t;
+  try { if (t === "system") localStorage.removeItem("theme"); else localStorage.setItem("theme", t); } catch {}
+  show();
+});
+show();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+// Invariants that divide, compare Sets and test the status, which the property
+// tests evaluate outside the core; a rule that stays in a state with fields of
+// its own and updates a common one; and a command field, an event parameter and
+// a reason all named after the handler's own `event`.
+
+domain Gauge {
+  entity Gauge {
+    used: Int,
+    half: Int,
+    tags: Set<String>,
+    seen: Set<String>
+  }
+  states {
+    Idle,
+    Open { note: String },
+    Closed
+  }
+  initial Idle where used == 0 and half == 0
+  terminal Closed
+  events {
+    Start(note: String),
+    Use,
+    Stop(event: String)
+  }
+  commands {
+    LogStop(event: String)
+  }
+}
+
+[GA-01] Every Gauge shall have half == used / 2.
+[GA-02] While in Open, Gauge shall have not (status == Open and note == "").
+[GA-03] Every Gauge shall have tags == seen.
+
+[GA-10] When Start(note: String) occurs,
+       if status == Idle and note != "",
+       the system shall transition to Open
+       and set note = note.
+
+[GA-11] When Use() occurs,
+       if status == Open,
+       the system shall stay in Open
+       and set used = used + 2, half = half + 1.
+
+[GA-12] When Stop(event: String) occurs,
+       if status == Open,
+       the system shall transition to Closed
+       and emit LogStop(event).
+
+[GA-13] When Stop(event: String) occurs,
+       if status == Idle,
+       the system shall reject with "the event state is idle".

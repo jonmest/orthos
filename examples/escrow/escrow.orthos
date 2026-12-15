@@ -1,0 +1,111 @@
+// Nontrivial Escrow Settlement specification
+// Exercises ubiquitous invariants, state-driven invariants, forbidden side effects,
+// multi-field guards (State, Int, Bool), and multi-command transitions.
+
+domain Escrow {
+  entity Escrow {
+    amount: Int,
+    fee: Int,
+    kyc_verified: Bool,
+    dispute_open: Bool
+  }
+  states { Created, Funded, Released, Disputed, Refunded, Cancelled }
+  initial Created where not dispute_open
+  terminal Released, Refunded, Cancelled
+  events {
+    Fund(deposit_amount: Int),
+    Release(approval_code: Int),
+    OpenDispute,
+    ResolveRefund(arbitrator_id: Int),
+    Cancel
+  }
+  commands {
+    TransferToSeller irreversible,
+    RefundBuyer irreversible,
+    ReserveFunds irreversible,
+    PersistState persists,
+    EmitAuditLog,
+    NotifyDispute
+  }
+}
+
+// --- Static & Domain Invariants ---
+
+[ESC-01] Every Escrow shall have amount >= 100.
+[ESC-02] Every Escrow shall have fee >= 0 and fee < amount.
+[ESC-03] While in Created, Escrow shall have not dispute_open.
+[ESC-04] While in Disputed, Escrow shall have dispute_open.
+[ESC-05] While in Released, Escrow shall have kyc_verified and (not dispute_open).
+[ESC-06] While in Refunded, Escrow shall have not dispute_open.
+
+// --- Forbidden Side-Effect Boundaries ---
+
+[ESC-07] While in Created, an Escrow shall not emit TransferToSeller, RefundBuyer.
+[ESC-08] While in Disputed, an Escrow shall not emit TransferToSeller.
+[ESC-09] While in Released, an Escrow shall not emit RefundBuyer.
+[ESC-10] While in Cancelled, an Escrow shall not emit TransferToSeller, RefundBuyer.
+
+// --- Order of Steps ---
+
+// Once a dispute is opened, the seller is never paid: a dispute ends in a refund.
+[ESC-22] After OpenDispute or Refunded, the system shall never emit TransferToSeller.
+// Money moves only out of reserved funds.
+[ESC-23] The system shall emit TransferToSeller or RefundBuyer only after ReserveFunds is emitted.
+
+// --- State Transitions ---
+// The state is saved before money moves: a crash after a transfer then
+// finds the escrow in its new state, and the redelivered event is a
+// duplicate instead of a second transfer.
+
+[ESC-11] When Fund(deposit_amount) occurs,
+         if status == Created and deposit_amount == amount and kyc_verified,
+         the system shall transition to Funded
+         and emit PersistState, ReserveFunds, EmitAuditLog.
+
+[ESC-12] When Release(approval_code) occurs,
+         if status == Funded and kyc_verified and (not dispute_open) and approval_code > 0,
+         the system shall transition to Released
+         and emit PersistState, TransferToSeller, EmitAuditLog.
+
+[ESC-13] When OpenDispute() occurs,
+         if status == Funded and (not dispute_open),
+         the system shall transition to Disputed
+         and set dispute_open = true
+         and emit NotifyDispute, PersistState, EmitAuditLog.
+
+[ESC-14] When ResolveRefund(arbitrator_id) occurs,
+         if status == Disputed and dispute_open and arbitrator_id > 0,
+         the system shall transition to Refunded
+         and set dispute_open = false
+         and emit PersistState, RefundBuyer, EmitAuditLog.
+
+[ESC-15] When Cancel() occurs,
+         if status == Created and (not dispute_open),
+         the system shall transition to Cancelled
+         and emit PersistState, EmitAuditLog.
+
+// --- Rejected & Ignored Inputs ---
+
+[ESC-16] When Fund(deposit_amount) occurs,
+         if status == Created and (not kyc_verified),
+         the system shall reject with "funding requires a KYC-verified buyer".
+
+[ESC-17] When Fund(deposit_amount) occurs,
+         if status == Created and kyc_verified and deposit_amount != amount,
+         the system shall reject with "the deposit must equal the escrow amount".
+
+[ESC-18] When Release(approval_code) occurs,
+         if status == Funded and approval_code <= 0,
+         the system shall reject with "release needs a positive approval code".
+
+[ESC-19] When Release(approval_code) occurs,
+         if status == Funded and approval_code > 0 and ((not kyc_verified) or dispute_open),
+         the system shall reject with "release requires a KYC-verified buyer and no open dispute".
+
+[ESC-20] When OpenDispute() occurs,
+         if status == Funded and dispute_open,
+         the system shall ignore because "a dispute is already open".
+
+[ESC-21] When ResolveRefund(arbitrator_id) occurs,
+         if status == Disputed and arbitrator_id <= 0,
+         the system shall reject with "a refund must name a valid arbitrator".

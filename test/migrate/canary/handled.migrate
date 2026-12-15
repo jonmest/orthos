@@ -1,0 +1,8 @@
+// Raising the floor, and raising every running canary to it.
+migration Canary
+  from "versions/canary@1.orthos"
+  to   "canary.orthos"
+
+[CFG-01] config floor_ms from 1000 to 5000.
+[MIG-01] Canary where min_ms < floor_ms -> Canary and set min_ms = floor_ms.
+[MIG-02] Canary where min_ms >= floor_ms -> Canary.

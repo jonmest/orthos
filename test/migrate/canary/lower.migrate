@@ -1,0 +1,6 @@
+// Lowering the floor: every stored canary still runs above it.
+migration Canary
+  from "versions/canary@1.orthos"
+  to   "canary.orthos"
+
+[CFG-01] config floor_ms from floor_ms >= 1000 to floor_ms >= 0 and floor_ms <= 1000.

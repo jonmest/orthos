@@ -1,0 +1,79 @@
+// A review benchmark spec, with the
+// declarations Orthos needs and nothing else changed: the initial state,
+// the command that saves the state and the irreversible money effects,
+// and the events delivered at least once (K4).
+//
+// Nontrivial Escrow Settlement specification
+// Exercises ubiquitous invariants, state-driven invariants, forbidden side effects,
+// multi-field guards (State, Int, Bool), and multi-command transitions.
+
+domain Escrow {
+  entity Escrow {
+    amount: Int,
+    fee: Int,
+    kyc_verified: Bool,
+    dispute_open: Bool
+  }
+  states { Created, Funded, Released, Disputed, Refunded, Cancelled }
+  initial Created where not dispute_open
+  events {
+    Fund(deposit_amount: Int) at-least-once,
+    Release(approval_code: Int) at-least-once,
+    OpenDispute at-least-once,
+    ResolveRefund(arbitrator_id: Int) at-least-once,
+    Cancel at-least-once
+  }
+  commands {
+    TransferToSeller irreversible,
+    RefundBuyer irreversible,
+    ReserveFunds irreversible,
+    PersistState persists,
+    EmitAuditLog,
+    NotifyDispute
+  }
+}
+
+// --- Static & Domain Invariants ---
+
+[ESC-01] Every Escrow shall have amount >= 100.
+[ESC-02] Every Escrow shall have fee >= 0 and fee < amount.
+[ESC-03] While in Created, Escrow shall have not dispute_open.
+[ESC-04] While in Disputed, Escrow shall have dispute_open.
+[ESC-05] While in Released, Escrow shall have kyc_verified and (not dispute_open).
+[ESC-06] While in Refunded, Escrow shall have not dispute_open.
+
+// --- Forbidden Side-Effect Boundaries ---
+
+[ESC-07] While in Created, an Escrow shall not emit TransferToSeller, RefundBuyer.
+[ESC-08] While in Disputed, an Escrow shall not emit TransferToSeller.
+[ESC-09] While in Released, an Escrow shall not emit RefundBuyer.
+[ESC-10] While in Cancelled, an Escrow shall not emit TransferToSeller, RefundBuyer.
+
+// --- State Transitions ---
+
+[ESC-11] When Fund(deposit_amount) occurs,
+         if status == Created and deposit_amount == amount and kyc_verified,
+         the system shall transition to Funded
+         and emit ReserveFunds, PersistState, EmitAuditLog.
+
+[ESC-12] When Release(approval_code) occurs,
+         if status == Funded and kyc_verified and (not dispute_open) and approval_code > 0,
+         the system shall transition to Released
+         and emit TransferToSeller, PersistState, EmitAuditLog.
+
+[ESC-13] When OpenDispute() occurs,
+         if status == Funded and (not dispute_open),
+         the system shall transition to Disputed
+         and set dispute_open = true
+         and emit NotifyDispute, PersistState, EmitAuditLog.
+
+[ESC-14] When ResolveRefund(arbitrator_id) occurs,
+         if status == Disputed and dispute_open and arbitrator_id > 0,
+         the system shall transition to Refunded
+         and set dispute_open = false
+         and emit RefundBuyer, PersistState, EmitAuditLog.
+
+[ESC-15] When Cancel() occurs,
+         if status == Created and (not dispute_open),
+         the system shall transition to Cancelled
+         and emit PersistState, EmitAuditLog.

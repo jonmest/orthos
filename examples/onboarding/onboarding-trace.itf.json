@@ -1,0 +1,97 @@
+{
+  "#meta": {
+    "format": "ITF",
+    "source": "Onboarding Wizard happy-path run"
+  },
+  "vars": ["current", "lastEmitted"],
+  "states": [
+    {
+      "#meta": { "index": 0 },
+      "current": {
+        "status": { "tag": "OrgStep" },
+        "org_name": "",
+        "selected_app": "",
+        "general_accepted": false,
+        "app_agreements_accepted": false
+      },
+      "lastEmitted": { "#set": [] }
+    },
+    {
+      "#meta": { "index": 1 },
+      "current": {
+        "status": { "tag": "AppStep" },
+        "org_name": "Acme Corp",
+        "selected_app": "",
+        "general_accepted": false,
+        "app_agreements_accepted": false
+      },
+      "lastEmitted": { "#set": [] }
+    },
+    {
+      "#meta": { "index": 2 },
+      "current": {
+        "status": { "tag": "AgreementsStep" },
+        "org_name": "Acme Corp",
+        "selected_app": "analytics-pro",
+        "general_accepted": false,
+        "app_agreements_accepted": false
+      },
+      "lastEmitted": { "#set": [] }
+    },
+    {
+      "#meta": { "index": 3 },
+      "current": {
+        "status": { "tag": "AgreementsStep" },
+        "org_name": "Acme Corp",
+        "selected_app": "analytics-pro",
+        "general_accepted": true,
+        "app_agreements_accepted": false
+      },
+      "lastEmitted": { "#set": [] }
+    },
+    {
+      "#meta": { "index": 4 },
+      "current": {
+        "status": { "tag": "AgreementsStep" },
+        "org_name": "Acme Corp",
+        "selected_app": "analytics-pro",
+        "general_accepted": true,
+        "app_agreements_accepted": true
+      },
+      "lastEmitted": { "#set": [] }
+    },
+    {
+      "#meta": { "index": 5 },
+      "current": {
+        "status": { "tag": "ConfirmStep" },
+        "org_name": "Acme Corp",
+        "selected_app": "analytics-pro",
+        "general_accepted": true,
+        "app_agreements_accepted": true
+      },
+      "lastEmitted": { "#set": [] }
+    },
+    {
+      "#meta": { "index": 6 },
+      "current": {
+        "status": { "tag": "Submitting" },
+        "org_name": "Acme Corp",
+        "selected_app": "analytics-pro",
+        "general_accepted": true,
+        "app_agreements_accepted": true
+      },
+      "lastEmitted": { "#set": [ { "tag": "SubmitOnboarding" } ] }
+    },
+    {
+      "#meta": { "index": 7 },
+      "current": {
+        "status": { "tag": "Completed" },
+        "org_name": "Acme Corp",
+        "selected_app": "analytics-pro",
+        "general_accepted": true,
+        "app_agreements_accepted": true
+      },
+      "lastEmitted": { "#set": [ { "tag": "PersistOnboarding" }, { "tag": "NavigateToDashboard" } ] }
+    }
+  ]
+}

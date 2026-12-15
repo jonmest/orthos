@@ -1,0 +1,45 @@
+// SYNTAX TEST "source.orthos" "system grammar snapshot"
+
+system Shop
+// <------ storage.type.system.orthos
+//     ^^^^ entity.name.namespace.domain.orthos
+
+one  hub:    Hub
+// <--- storage.type.component.orthos
+//   ^^^ variable.other.component.orthos
+//           ^^^ entity.name.namespace.orthos
+many items:  Item by String on groups via group
+//   ^^^^^ variable.other.component.orthos
+//                ^^ keyword.other.orthos
+//                   ^^^^^^ support.type.primitive.orthos
+//                          ^^ keyword.other.orthos
+//                             ^^^^^^ variable.other.component.orthos
+//                                    ^^^ keyword.other.orthos
+//                                        ^^^^^ variable.other.property.orthos
+
+events {
+  Stage(level: Int, per groups (cap: Int))
+//                  ^^^ keyword.other.orthos
+//                      ^^^^^^ variable.other.component.orthos
+}
+
+[S-20] When AddItem(id, g) occurs,
+       if all i in items (i.seen <= hub.level),
+//        ^^^ keyword.operator.quantifier.orthos
+//            ^ variable.parameter.orthos
+//                 ^^^^^ variable.other.component.orthos
+//                         ^ punctuation.accessor.orthos
+//                          ^^^^ variable.other.property.orthos
+       the system shall create items[id] on g with closed = false
+//                      ^^^^^^ keyword.control.orthos
+//                             ^^^^^ variable.other.component.orthos
+       and step it with Join(g)
+//         ^^^^ keyword.control.orthos
+//              ^^ variable.language.it.orthos
+//                 ^^^^ keyword.control.orthos
+//                      ^^^^ entity.name.function.event.orthos
+       and step every i in items on g with Seen(hub.level).
+//         ^^^^ keyword.control.orthos
+//              ^^^^^ keyword.control.orthos
+//                         ^^^^^ variable.other.component.orthos
+//                                                        ^ punctuation.terminator.rule.orthos

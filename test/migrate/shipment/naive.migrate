@@ -1,0 +1,10 @@
+// A first attempt, to the draft of version 2: every failed delivery awaits
+// redelivery. It sets no return_reason, a shipment that failed for the
+// third time breaks SHP-19 once migrated, and the draft's
+// DeliveryAttemptFailed(reason) does not fit the replies the carrier owes
+// shipments in transit.
+migration Shipment
+  from "versions/shipment@1.orthos"
+  to   "shipment-draft.orthos"
+
+[MIG-01] DeliveryFailed -> AwaitingRedelivery.

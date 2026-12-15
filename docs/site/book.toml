@@ -1,0 +1,25 @@
+[book]
+title = "Orthos"
+description = "Write state-machine specs, catch bugs before coding, and generate typed pure cores."
+authors = ["Orthos Contributors"]
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+additional-css = ["theme/custom.css"]
+no-section-label = true
+
+[output.html.fold]
+enable = true
+level = 1
+
+[output.html.search]
+enable = true
+limit-results = 30
+teaser-word-count = 30

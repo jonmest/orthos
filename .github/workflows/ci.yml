@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake g++ libgmp-dev pkg-config python3
+
+      - name: Set up OCaml
+        uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: 5.2.1
+          cache: true
+
+      # The z3 package builds Z3 from source (about 45 minutes): keep the
+      # installed packages between runs, keyed on what decides them.
+      # setup-ocaml installs them in the local switch, _opam in the checkout.
+      - name: Cache opam packages
+        uses: actions/cache@v4
+        with:
+          path: _opam
+          key: opam-${{ runner.os }}-${{ hashFiles('*.opam', '.github/workflows/ci.yml') }}
+
+      - name: Install OCaml dependencies
+        run: opam install -y . --deps-only --with-test
+
+      - name: Set up Node.js & TypeScript
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install TypeScript compiler
+        run: npm install -g typescript
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Check size budgets (docs/STYLE.md)
+        run: scripts/size_budget.sh
+
+      - name: Install ocamlformat
+        run: opam install -y ocamlformat.0.29.0
+
+      - name: Build Orthos
+        run: opam exec -- dune build
+
+      - name: Check the website's recorded output
+        run: opam exec -- node site/build.mjs --check
+
+      - name: Check formatting
+        run: opam exec -- dune build @fmt
+
+      - name: Run full test suite (OCaml + TS/Rust/OCaml compile & apps)
+        run: opam exec -- dune test --force

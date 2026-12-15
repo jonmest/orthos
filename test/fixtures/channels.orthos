@@ -1,0 +1,42 @@
+// Notification channels: enum-keyed total maps (`Map<Channel, ...>`), a
+// quantifier over the enum (`all c: Channel`), `put`, and `define`. The
+// translation validation test checks every target's code for it.
+
+domain Channels {
+  enum Channel { Email, Sms, Push }
+  entity Inbox {
+    enabled: Map<Channel, Bool>,
+    sent: Map<Channel, Int>,
+    primary: Channel,
+    daily_cap: Int
+  }
+  states { Setup, Live, Closed }
+  initial Setup where daily_cap >= 1 and all c: Channel (sent[c] == 0 and not enabled[c])
+  terminal Closed
+  events { Enable(c: Channel), Disable(c: Channel), Choose(c: Channel), Send(c: Channel), Close }
+  commands { Deliver(c: Channel) }
+  define under_cap(c: Channel) = sent[c] < daily_cap
+  define usable(c: Channel) = enabled[c] and under_cap(c)
+}
+
+[CH-01] Every Inbox shall have all c: Channel (sent[c] >= 0).
+[CH-02] While in Live, an Inbox shall have enabled[primary].
+[CH-03] While in Closed, an Inbox shall have all c: Channel (not enabled[c]).
+
+[CH-10] When Enable(c: Channel) occurs, if status != Closed,
+        the system shall stay and set enabled = put(enabled, c, true).
+[CH-11] When Disable(c: Channel) occurs, if status == Setup or (status == Live and c != primary),
+        the system shall stay and set enabled = put(enabled, c, false).
+[CH-12] When Disable(c: Channel) occurs, if status == Live and c == primary,
+        the system shall reject with "choose another primary channel first".
+[CH-13] When Choose(c: Channel) occurs, if status != Closed and enabled[c],
+        the system shall transition to Live and set primary = c.
+[CH-14] When Choose(c: Channel) occurs, if status != Closed and not enabled[c],
+        the system shall reject with "the channel is not enabled".
+[CH-15] When Send(c: Channel) occurs, if status == Live and usable(c),
+        the system shall stay and set sent = put(sent, c, sent[c] + 1) and emit Deliver(c).
+[CH-16] When Send(c: Channel) occurs, if status == Live and not usable(c),
+        the system shall reject with "the channel is off or over its cap".
+[CH-17] When Close occurs, if status != Closed,
+        the system shall transition to Closed
+        and set enabled = put(put(put(enabled, Channel::Email, false), Channel::Sms, false), Channel::Push, false).

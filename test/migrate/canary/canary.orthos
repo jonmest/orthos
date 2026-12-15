@@ -1,0 +1,34 @@
+// A build rolled out behind a canary that runs for at least a floor the
+// deployment configures. Raising the floor is a configuration change:
+// canaries started under the old floor may run below the new one.
+domain Canary {
+  config floor_ms: Int where floor_ms >= 0
+  entity Build { min_ms: Int }
+  states { Dark, Canary, Live }
+  initial Dark where min_ms == 0
+  terminal Live
+  events { Start(min: Int), Promote }
+  commands { Persist persists }
+}
+
+[CAN-01] Every Build shall have min_ms >= 0.
+[CAN-02] While in Canary, Build shall have min_ms >= floor_ms.
+
+[CAN-03] When Start(min: Int) occurs,
+         if status == Dark and min >= floor_ms,
+         the system shall transition to Canary
+         and set min_ms = min
+         and emit Persist.
+[CAN-04] When Start(min: Int) occurs,
+         if status == Dark and min < floor_ms,
+         the system shall reject with "a canary runs for at least the floor".
+[CAN-05] When Start(min: Int) occurs,
+         if status != Dark,
+         the system shall ignore because "the canary has started".
+[CAN-06] When Promote occurs,
+         if status == Canary,
+         the system shall transition to Live
+         and emit Persist.
+[CAN-07] When Promote occurs,
+         if status != Canary,
+         the system shall ignore because "only a canary is promoted".

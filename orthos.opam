@@ -1,0 +1,24 @@
+opam-version: "2.0"
+synopsis: "Verify state-machine lifecycles and generate pure TypeScript, Rust, and OCaml cores"
+description: """
+Orthos checks EARS state-machine specifications with Z3 (bounded model checking,
+Spacer/CHC proofs, distributed-systems lints, semantic diffs, and safe schema
+migrations) and compiles verified specs into locked Sans-I/O cores.
+"""
+maintainer: ["Orthos Maintainers"]
+authors: ["Orthos Maintainers"]
+license: "MIT"
+homepage: "https://github.com/jonmest/orthos"
+bug-reports: "https://github.com/jonmest/orthos/issues"
+depends: [
+  "ocaml" {>= "5.2"}
+  "dune" {>= "3.16"}
+  "menhir" {>= "20231231"}
+  "cmdliner"
+  "yojson"
+  "z3"
+  "alcotest" {with-test}
+]
+build: [
+  ["dune" "build" "-p" name "-j" jobs "@install" "@runtest" {with-test}]
+]

@@ -1,0 +1,5 @@
+// The state map from upload.orthos to upload_renamed.orthos: Discarded is
+// now Deleted; every other state keeps its name and maps to itself.
+equivalence Upload
+
+[EQ-01] Discarded -> Deleted.

@@ -1,0 +1,96 @@
+; `orthos doc --as review` regenerates the committed review of every example,
+; byte for byte.
+
+(rule
+ (targets
+  escrow.review.md
+  onboarding.review.md
+  order_saga.review.md
+  shipment.review.md
+  payment.review.md
+  subscription.review.md)
+ (deps
+  (glob_files_rec %{project_root}/examples/*.orthos))
+ (action
+  (progn
+   (with-stdout-to
+    escrow.review.md
+    (with-stderr-to
+     escrow.review.log
+     (run
+      %{exe:../../bin/main.exe}
+      doc
+      --as
+      review
+      %{project_root}/examples/escrow/escrow.orthos)))
+   (with-stdout-to
+    onboarding.review.md
+    (with-stderr-to
+     onboarding.review.log
+     (run
+      %{exe:../../bin/main.exe}
+      doc
+      --as
+      review
+      %{project_root}/examples/onboarding/onboarding.orthos)))
+   (with-stdout-to
+    order_saga.review.md
+    (with-stderr-to
+     order_saga.review.log
+     (run
+      %{exe:../../bin/main.exe}
+      doc
+      --as
+      review
+      %{project_root}/examples/order_saga/order_saga.orthos)))
+   (with-stdout-to
+    shipment.review.md
+    (with-stderr-to
+     shipment.review.log
+     (run
+      %{exe:../../bin/main.exe}
+      doc
+      --as
+      review
+      %{project_root}/examples/order_saga/shipment.orthos)))
+   (with-stdout-to
+    payment.review.md
+    (with-stderr-to
+     payment.review.log
+     (run
+      %{exe:../../bin/main.exe}
+      doc
+      --as
+      review
+      %{project_root}/examples/payment/payment.orthos)))
+   (with-stdout-to
+    subscription.review.md
+    (with-stderr-to
+     subscription.review.log
+     (run
+      %{exe:../../bin/main.exe}
+      doc
+      --as
+      review
+      %{project_root}/examples/subscription/subscription.orthos))))))
+
+(rule
+ (alias runtest)
+ (action
+  (progn
+   (diff %{project_root}/examples/escrow/escrow.review.md escrow.review.md)
+   (diff
+    %{project_root}/examples/onboarding/onboarding.review.md
+    onboarding.review.md)
+   (diff
+    %{project_root}/examples/order_saga/order_saga.review.md
+    order_saga.review.md)
+   (diff
+    %{project_root}/examples/order_saga/shipment.review.md
+    shipment.review.md)
+   (diff
+    %{project_root}/examples/payment/payment.review.md
+    payment.review.md)
+   (diff
+    %{project_root}/examples/subscription/subscription.review.md
+    subscription.review.md))))

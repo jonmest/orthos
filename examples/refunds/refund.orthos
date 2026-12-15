@@ -1,0 +1,15 @@
+// One refund of a payment: issued once, for an amount.
+domain Refund {
+  entity Refund { payment: String, amount: Int }
+  states { New, Issued }
+  initial New where payment == "" and amount == 0
+  terminal Issued
+  events { Issue(p: String, a: Int) }
+  commands { }
+}
+
+[R-01] Every Refund shall have amount >= 0.
+[R-10] When Issue(p, a) occurs, if status == New and a > 0,
+       the system shall transition to Issued and set payment = p, amount = a.
+[R-11] When Issue(p, a) occurs, if status == Issued or a <= 0,
+       the system shall reject with "not a refund".

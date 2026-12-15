@@ -1,0 +1,8 @@
+// A closed ticket keeps its note and gains a reason: "blank" when the note
+// is empty, "legacy" otherwise
+migration Ticket
+  from "versions/ticket@1.orthos"
+  to   "ticket.orthos"
+
+[MIG-01] Closed where note == "" -> Closed and set reason = "blank".
+[MIG-02] Closed -> Closed and set reason = "legacy".

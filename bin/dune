@@ -1,0 +1,21 @@
+(executable
+ (public_name orthos)
+ (name main)
+ (libraries
+  ears
+  smt
+  lint
+  system
+  diff
+  spec_equiv
+  migrate
+  model
+  traces
+  codegen
+  reports
+  validate
+  mcp
+  langserver
+  cmdliner
+  yojson
+  unix))

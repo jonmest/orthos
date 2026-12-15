@@ -1,0 +1,8 @@
+(library
+ (name ears)
+ (libraries yojson))
+
+(ocamllex lexer)
+
+(menhir
+ (modules parser))

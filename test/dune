@@ -1,0 +1,96 @@
+(tests
+ (names
+  test_syntax
+  test_bmc
+  test_stay
+  test_define
+  test_enum
+  test_smt_checks
+  test_typecheck
+  test_reject
+  test_codegen
+  test_ts_output
+  test_initial_state
+  test_trace_replay
+  test_cli
+  test_review
+  test_agent
+  test_composition
+  test_diff
+  test_lock
+  test_obligations
+  test_temporal
+  test_dist
+  test_persist
+  test_migrate_resolve
+  test_migrate_checks
+  test_migrate_workflow
+  test_migrate_config
+  test_gen_check
+  test_lsp
+  test_payloads
+  test_definitions
+  test_correlation
+  test_system
+  test_system_pair
+  test_system_workflow
+  test_system_replay
+  test_system_migration
+  test_system_aggregates
+  test_types
+  test_vacuity
+  test_questions
+  test_fns
+  test_certify
+  test_lint_strict
+  test_critical
+  test_validate
+  test_equiv
+  test_report
+  test_refine
+  test_scenarios
+  test_arith
+  test_mutate
+  test_prop_targets
+  test_simplify
+  test_runtime
+  test_policy
+  test_trace
+  test_roles)
+ (libraries
+  ears
+  smt
+  lint
+  system
+  diff
+  migrate
+  model
+  traces
+  codegen
+  reports
+  validate
+  spec_equiv
+  mcp
+  langserver
+  jsonrpc
+  alcotest
+  yojson
+  z3
+  str)
+ (deps
+  ../bin/main.exe
+  %{project_root}/README.md
+  %{project_root}/editors/claude/skills/orthos/SKILL.md
+  %{project_root}/docs/site/src/reference/spec-language.md
+  %{project_root}/examples/escrow/escrow-trace.itf.json
+  (glob_files fixtures/exp01/*.orthos)
+  fixtures/channels.orthos
+  (glob_files_rec %{project_root}/examples/*.orthos)
+  (glob_files_rec %{project_root}/examples/*.system)
+  (glob_files_rec %{project_root}/examples/*.ts)
+  (glob_files %{project_root}/policies/*.orthos)
+  (glob_files_rec migrate/*.orthos)
+  (glob_files compile/paths/*.orthos)
+  (glob_files equiv/*)
+  (glob_files_rec migrate/*.migrate)
+  (glob_files_rec compile/migrate/risk/*)))

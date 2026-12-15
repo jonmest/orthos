@@ -1,0 +1,15 @@
+domain Risk {
+  version 2
+  entity Risk {
+    amount: Int,
+    score: Int
+  }
+  states { Open, Closed }
+  initial Open where amount >= 0 and score >= 0 and score <= 100
+  events { Close }
+  commands { }
+}
+
+[R-01] Every Risk shall have amount >= 0.
+[R-02] Every Risk shall have score >= 0 and score <= 100.
+[R-03] When Close occurs, if status == Open, the system shall transition to Closed.

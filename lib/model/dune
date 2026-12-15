@@ -1,0 +1,6 @@
+; The model every code generator and checker works from: a spec's states,
+; rules, invariants and effects, built from the elaborated spec
+
+(library
+ (name model)
+ (libraries ears))

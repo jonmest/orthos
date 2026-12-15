@@ -1,0 +1,786 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "EARS",
+  "scopeName": "source.orthos",
+  "fileTypes": ["ears", "migrate", "system"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#rule-id" },
+    { "include": "#critical-mark" },
+    { "include": "#import" },
+    { "include": "#migration" },
+    { "include": "#system-file" },
+    { "include": "#declarations" },
+    { "include": "#clauses" },
+    { "include": "#expressions" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.orthos",
+          "match": "(//).*$",
+          "captures": { "1": { "name": "punctuation.definition.comment.orthos" } }
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.orthos",
+          "begin": "\"",
+          "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.orthos" } },
+          "end": "(\")|$",
+          "endCaptures": { "1": { "name": "punctuation.definition.string.end.orthos" } }
+        }
+      ]
+    },
+    "rule-id": {
+      "comment": "[POL-01] at the start of a rule; not an index like m[KEY].",
+      "match": "(?<![\\w)\\]])(\\[)[A-Z0-9_-]+(\\])",
+      "name": "entity.name.tag.rule-id.orthos",
+      "captures": {
+        "1": { "name": "punctuation.definition.tag.begin.orthos" },
+        "2": { "name": "punctuation.definition.tag.end.orthos" }
+      }
+    },
+    "critical-mark": {
+      "comment": "[INV-01] @critical: the safety rule must be proved, not only model-checked.",
+      "match": "(@)critical\\b",
+      "name": "storage.modifier.critical.orthos",
+      "captures": { "1": { "name": "punctuation.definition.annotation.orthos" } }
+    },
+    "import": {
+      "patterns": [
+        {
+          "match": "\\b(import)\\b",
+          "captures": { "1": { "name": "keyword.control.import.orthos" } }
+        },
+        {
+          "match": "\\b(as)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.control.import.as.orthos" },
+            "2": { "name": "entity.name.namespace.orthos" }
+          }
+        }
+      ]
+    },
+    "system-file": {
+      "comment": "System files (.system): the header, components (one c: Spec / many c: Spec by T on p via f), per-member event params, and the effects create / step / step every",
+      "patterns": [
+        {
+          "match": "^\\s*(system)\\s+([A-Z][A-Za-z0-9_]*)\\s*$",
+          "captures": {
+            "1": { "name": "storage.type.system.orthos" },
+            "2": { "name": "entity.name.namespace.domain.orthos" }
+          }
+        },
+        {
+          "match": "^\\s*(one|many)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(:)\\s*([A-Za-z_][A-Za-z0-9_]*)(?:\\s+(by)\\s+([A-Za-z_][A-Za-z0-9_]*))?(?:\\s+(on)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s+(via)\\s+([A-Za-z_][A-Za-z0-9_]*))?",
+          "captures": {
+            "1": { "name": "storage.type.component.orthos" },
+            "2": { "name": "variable.other.component.orthos" },
+            "3": { "name": "punctuation.separator.colon.orthos" },
+            "4": { "name": "entity.name.namespace.orthos" },
+            "5": { "name": "keyword.other.orthos" },
+            "6": { "name": "support.type.primitive.orthos" },
+            "7": { "name": "keyword.other.orthos" },
+            "8": { "name": "variable.other.component.orthos" },
+            "9": { "name": "keyword.other.orthos" },
+            "10": { "name": "variable.other.property.orthos" }
+          }
+        },
+        {
+          "comment": "step every r in remotes [on k] with E",
+          "match": "\\b(step)\\s+(every)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s+(in)\\s+([A-Za-z_][A-Za-z0-9_]*)(?:\\s+(on)\\b)?",
+          "captures": {
+            "1": { "name": "keyword.control.orthos" },
+            "2": { "name": "keyword.control.orthos" },
+            "3": { "name": "variable.parameter.orthos" },
+            "4": { "name": "keyword.operator.word.orthos" },
+            "5": { "name": "variable.other.component.orthos" },
+            "6": { "name": "keyword.other.orthos" }
+          }
+        },
+        {
+          "comment": "count(r in remotes [on p] where ...) / sum(r in remotes [on p], e), in invariants",
+          "match": "\\b(count|sum)\\s*\\(\\s*([A-Za-z_][A-Za-z0-9_]*)\\s+(in)\\s+([A-Za-z_][A-Za-z0-9_]*)(?:\\s+(on)\\b)?",
+          "captures": {
+            "1": { "name": "support.function.aggregate.orthos" },
+            "2": { "name": "variable.parameter.orthos" },
+            "3": { "name": "keyword.operator.word.orthos" },
+            "4": { "name": "variable.other.component.orthos" },
+            "5": { "name": "keyword.other.orthos" }
+          }
+        },
+        {
+          "comment": "step it / step host / create points[k]",
+          "match": "\\b(step|create)\\s+(?:(it)\\b|([A-Za-z_][A-Za-z0-9_]*))",
+          "captures": {
+            "1": { "name": "keyword.control.orthos" },
+            "2": { "name": "variable.language.it.orthos" },
+            "3": { "name": "variable.other.component.orthos" }
+          }
+        },
+        {
+          "comment": "with E(args): the member event a step sends",
+          "match": "\\b(with)\\s+([A-Z][A-Za-z0-9_]*)\\b",
+          "captures": {
+            "1": { "name": "keyword.control.orthos" },
+            "2": { "name": "entity.name.function.event.orthos" }
+          }
+        },
+        {
+          "comment": "all r in remotes (...) / any r in remotes (...)",
+          "match": "\\b(all|any)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s+(in)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": { "name": "keyword.operator.quantifier.orthos" },
+            "2": { "name": "variable.parameter.orthos" },
+            "3": { "name": "keyword.operator.word.orthos" },
+            "4": { "name": "variable.other.component.orthos" }
+          }
+        },
+        {
+          "comment": "r.field / host.status: a member's field (a dot followed by a name; a rule's final dot is followed by a space or the line's end)",
+          "match": "(?<=[A-Za-z0-9_\\]\\)])(\\.)([a-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "punctuation.accessor.orthos" },
+            "2": { "name": "variable.other.property.orthos" }
+          }
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        { "include": "#domain" },
+        { "include": "#version-decl" },
+        { "include": "#type-alias" },
+        { "include": "#entity-block" },
+        { "include": "#states-block" },
+        { "include": "#states-legacy" },
+        { "include": "#initial-decl" },
+        { "include": "#terminal-decl" },
+        { "include": "#events-block" },
+        { "include": "#commands-block" },
+        { "include": "#define-decl" },
+        { "include": "#fn-decl" },
+        { "include": "#contract-clause" },
+        { "include": "#const-decl" },
+        { "include": "#config-decl" },
+        { "include": "#definitions-block" },
+        { "include": "#enum-decl" }
+      ]
+    },
+    "const-decl": {
+      "comment": "const MAX_MS: Int = 600000, in the domain block or a definitions file",
+      "match": "\\b(const)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(:)",
+      "captures": {
+        "1": { "name": "storage.type.const.orthos" },
+        "2": { "name": "variable.other.constant.orthos" },
+        "3": { "name": "punctuation.separator.colon.orthos" }
+      }
+    },
+    "config-decl": {
+      "comment": "config floor_ms: Int where floor_ms >= 0: a value fixed for a deployment",
+      "match": "\\b(config)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(:)",
+      "captures": {
+        "1": { "name": "storage.type.config.orthos" },
+        "2": { "name": "variable.other.constant.config.orthos" },
+        "3": { "name": "punctuation.separator.colon.orthos" }
+      }
+    },
+    "definitions-block": {
+      "comment": "definitions { ... }: a file of shared const and define declarations",
+      "match": "\\b(definitions)\\s*(?=\\{)",
+      "captures": { "1": { "name": "storage.type.definitions.orthos" } }
+    },
+    "domain": {
+      "match": "\\b(domain)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": { "name": "storage.type.domain.orthos" },
+        "2": { "name": "entity.name.namespace.domain.orthos" }
+      }
+    },
+    "version-decl": {
+      "comment": "version 2, in the domain block",
+      "match": "^\\s*(version)\\s+([0-9]+)\\b",
+      "captures": {
+        "1": { "name": "storage.type.version.orthos" },
+        "2": { "name": "constant.numeric.integer.decimal.orthos" }
+      }
+    },
+    "migration": {
+      "comment": "Migration files (.migrate): the header, clauses OldState [where ...] -> NewState, drop field, host ensures, config changes",
+      "patterns": [
+        {
+          "match": "\\b(migration)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "storage.type.migration.orthos" },
+            "2": { "name": "entity.name.namespace.domain.orthos" }
+          }
+        },
+        {
+          "match": "\\b(from|to)(?=\\s+\")",
+          "captures": { "1": { "name": "keyword.control.import.orthos" } }
+        },
+        {
+          "comment": "the old state, right after the clause's ID",
+          "match": "(?<=\\])\\s+([A-Z][A-Za-z0-9_]*)(?=\\s+(?:where\\b|->))",
+          "captures": { "1": { "name": "entity.name.type.state.orthos" } }
+        },
+        {
+          "comment": "-> NewState, ending the clause or followed by its sets",
+          "match": "(->)\\s*([A-Z][A-Za-z0-9_]*)(?=\\s*(?:\\.|$|\\band\\b))",
+          "captures": {
+            "1": { "name": "keyword.operator.migration.orthos" },
+            "2": { "name": "entity.name.type.state.orthos" }
+          }
+        },
+        {
+          "comment": "config floor_ms from 1000 to 5000: a configuration change, up to the item's period",
+          "begin": "(?<=\\])\\s+(config)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s+(from)\\b",
+          "beginCaptures": {
+            "1": { "name": "storage.type.config.orthos" },
+            "2": { "name": "variable.other.constant.config.orthos" },
+            "3": { "name": "keyword.control.orthos" }
+          },
+          "end": "\\.",
+          "patterns": [
+            { "match": "\\b(to)\\b", "captures": { "1": { "name": "keyword.control.orthos" } } },
+            { "include": "#expressions" }
+          ]
+        },
+        {
+          "match": "\\b(drop)\\s+(field)\\b",
+          "captures": {
+            "1": { "name": "keyword.control.orthos" },
+            "2": { "name": "keyword.other.orthos" }
+          }
+        },
+        {
+          "match": "\\b(host)\\s+(ensures)\\b",
+          "captures": {
+            "1": { "name": "keyword.control.orthos" },
+            "2": { "name": "keyword.control.orthos" }
+          }
+        }
+      ]
+    },
+    "type-alias": {
+      "comment": "type Cents = Int, type Percent = Int in 0..100: a named type, with a range",
+      "begin": "^\\s*(type)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(=)",
+      "beginCaptures": {
+        "1": { "name": "storage.type.alias.orthos" },
+        "2": { "name": "entity.name.type.alias.orthos" },
+        "3": { "name": "keyword.operator.assignment.orthos" }
+      },
+      "end": "$",
+      "patterns": [
+        { "include": "#comments" },
+        { "match": "\\bin\\b", "name": "keyword.operator.word.orthos" },
+        { "match": "\\.\\.", "name": "keyword.operator.range.orthos" },
+        { "match": "-?\\b[0-9]+\\b", "name": "constant.numeric.integer.decimal.orthos" },
+        { "include": "#type-expression" }
+      ]
+    },
+    "entity-block": {
+      "begin": "\\b(entity)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(\\{)",
+      "beginCaptures": {
+        "1": { "name": "storage.type.entity.orthos" },
+        "2": { "name": "entity.name.type.entity.orthos" },
+        "3": { "name": "punctuation.section.block.begin.orthos" }
+      },
+      "end": "\\}",
+      "endCaptures": { "0": { "name": "punctuation.section.block.end.orthos" } },
+      "name": "meta.entity.orthos",
+      "patterns": [{ "include": "#fields" }]
+    },
+    "states-block": {
+      "begin": "\\b(states)\\s*(\\{)",
+      "beginCaptures": {
+        "1": { "name": "storage.type.states.orthos" },
+        "2": { "name": "punctuation.section.block.begin.orthos" }
+      },
+      "end": "\\}",
+      "endCaptures": { "0": { "name": "punctuation.section.block.end.orthos" } },
+      "name": "meta.states.orthos",
+      "patterns": [
+        { "include": "#comments" },
+        {
+          "comment": "Per-state payload: Authorized { auth_code: String }",
+          "begin": "\\{",
+          "beginCaptures": { "0": { "name": "punctuation.section.block.begin.orthos" } },
+          "end": "\\}",
+          "endCaptures": { "0": { "name": "punctuation.section.block.end.orthos" } },
+          "patterns": [{ "include": "#fields" }]
+        },
+        { "include": "#state-name" },
+        { "include": "#punctuation" }
+      ]
+    },
+    "initial-decl": {
+      "comment": "initial Created where amount >= 100",
+      "match": "\\b(initial)\\s+([A-Za-z_][A-Za-z0-9_]*)(?:\\s+(where)\\b)?",
+      "captures": {
+        "1": { "name": "storage.type.initial.orthos" },
+        "2": { "name": "entity.name.type.state.orthos" },
+        "3": { "name": "keyword.control.orthos" }
+      }
+    },
+    "terminal-decl": {
+      "comment": "terminal Released, Refunded",
+      "begin": "\\b(terminal)\\b",
+      "beginCaptures": { "1": { "name": "storage.type.terminal.orthos" } },
+      "end": "$",
+      "name": "meta.terminal.orthos",
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#state-name" },
+        { "include": "#punctuation" }
+      ]
+    },
+    "states-legacy": {
+      "comment": "Old form, kept for files not yet migrated: states: A, B",
+      "begin": "\\b(states)\\s*(:)(?!:)",
+      "beginCaptures": {
+        "1": { "name": "storage.type.states.orthos" },
+        "2": { "name": "punctuation.separator.colon.orthos" }
+      },
+      "end": "$",
+      "name": "meta.states.orthos",
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#state-name" },
+        { "include": "#punctuation" }
+      ]
+    },
+    "enum-decl": {
+      "comment": "enum Slot { Primary, Secondary }",
+      "begin": "\\b(enum)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(\\{)",
+      "beginCaptures": {
+        "1": { "name": "storage.type.enum.orthos" },
+        "2": { "name": "entity.name.type.enum.orthos" },
+        "3": { "name": "punctuation.section.block.begin.orthos" }
+      },
+      "end": "\\}",
+      "endCaptures": { "0": { "name": "punctuation.section.block.end.orthos" } },
+      "name": "meta.enum.orthos",
+      "patterns": [
+        { "include": "#comments" },
+        {
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+          "name": "variable.other.enummember.orthos"
+        },
+        { "include": "#punctuation" }
+      ]
+    },
+    "define-decl": {
+      "comment": "define compatible(c: Int, sdk: Int) = ...: the signature; the body is an expression",
+      "begin": "\\b(define)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(\\()",
+      "beginCaptures": {
+        "1": { "name": "storage.type.define.orthos" },
+        "2": { "name": "entity.name.function.predicate.orthos" },
+        "3": { "name": "punctuation.section.parens.begin.orthos" }
+      },
+      "end": "\\)",
+      "endCaptures": { "0": { "name": "punctuation.section.parens.end.orthos" } },
+      "patterns": [{ "include": "#fields" }]
+    },
+    "fn-decl": {
+      "comment": "pure fn refund(paid: Int, ...) -> Int: the signature; requires and ensures clauses follow",
+      "begin": "\\b(pure)\\s+(fn)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(\\()",
+      "beginCaptures": {
+        "1": { "name": "storage.modifier.pure.orthos" },
+        "2": { "name": "storage.type.function.orthos" },
+        "3": { "name": "entity.name.function.pure.orthos" },
+        "4": { "name": "punctuation.section.parens.begin.orthos" }
+      },
+      "end": "(\\))\\s*(->)?",
+      "endCaptures": {
+        "1": { "name": "punctuation.section.parens.end.orthos" },
+        "2": { "name": "keyword.operator.arrow.orthos" }
+      },
+      "patterns": [{ "include": "#fields" }]
+    },
+    "contract-clause": {
+      "comment": "requires P / ensures Q: the contract of a pure function; result is its result in an ensures",
+      "patterns": [
+        {
+          "match": "\\b(requires|ensures)\\b",
+          "captures": { "1": { "name": "keyword.other.contract.orthos" } }
+        }
+      ]
+    },
+    "state-name": {
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+      "name": "entity.name.type.state.orthos"
+    },
+    "events-block": {
+      "begin": "\\b(events)\\s*(\\{)",
+      "beginCaptures": {
+        "1": { "name": "storage.type.events.orthos" },
+        "2": { "name": "punctuation.section.block.begin.orthos" }
+      },
+      "end": "\\}",
+      "endCaptures": { "0": { "name": "punctuation.section.block.end.orthos" } },
+      "name": "meta.events.orthos",
+      "patterns": [
+        { "include": "#comments" },
+        {
+          "comment": "ReserveSku(sku: String) at-least-once: the event may be delivered twice",
+          "match": "\\bat-least-once\\b",
+          "name": "keyword.control.orthos"
+        },
+        {
+          "begin": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(\\()",
+          "beginCaptures": {
+            "1": { "name": "entity.name.function.event.orthos" },
+            "2": { "name": "punctuation.section.parens.begin.orthos" }
+          },
+          "end": "\\)",
+          "endCaptures": { "0": { "name": "punctuation.section.parens.end.orthos" } },
+          "patterns": [
+            {
+              "comment": "per points (c_min: Int), in a system file: one value per member",
+              "begin": "\\b(per)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(\\()",
+              "beginCaptures": {
+                "1": { "name": "keyword.other.orthos" },
+                "2": { "name": "variable.other.component.orthos" },
+                "3": { "name": "punctuation.section.parens.begin.orthos" }
+              },
+              "end": "\\)",
+              "endCaptures": {
+                "0": { "name": "punctuation.section.parens.end.orthos" }
+              },
+              "patterns": [
+                { "include": "#fields" }
+              ]
+            },
+            { "include": "#fields" }]
+        },
+        {
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+          "name": "entity.name.function.event.orthos"
+        },
+        { "include": "#punctuation" }
+      ]
+    },
+    "commands-block": {
+      "begin": "\\b(commands)\\s*(\\{)",
+      "beginCaptures": {
+        "1": { "name": "storage.type.commands.orthos" },
+        "2": { "name": "punctuation.section.block.begin.orthos" }
+      },
+      "end": "\\}",
+      "endCaptures": { "0": { "name": "punctuation.section.block.end.orthos" } },
+      "name": "meta.commands.orthos",
+      "patterns": [
+        { "include": "#comments" },
+        {
+          "comment": "PersistState persists, TransferToSeller(...) irreversible: a command's role for crash consistency",
+          "match": "\\b(?:persists|irreversible)\\b",
+          "name": "keyword.control.orthos"
+        },
+        {
+          "comment": "ChargeCard(...) replies PaymentCaptured | PaymentDeclined: the events that answer a command",
+          "begin": "\\b(replies)\\b",
+          "beginCaptures": { "1": { "name": "keyword.control.orthos" } },
+          "end": "(?=,|\\}|\\b(?:acquires|releases)\\b)",
+          "patterns": [
+            { "include": "#comments" },
+            {
+              "comment": "... correlated by gen: the field that names the attempt a reply answers",
+              "match": "\\b(correlated)\\s+(by)\\s+([A-Za-z_][A-Za-z0-9_]*)\\b",
+              "captures": {
+                "1": { "name": "keyword.control.orthos" },
+                "2": { "name": "keyword.control.orthos" },
+                "3": { "name": "variable.other.property.orthos" }
+              }
+            },
+            { "match": "\\|", "name": "punctuation.separator.alternative.orthos" },
+            { "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b", "name": "entity.name.function.event.orthos" }
+          ]
+        },
+        {
+          "comment": "LockSku(...) acquires sku_lock, Ship(...) releases stock and all sku_lock: the resources a command takes or gives back",
+          "begin": "\\b(acquires|releases)\\b",
+          "beginCaptures": { "1": { "name": "keyword.control.orthos" } },
+          "end": "(?=,|\\}|\\b(?:acquires|releases|replies)\\b)",
+          "patterns": [
+            { "include": "#comments" },
+            { "match": "\\band\\b", "name": "keyword.operator.logical.orthos" },
+            { "match": "\\ball\\b", "name": "keyword.operator.quantifier.orthos" },
+            { "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b", "name": "variable.other.constant.resource.orthos" }
+          ]
+        },
+        {
+          "begin": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(\\()",
+          "beginCaptures": {
+            "1": { "name": "entity.name.function.command.orthos" },
+            "2": { "name": "punctuation.section.parens.begin.orthos" }
+          },
+          "end": "\\)",
+          "endCaptures": { "0": { "name": "punctuation.section.parens.end.orthos" } },
+          "patterns": [{ "include": "#fields" }]
+        },
+        {
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+          "name": "entity.name.function.command.orthos"
+        },
+        { "include": "#punctuation" }
+      ]
+    },
+    "fields": {
+      "comment": "name: Type lists in entity, payload and signature declarations.",
+      "patterns": [
+        { "include": "#comments" },
+        {
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(:)(?!:)",
+          "captures": {
+            "1": { "name": "variable.other.property.orthos" },
+            "2": { "name": "punctuation.separator.colon.orthos" }
+          }
+        },
+        { "include": "#type-expression" },
+        { "include": "#punctuation" }
+      ]
+    },
+    "type-expression": {
+      "patterns": [
+        { "include": "#builtin-types" },
+        {
+          "match": "<",
+          "name": "punctuation.definition.typeparameters.begin.orthos"
+        },
+        {
+          "match": ">",
+          "name": "punctuation.definition.typeparameters.end.orthos"
+        },
+        {
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+          "name": "entity.name.type.orthos"
+        }
+      ]
+    },
+    "builtin-types": {
+      "patterns": [
+        {
+          "match": "\\b(?:Int|Bool|String|State)\\b",
+          "name": "support.type.primitive.orthos"
+        },
+        {
+          "match": "\\b(?:Set|Map)\\b",
+          "name": "support.type.collection.orthos"
+        }
+      ]
+    },
+    "clauses": {
+      "patterns": [
+        { "include": "#event-trigger" },
+        { "include": "#emitted-trigger" },
+        { "include": "#temporal-step" },
+        { "include": "#state-target" },
+        { "include": "#every" },
+        { "include": "#status-compare" },
+        { "include": "#subject" },
+        { "include": "#emit-list" },
+        { "include": "#assignment" }
+      ]
+    },
+    "event-trigger": {
+      "comment": "When Capture(...) occurs; and the triggers of temporal rules, After DisputeOpened / until DisputeResolved / only after Captured, which name a state or an event bare (the grammar cannot tell which). A command, `C is emitted`, is #emitted-trigger.",
+      "match": "\\b(When|After|until|only\\s+after)\\s+([A-Za-z_][A-Za-z0-9_]*)\\b(?!\\s+is\\s+emitted\\b)",
+      "captures": {
+        "1": { "name": "keyword.control.orthos" },
+        "2": { "name": "entity.name.function.event.orthos" }
+      }
+    },
+    "emitted-trigger": {
+      "comment": "A command as a temporal trigger: After ChargeCard is emitted",
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s+(is)\\s+(emitted)\\b",
+      "captures": {
+        "1": { "name": "entity.name.function.command.orthos" },
+        "2": { "name": "keyword.control.orthos" },
+        "3": { "name": "keyword.control.orthos" }
+      }
+    },
+    "temporal-step": {
+      "comment": "What a step does in a temporal rule: enter S / accept E (emit C is #emit-list)",
+      "match": "\\b(?:(enter)\\s+([A-Za-z_][A-Za-z0-9_]*)|(accept)\\s+([A-Za-z_][A-Za-z0-9_]*))\\b",
+      "captures": {
+        "1": { "name": "keyword.control.orthos" },
+        "2": { "name": "entity.name.type.state.orthos" },
+        "3": { "name": "keyword.control.orthos" },
+        "4": { "name": "entity.name.function.event.orthos" }
+      }
+    },
+    "state-target": {
+      "comment": "While in S / stay in S / transition to S, optionally Mod::S",
+      "match": "\\b(?:(While|stay)\\s+(in)|(transition)\\s+(to))\\s+(?:([A-Za-z_][A-Za-z0-9_]*)(::))?([A-Za-z_][A-Za-z0-9_]*)\\b",
+      "captures": {
+        "1": { "name": "keyword.control.orthos" },
+        "2": { "name": "keyword.other.orthos" },
+        "3": { "name": "keyword.control.orthos" },
+        "4": { "name": "keyword.other.orthos" },
+        "5": { "name": "entity.name.namespace.orthos" },
+        "6": { "name": "punctuation.separator.namespace.orthos" },
+        "7": { "name": "entity.name.type.state.orthos" }
+      }
+    },
+    "every": {
+      "match": "\\b(Every)\\s+([A-Za-z_][A-Za-z0-9_]*)\\b",
+      "captures": {
+        "1": { "name": "keyword.control.orthos" },
+        "2": { "name": "entity.name.type.entity.orthos" }
+      }
+    },
+    "status-compare": {
+      "comment": "status == S: the right-hand side is a state name",
+      "match": "\\b(status)\\s*(==|!=)\\s*(?:([A-Za-z_][A-Za-z0-9_]*)(::))?([A-Za-z_][A-Za-z0-9_]*)\\b",
+      "captures": {
+        "1": { "name": "variable.language.status.orthos" },
+        "2": { "name": "keyword.operator.comparison.orthos" },
+        "3": { "name": "entity.name.namespace.orthos" },
+        "4": { "name": "punctuation.separator.namespace.orthos" },
+        "5": { "name": "entity.name.type.state.orthos" }
+      }
+    },
+    "subject": {
+      "comment": "the entity before shall: '..., a Payment shall'",
+      "match": "\\b(?:(an?)\\s+)?([A-Z][A-Za-z0-9_]*)(?=\\s+shall\\b)",
+      "captures": {
+        "1": { "name": "keyword.other.article.orthos" },
+        "2": { "name": "entity.name.type.entity.orthos" }
+      }
+    },
+    "emit-list": {
+      "comment": "emit A, B(x): bare names are commands; arguments are expressions.",
+      "begin": "\\b(emit)\\b",
+      "beginCaptures": { "1": { "name": "keyword.control.orthos" } },
+      "end": "(?=[.\\[]|\\b(?:and|or|until|only|shall)\\b)",
+      "patterns": [
+        { "include": "#comments" },
+        {
+          "begin": "\\(",
+          "beginCaptures": { "0": { "name": "punctuation.section.parens.begin.orthos" } },
+          "end": "\\)",
+          "endCaptures": { "0": { "name": "punctuation.section.parens.end.orthos" } },
+          "patterns": [{ "include": "#expressions" }]
+        },
+        {
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b",
+          "name": "entity.name.function.command.orthos"
+        },
+        { "include": "#punctuation" }
+      ]
+    },
+    "assignment": {
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(=)(?!=)",
+      "captures": {
+        "1": { "name": "variable.other.property.orthos" },
+        "2": { "name": "keyword.operator.assignment.orthos" }
+      }
+    },
+    "expressions": {
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#strings" },
+        { "include": "#quantifier" },
+        { "include": "#qualified-call" },
+        { "include": "#qualified-state" },
+        { "include": "#accessor" },
+        { "include": "#builtin-call" },
+        { "include": "#predicate-call" },
+        { "include": "#builtin-types" },
+        { "include": "#constants" },
+        { "include": "#keywords" },
+        { "include": "#operators" },
+        { "include": "#punctuation" }
+      ]
+    },
+    "quantifier": {
+      "comment": "all s: Slot (...) / any s: Slot (...)",
+      "match": "\\b(all|any)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(:)\\s*([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": { "name": "keyword.operator.quantifier.orthos" },
+        "2": { "name": "variable.parameter.orthos" },
+        "3": { "name": "punctuation.separator.colon.orthos" },
+        "4": { "name": "entity.name.type.enum.orthos" }
+      }
+    },
+    "qualified-call": {
+      "comment": "compat::fits(...): a predicate of an imported definitions file",
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)(::)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()",
+      "captures": {
+        "1": { "name": "entity.name.namespace.orthos" },
+        "2": { "name": "punctuation.separator.namespace.orthos" },
+        "3": { "name": "entity.name.function.predicate.orthos" }
+      }
+    },
+    "qualified-state": {
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)(::)([A-Za-z_][A-Za-z0-9_]*)\\b",
+      "captures": {
+        "1": { "name": "entity.name.namespace.orthos" },
+        "2": { "name": "punctuation.separator.namespace.orthos" },
+        "3": { "name": "entity.name.type.state.orthos" }
+      }
+    },
+    "accessor": {
+      "match": "(->)\\s*([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": { "name": "punctuation.accessor.orthos" },
+        "2": { "name": "variable.other.property.orthos" }
+      }
+    },
+    "builtin-call": {
+      "match": "\\b(?:add|remove|put|set_status)\\b(?=\\s*\\()",
+      "name": "support.function.builtin.orthos"
+    },
+    "predicate-call": {
+      "comment": "compatible(c, sdk): a call of a named predicate",
+      "match": "\\b[a-z_][A-Za-z0-9_]*\\b(?=\\s*\\()",
+      "name": "entity.name.function.predicate.orthos"
+    },
+    "constants": {
+      "patterns": [
+        { "match": "\\b(?:true|false)\\b", "name": "constant.language.boolean.orthos" },
+        { "match": "\\b[0-9]+\\b", "name": "constant.numeric.integer.decimal.orthos" },
+        { "match": "\\bstatus\\b", "name": "variable.language.status.orthos" }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "\\b(?:When|While|Where|where|If|if|otherwise|then|Every|After|until|never|only|enter|accept|occurs|shall|have|emit|transition|stay|set|reject|ignore)\\b",
+          "name": "keyword.control.orthos"
+        },
+        { "match": "\\b(?:and|or|implies|not)\\b", "name": "keyword.operator.logical.orthos" },
+        { "match": "\\bin\\b", "name": "keyword.operator.word.orthos" },
+        { "match": "\\b(?:the|system|to)\\b", "name": "keyword.other.orthos" }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        { "match": "->", "name": "punctuation.accessor.orthos" },
+        { "match": "::", "name": "punctuation.separator.namespace.orthos" },
+        { "match": "==|!=|<=|>=|<|>", "name": "keyword.operator.comparison.orthos" },
+        { "match": "\\+|-", "name": "keyword.operator.arithmetic.orthos" },
+        { "match": "=", "name": "keyword.operator.assignment.orthos" }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        { "match": ",", "name": "punctuation.separator.comma.orthos" },
+        { "match": ":", "name": "punctuation.separator.colon.orthos" },
+        { "match": "\\.", "name": "punctuation.terminator.rule.orthos" },
+        { "match": "\\{", "name": "punctuation.section.block.begin.orthos" },
+        { "match": "\\}", "name": "punctuation.section.block.end.orthos" },
+        { "match": "\\(", "name": "punctuation.section.parens.begin.orthos" },
+        { "match": "\\)", "name": "punctuation.section.parens.end.orthos" },
+        { "match": "\\[", "name": "punctuation.section.brackets.begin.orthos" },
+        { "match": "\\]", "name": "punctuation.section.brackets.end.orthos" }
+      ]
+    }
+  }
+}

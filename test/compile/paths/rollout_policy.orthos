@@ -1,0 +1,7 @@
+// Definitions shared by the specs that import this file (F-19): a
+// definitions file has no generated code of its own, so the harness
+// skips it
+definitions {
+  const MAX_MS: Int = 600000
+  define within(min: Int, floor: Int) = min >= floor and min <= MAX_MS
+}

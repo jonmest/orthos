@@ -1,0 +1,3 @@
+(library
+ (name validate)
+ (libraries ears smt z3))

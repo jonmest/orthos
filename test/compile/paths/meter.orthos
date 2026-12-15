@@ -1,0 +1,25 @@
+// Range types (LANG-02) and named types (LANG-03): parseEvent, create and
+// restore refuse a value outside a range, and the step cannot receive one.
+domain Meter {
+  type Percent = Int in 0..100
+  type Count = Int in 0..
+  type OrderId = String
+  type UserId = String
+  config cap: Percent
+  entity Meter { pct: Percent, hits: Count, order: OrderId, owner: UserId, seen: Set<OrderId> }
+  states { Idle, Active, Closed }
+  initial Idle where pct == 0 and hits == 0
+  terminal Closed
+  events { Open(order: OrderId, owner: UserId), Bump(by: Percent), Close }
+  commands { Report(order: OrderId, pct: Percent, hits: Count) }
+}
+
+[M-01] When Open(order, owner) occurs, if status == Idle,
+       the system shall transition to Active and set order = order, owner = owner, seen = add(seen, order).
+[M-02] When Bump(by) occurs, if status == Active and pct + by <= cap,
+       the system shall stay and set pct = pct + by, hits = hits + 1
+       and emit Report(order, pct + by, hits + 1).
+[M-03] When Bump(by) occurs, if status == Active and pct + by > cap,
+       the system shall reject with "over the cap".
+[M-04] When Close occurs, if status == Active,
+       the system shall transition to Closed and emit Report(order, pct, hits).

@@ -1,0 +1,51 @@
+{
+  "name": "orthos-ears",
+  "displayName": "Orthos EARS",
+  "description": "Syntax highlighting for Orthos .orthos specification, .migrate migration and .system system files, and a language client for `orthos lsp`",
+  "version": "0.2.0",
+  "publisher": "orthos",
+  "private": true,
+  "engines": { "vscode": "^1.82.0" },
+  "categories": ["Programming Languages"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:ears"],
+  "scripts": {
+    "test": "node test/check-grammar.js && node test/check-extension.js"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "ears",
+        "aliases": ["EARS", "ears"],
+        "extensions": [".orthos", ".migrate", ".system"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ears",
+        "scopeName": "source.orthos",
+        "path": "./syntaxes/ears.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Orthos",
+      "properties": {
+        "orthos.path": {
+          "type": "string",
+          "default": "orthos",
+          "markdownDescription": "The `orthos` executable that runs the language server (`orthos lsp`). A name on the `PATH`, or an absolute path."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "orthos.restartServer",
+        "title": "Orthos: Restart Language Server"
+      }
+    ]
+  }
+}

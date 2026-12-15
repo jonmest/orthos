@@ -1,0 +1,7 @@
+// Raising the floor from 1000 to 5000 ms: canaries started under the old
+// floor may run below the new one.
+migration Canary
+  from "versions/canary@1.orthos"
+  to   "canary.orthos"
+
+[CFG-01] config floor_ms from 1000 to 5000.

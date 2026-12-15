@@ -1,0 +1,145 @@
+// Frontend Onboarding Wizard specification
+// 1. Create an organization with a non-empty name
+// 2. Select an application to activate
+// 3. Accept both the general agreement and app-specific agreements
+// 4. Confirm and await backend response (Completed or Failed + Retry)
+
+domain Onboarding {
+  entity Wizard {
+    org_name: String,
+    selected_app: String,
+    general_accepted: Bool,
+    app_agreements_accepted: Bool
+  }
+  states {
+    OrgStep,
+    AppStep,
+    AgreementsStep,
+    ConfirmStep,
+    Submitting,
+    Completed,
+    Failed
+  }
+  initial OrgStep where org_name == "" and selected_app == ""
+    and not general_accepted and not app_agreements_accepted
+  terminal Completed
+  events {
+    SetOrgName(name: String),
+    SelectApp(app: String),
+    AcceptGeneralAgreement,
+    AcceptAppAgreements,
+    ProceedToConfirm,
+    Confirm,
+    BackendSucceeded,
+    BackendFailed(error_code: Int),
+    Retry,
+    GoBack
+  }
+  commands {
+    SubmitOnboarding(org_name: String, selected_app: String) replies BackendSucceeded | BackendFailed,
+    NavigateToDashboard,
+    PersistOnboarding(org_name: String, selected_app: String),
+    ShowError(error_code: Int),
+    ClearError
+  }
+}
+
+// --- Prerequisites & Step Invariants ---
+
+[ONB-01] While in AppStep, Wizard shall have org_name != "".
+[ONB-02] While in AgreementsStep, Wizard shall have org_name != "" and selected_app != "".
+[ONB-03] While in ConfirmStep, Wizard shall have
+         org_name != "" and selected_app != ""
+         and general_accepted and app_agreements_accepted.
+[ONB-04] While in Submitting, Wizard shall have
+         org_name != "" and selected_app != ""
+         and general_accepted and app_agreements_accepted.
+[ONB-05] While in Completed, Wizard shall have
+         org_name != "" and selected_app != ""
+         and general_accepted and app_agreements_accepted.
+[ONB-05B] While in Failed, Wizard shall have
+          org_name != "" and selected_app != ""
+          and general_accepted and app_agreements_accepted.
+
+// --- Forbidden Side-Effect Boundaries ---
+
+[ONB-06] While in OrgStep, a Wizard shall not emit SubmitOnboarding, NavigateToDashboard.
+[ONB-07] While in AppStep, a Wizard shall not emit SubmitOnboarding, NavigateToDashboard.
+[ONB-08] While in AgreementsStep, a Wizard shall not emit SubmitOnboarding, NavigateToDashboard.
+[ONB-09] While in Failed, a Wizard shall not emit NavigateToDashboard.
+
+// --- Wizard Step Transitions ---
+
+[ONB-10] When SetOrgName(name: String) occurs,
+         if status == OrgStep and name != "",
+         the system shall transition to AppStep
+         and set org_name = name.
+
+[ONB-11] When SelectApp(app: String) occurs,
+         if status == AppStep and org_name != "" and app != "",
+         the system shall transition to AgreementsStep
+         and set selected_app = app, app_agreements_accepted = false.
+
+[ONB-12] When AcceptGeneralAgreement() occurs,
+         if status == AgreementsStep,
+         the system shall stay in AgreementsStep
+         and set general_accepted = true.
+
+[ONB-13] When AcceptAppAgreements() occurs,
+         if status == AgreementsStep and selected_app != "",
+         the system shall stay in AgreementsStep
+         and set app_agreements_accepted = true.
+
+[ONB-14] When ProceedToConfirm() occurs,
+         if status == AgreementsStep and general_accepted and app_agreements_accepted,
+         the system shall transition to ConfirmStep.
+
+[ONB-15] When Confirm() occurs,
+         if status == ConfirmStep and org_name != "" and selected_app != ""
+            and general_accepted and app_agreements_accepted,
+         the system shall transition to Submitting
+         and emit SubmitOnboarding(org_name, selected_app).
+
+[ONB-16] When BackendSucceeded() occurs,
+         if status == Submitting,
+         the system shall transition to Completed
+         and emit PersistOnboarding(org_name, selected_app), NavigateToDashboard.
+
+// Every backend failure fails the submission, whatever its error code: the
+// wizard waits for this reply in Submitting, and a rejected reply would
+// leave it submitting forever.
+[ONB-17] When BackendFailed(error_code: Int) occurs,
+         if status == Submitting,
+         the system shall transition to Failed
+         and emit ShowError(error_code).
+
+[ONB-18] When Retry() occurs,
+         if status == Failed,
+         the system shall transition to ConfirmStep
+         and emit ClearError.
+
+[ONB-19] When GoBack() occurs,
+         if status == AppStep,
+         the system shall transition to OrgStep.
+
+[ONB-20] When GoBack() occurs,
+         if status == AgreementsStep,
+         the system shall transition to AppStep.
+
+[ONB-21] When GoBack() occurs,
+         if status == ConfirmStep,
+         the system shall transition to AgreementsStep.
+
+// --- Rejected Inputs ---
+
+[ONB-22] When SetOrgName(name: String) occurs,
+         if status == OrgStep and name == "",
+         the system shall reject with "the organization name must not be empty".
+
+[ONB-23] When SelectApp(app: String) occurs,
+         if status == AppStep and app == "",
+         the system shall reject with "an app must be selected".
+
+[ONB-24] When ProceedToConfirm() occurs,
+         if status == AgreementsStep and ((not general_accepted) or (not app_agreements_accepted)),
+         the system shall reject with "both agreements must be accepted first".

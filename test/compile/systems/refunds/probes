@@ -1,0 +1,7 @@
+// Invariants that do not hold, appended to the system for lint only: each
+// makes system lint report a path, which run_system.sh replays through the
+// generated system step (replay_system_paths.mts).
+[PROBE-01] Every p in payments shall have p.refunded < 50.
+[PROBE-02] Every p in payments shall have sum(r in refunds on p, r.amount) < 50.
+[PROBE-03] Every p in payments shall have count(r in refunds on p where r.amount > 0) < 2.
+[PROBE-04] The system shall have count(r in refunds where r.amount > 0) <= 1.

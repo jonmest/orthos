@@ -1,0 +1,28 @@
+; Target code generators: TypeScript, Rust and OCaml cores, property tests,
+; simulators and system steps, from the model
+
+(library
+ (name codegen)
+ (libraries ears smt system model yojson))
+
+(rule
+ (target runtime.ml)
+ (deps
+  (glob_files runtime/rust/*.rs)
+  (glob_files runtime/ocaml/*.ml)
+  (glob_files runtime/ts/*.ts))
+ (action
+  (with-stdout-to
+   %{target}
+   (run runtime/embed.exe %{deps}))))
+
+(rule
+ (target runtime.mli)
+ (deps
+  (glob_files runtime/rust/*.rs)
+  (glob_files runtime/ocaml/*.ml)
+  (glob_files runtime/ts/*.ts))
+ (action
+  (with-stdout-to
+   %{target}
+   (run runtime/embed.exe --mli %{deps}))))

@@ -1,0 +1,5 @@
+migration Risk
+  from "versions/risk@1.orthos"
+  to   "risk.orthos"
+
+[MIG-01] set score = host ensures score >= 0 and score <= 100.

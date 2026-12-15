@@ -1,0 +1,10 @@
+// A sub-machine for ledger.orthos; it is only ever moved by its parent.
+
+domain Kid {
+  entity Kid { }
+  states { Idle, Active }
+  initial Idle
+  terminal Idle, Active
+  events { }
+  commands { }
+}

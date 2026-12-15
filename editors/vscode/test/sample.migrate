@@ -1,0 +1,34 @@
+// SYNTAX TEST "source.orthos" "migration grammar snapshot"
+
+migration Payment
+// <--------- storage.type.migration.orthos
+//        ^^^^^^^ entity.name.namespace.domain.orthos
+  from "versions/payment@1.orthos"
+//^^^^ keyword.control.import.orthos
+//     ^^^^^^^^^^^^^^^^^^^^^^^^^ string.quoted.double.orthos
+  to   "payment.orthos"
+//^^ keyword.control.import.orthos
+
+[MIG-01] Pending where amount < 100 -> Small.
+// <-------- entity.name.tag.rule-id.orthos
+//       ^^^^^^^ entity.name.type.state.orthos
+//               ^^^^^ keyword.control.orthos
+//                                  ^^ keyword.operator.migration.orthos
+//                                     ^^^^^ entity.name.type.state.orthos
+[MIG-02] Pending -> Large
+//       ^^^^^^^ entity.name.type.state.orthos
+//                  ^^^^^ entity.name.type.state.orthos
+         and set band = "large", risk = host ensures risk >= 0 and risk <= 100.
+//               ^^^^ variable.other.property.orthos
+//                                      ^^^^ keyword.control.orthos
+//                                           ^^^^^^^ keyword.control.orthos
+[MIG-03] drop field legacy_note.
+//       ^^^^ keyword.control.orthos
+//            ^^^^^ keyword.other.orthos
+[MIG-04] set band = "".
+//       ^^^ keyword.control.orthos
+[MIG-05] config fee_cap from 100 to fee_cap >= 200.
+//       ^^^^^^ storage.type.config.orthos
+//              ^^^^^^^ variable.other.constant.config.orthos
+//                      ^^^^ keyword.control.orthos
+//                               ^^ keyword.control.orthos

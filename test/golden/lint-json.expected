@@ -1,0 +1,2374 @@
+=== examples/escrow/escrow.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "examples/escrow/escrow.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 0, "notes": 0 },
+  "findings": [],
+  "evidence": [
+    { "rule": "ESC-01", "level": "proved", "method": "inductive" },
+    { "rule": "ESC-02", "level": "proved", "method": "inductive" },
+    { "rule": "ESC-03", "level": "proved", "method": "inductive" },
+    { "rule": "ESC-04", "level": "proved", "method": "inductive" },
+    { "rule": "ESC-05", "level": "proved", "method": "inductive" },
+    { "rule": "ESC-06", "level": "proved", "method": "inductive" },
+    { "rule": "ESC-07", "level": "proved", "method": "inductive" },
+    { "rule": "ESC-08", "level": "proved", "method": "inductive" },
+    { "rule": "ESC-09", "level": "proved", "method": "inductive" },
+    { "rule": "ESC-10", "level": "proved", "method": "inductive" },
+    { "rule": "ESC-22", "level": "proved", "method": "spacer" },
+    { "rule": "ESC-23", "level": "proved", "method": "spacer" }
+  ]
+}
+[exit 0]
+=== examples/onboarding/onboarding.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "examples/onboarding/onboarding.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 0, "notes": 1 },
+  "findings": [
+    {
+      "severity": "note",
+      "kind": "missing-timeout",
+      "rules": [ "ONB-15" ],
+      "file": "examples/onboarding/onboarding.orthos",
+      "line": null,
+      "message": "waiting state Submitting (entered after emitting SubmitOnboarding) has no timeout handler: add a TimerFired or `timeout` event transition, or mark `waits indefinitely Submitting`",
+      "state": "Submitting",
+      "event": null,
+      "witness": null,
+      "trace_states": null,
+      "counterexample": null,
+      "other_order": null,
+      "suggestion": null
+    }
+  ],
+  "evidence": [
+    { "rule": "ONB-01", "level": "proved", "method": "inductive" },
+    { "rule": "ONB-02", "level": "proved", "method": "inductive" },
+    { "rule": "ONB-03", "level": "proved", "method": "inductive" },
+    { "rule": "ONB-04", "level": "proved", "method": "inductive" },
+    { "rule": "ONB-05", "level": "proved", "method": "inductive" },
+    { "rule": "ONB-05B", "level": "proved", "method": "inductive" },
+    { "rule": "ONB-06", "level": "proved", "method": "inductive" },
+    { "rule": "ONB-07", "level": "proved", "method": "inductive" },
+    { "rule": "ONB-08", "level": "proved", "method": "inductive" },
+    { "rule": "ONB-09", "level": "proved", "method": "inductive" }
+  ]
+}
+[exit 0]
+=== examples/order_saga/shipment.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "examples/order_saga/shipment.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 0, "notes": 2 },
+  "findings": [
+    {
+      "severity": "note",
+      "kind": "missing-timeout",
+      "rules": [ "SHP-08" ],
+      "file": "examples/order_saga/shipment.orthos",
+      "line": null,
+      "message": "waiting state InTransit (entered after emitting DispatchCarrier) has no timeout handler: add a TimerFired or `timeout` event transition, or mark `waits indefinitely InTransit`",
+      "state": "InTransit",
+      "event": null,
+      "witness": null,
+      "trace_states": null,
+      "counterexample": null,
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "note",
+      "kind": "missing-timeout",
+      "rules": [ "SHP-10" ],
+      "file": "examples/order_saga/shipment.orthos",
+      "line": null,
+      "message": "waiting state DeliveryFailed (entered after emitting ScheduleRedelivery) has no timeout handler: add a TimerFired or `timeout` event transition, or mark `waits indefinitely DeliveryFailed`",
+      "state": "DeliveryFailed",
+      "event": null,
+      "witness": null,
+      "trace_states": null,
+      "counterexample": null,
+      "other_order": null,
+      "suggestion": null
+    }
+  ],
+  "evidence": [
+    { "rule": "SHP-02", "level": "proved", "method": "inductive" },
+    { "rule": "SHP-03", "level": "proved", "method": "inductive" },
+    { "rule": "SHP-04", "level": "proved", "method": "inductive" },
+    { "rule": "SHP-17", "level": "proved", "method": "inductive" },
+    { "rule": "SHP-05", "level": "proved", "method": "inductive" },
+    { "rule": "SHP-06", "level": "proved", "method": "inductive" }
+  ]
+}
+[exit 0]
+=== examples/payment/payment.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "examples/payment/payment.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 1, "notes": 0 },
+  "findings": [
+    {
+      "severity": "warning",
+      "kind": "redundant-invariant",
+      "rules": [ "POL-01", "POL-02" ],
+      "file": "examples/payment/payment.orthos",
+      "line": 16,
+      "message": "POL-01 is redundant (subsumed by POL-02)",
+      "state": null,
+      "event": null,
+      "witness": null,
+      "trace_states": null,
+      "counterexample": null,
+      "other_order": null,
+      "suggestion": null
+    }
+  ],
+  "evidence": [
+    { "rule": "POL-01", "level": "proved", "method": "inductive" },
+    { "rule": "POL-02", "level": "proved", "method": "inductive" },
+    { "rule": "POL-03", "level": "proved", "method": "inductive" }
+  ]
+}
+[exit 0]
+=== examples/refunds/payment.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "examples/refunds/payment.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 0, "notes": 0 },
+  "findings": [],
+  "evidence": [
+    { "rule": "P-01", "level": "proved", "method": "inductive" },
+    { "rule": "P-02", "level": "proved", "method": "inductive" }
+  ]
+}
+[exit 0]
+=== examples/refunds/refund.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "examples/refunds/refund.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 0, "notes": 0 },
+  "findings": [],
+  "evidence": [
+    { "rule": "R-01", "level": "proved", "method": "inductive" }
+  ]
+}
+[exit 0]
+=== examples/subscription/subscription.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "examples/subscription/subscription.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 0, "notes": 0 },
+  "findings": [],
+  "evidence": [
+    {
+      "rule": "SUB-01",
+      "level": "proved",
+      "method": "inductive",
+      "assumes": [ "refund" ]
+    },
+    { "rule": "SUB-02", "level": "proved", "method": "inductive" }
+  ]
+}
+[exit 0]
+=== test/compile/paths/gauge.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "test/compile/paths/gauge.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 1, "notes": 0 },
+  "findings": [
+    {
+      "severity": "warning",
+      "kind": "coverage-gap",
+      "rules": [ "GA-10" ],
+      "file": "test/compile/paths/gauge.orthos",
+      "line": 34,
+      "message": "Start in Idle is unhandled for some inputs (no guard of GA-10 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`",
+      "state": "Idle",
+      "event": "Start",
+      "witness": [ { "name": "note", "type": "string", "value": "" } ],
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Idle" },
+          { "name": "used", "type": "int", "value": 0 },
+          { "name": "half", "type": "int", "value": 0 },
+          { "name": "tags", "type": "set", "value": [] },
+          { "name": "seen", "type": "set", "value": [] }
+        ],
+        "steps": [
+          {
+            "event": "Start",
+            "params": [ { "name": "note", "type": "string", "value": "" } ],
+            "outcome": "unhandled",
+            "rule": null,
+            "commands": [],
+            "changes": []
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    }
+  ],
+  "evidence": [
+    { "rule": "GA-01", "level": "proved", "method": "inductive" },
+    { "rule": "GA-02", "level": "proved", "method": "inductive" },
+    { "rule": "GA-03", "level": "proved", "method": "inductive" }
+  ]
+}
+[exit 0]
+=== test/compile/paths/kid.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "test/compile/paths/kid.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 1, "notes": 0 },
+  "findings": [
+    {
+      "severity": "warning",
+      "kind": "unreachable-state",
+      "rules": [],
+      "file": "test/compile/paths/kid.orthos",
+      "line": 6,
+      "message": "Active is not reached within 8 steps of a valid initial state: no rule can lead there, or only through longer paths",
+      "state": "Active",
+      "event": null,
+      "witness": null,
+      "trace_states": null,
+      "counterexample": null,
+      "other_order": null,
+      "suggestion": null
+    }
+  ],
+  "evidence": []
+}
+[exit 0]
+=== test/compile/paths/ledger.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "test/compile/paths/ledger.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 7, "notes": 0 },
+  "findings": [
+    {
+      "severity": "warning",
+      "kind": "coverage-gap",
+      "rules": [ "LG-02", "LG-03" ],
+      "file": "test/compile/paths/ledger.orthos",
+      "line": 31,
+      "message": "Add in Open is unhandled for some inputs (no guard of LG-02, LG-03 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`",
+      "state": "Open",
+      "event": "Add",
+      "witness": [
+        { "name": "n", "type": "int", "value": 2437 },
+        { "name": "tag", "type": "string", "value": "" }
+      ],
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Open" },
+          { "name": "total", "type": "int", "value": 0 },
+          { "name": "note", "type": "string", "value": "" },
+          { "name": "tags", "type": "set", "value": [] },
+          { "name": "amounts", "type": "map", "value": [] },
+          { "name": "owners", "type": "map", "value": [] },
+          { "name": "kids", "type": "map", "value": [] }
+        ],
+        "steps": [
+          {
+            "event": "Add",
+            "params": [
+              { "name": "n", "type": "int", "value": 2437 },
+              { "name": "tag", "type": "string", "value": "" }
+            ],
+            "outcome": "unhandled",
+            "rule": null,
+            "commands": [],
+            "changes": []
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "warning",
+      "kind": "coverage-gap",
+      "rules": [ "LG-04", "LG-05" ],
+      "file": "test/compile/paths/ledger.orthos",
+      "line": 42,
+      "message": "Tag in Open is unhandled for some inputs (no guard of LG-04, LG-05 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`",
+      "state": "Open",
+      "event": "Tag",
+      "witness": [ { "name": "tag", "type": "string", "value": "" } ],
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Open" },
+          { "name": "total", "type": "int", "value": 0 },
+          { "name": "note", "type": "string", "value": "" },
+          { "name": "tags", "type": "set", "value": [] },
+          { "name": "amounts", "type": "map", "value": [] },
+          { "name": "owners", "type": "map", "value": [] },
+          { "name": "kids", "type": "map", "value": [] }
+        ],
+        "steps": [
+          {
+            "event": "Tag",
+            "params": [ { "name": "tag", "type": "string", "value": "" } ],
+            "outcome": "unhandled",
+            "rule": null,
+            "commands": [],
+            "changes": []
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "warning",
+      "kind": "coverage-gap",
+      "rules": [ "LG-06" ],
+      "file": "test/compile/paths/ledger.orthos",
+      "line": 52,
+      "message": "Untag in Open is unhandled for some inputs (no guard of LG-06 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`",
+      "state": "Open",
+      "event": "Untag",
+      "witness": [ { "name": "tag", "type": "string", "value": "" } ],
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Open" },
+          { "name": "total", "type": "int", "value": 0 },
+          { "name": "note", "type": "string", "value": "" },
+          { "name": "tags", "type": "set", "value": [] },
+          { "name": "amounts", "type": "map", "value": [] },
+          { "name": "owners", "type": "map", "value": [] },
+          { "name": "kids", "type": "map", "value": [] }
+        ],
+        "steps": [
+          {
+            "event": "Untag",
+            "params": [ { "name": "tag", "type": "string", "value": "" } ],
+            "outcome": "unhandled",
+            "rule": null,
+            "commands": [],
+            "changes": []
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "warning",
+      "kind": "coverage-gap",
+      "rules": [ "LG-07" ],
+      "file": "test/compile/paths/ledger.orthos",
+      "line": 57,
+      "message": "Spawn in Open is unhandled for some inputs (no guard of LG-07 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`",
+      "state": "Open",
+      "event": "Spawn",
+      "witness": [ { "name": "k", "type": "string", "value": "" } ],
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Open" },
+          { "name": "total", "type": "int", "value": 0 },
+          { "name": "note", "type": "string", "value": "" },
+          { "name": "tags", "type": "set", "value": [] },
+          { "name": "amounts", "type": "map", "value": [] },
+          { "name": "owners", "type": "map", "value": [] },
+          { "name": "kids", "type": "map", "value": [] }
+        ],
+        "steps": [
+          {
+            "event": "Spawn",
+            "params": [ { "name": "k", "type": "string", "value": "" } ],
+            "outcome": "unhandled",
+            "rule": null,
+            "commands": [],
+            "changes": []
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "warning",
+      "kind": "coverage-gap",
+      "rules": [ "LG-08" ],
+      "file": "test/compile/paths/ledger.orthos",
+      "line": 62,
+      "message": "StartReview in Open is unhandled for some inputs (no guard of LG-08 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`",
+      "state": "Open",
+      "event": "StartReview",
+      "witness": [ { "name": "total", "type": "int", "value": 0 } ],
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Open" },
+          { "name": "total", "type": "int", "value": 0 },
+          { "name": "note", "type": "string", "value": "" },
+          { "name": "tags", "type": "set", "value": [] },
+          { "name": "amounts", "type": "map", "value": [] },
+          { "name": "owners", "type": "map", "value": [] },
+          { "name": "kids", "type": "map", "value": [] }
+        ],
+        "steps": [
+          {
+            "event": "StartReview",
+            "params": [],
+            "outcome": "unhandled",
+            "rule": null,
+            "commands": [],
+            "changes": []
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "warning",
+      "kind": "coverage-gap",
+      "rules": [ "LG-09" ],
+      "file": "test/compile/paths/ledger.orthos",
+      "line": 67,
+      "message": "Freeze in Review is unhandled for some inputs (no guard of LG-09 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`",
+      "state": "Review",
+      "event": "Freeze",
+      "witness": [ { "name": "code", "type": "int", "value": 26 } ],
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Open" },
+          { "name": "total", "type": "int", "value": 0 },
+          { "name": "note", "type": "string", "value": "" },
+          { "name": "tags", "type": "set", "value": [] },
+          { "name": "amounts", "type": "map", "value": [] },
+          { "name": "owners", "type": "map", "value": [] },
+          { "name": "kids", "type": "map", "value": [] }
+        ],
+        "steps": [
+          {
+            "event": "Spawn",
+            "params": [ { "name": "k", "type": "string", "value": "a" } ],
+            "outcome": "transitioned",
+            "rule": "LG-07",
+            "commands": [],
+            "changes": [
+              {
+                "name": "kids",
+                "type": "map",
+                "value": [
+                  {
+                    "key": { "type": "string", "value": "a" },
+                    "value": { "type": "state", "value": "Kid::Active" }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "Add",
+            "params": [
+              { "name": "n", "type": "int", "value": 3 },
+              { "name": "tag", "type": "string", "value": "x" }
+            ],
+            "outcome": "transitioned",
+            "rule": "LG-02",
+            "commands": [
+              {
+                "name": "Logged",
+                "args": [
+                  { "name": "total", "type": "int", "value": 0 },
+                  { "name": "n", "type": "int", "value": 3 }
+                ]
+              },
+              { "name": "PersistState", "args": [] }
+            ],
+            "changes": [
+              { "name": "total", "type": "int", "value": 3 },
+              {
+                "name": "tags",
+                "type": "set",
+                "value": [ { "type": "string", "value": "x" } ]
+              },
+              {
+                "name": "amounts",
+                "type": "map",
+                "value": [
+                  {
+                    "key": { "type": "int", "value": 3 },
+                    "value": { "type": "int", "value": 0 }
+                  }
+                ]
+              },
+              {
+                "name": "owners",
+                "type": "map",
+                "value": [
+                  {
+                    "key": { "type": "string", "value": "x" },
+                    "value": { "type": "string", "value": "" }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "StartReview",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "LG-08",
+            "commands": [],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Review" }
+            ]
+          },
+          {
+            "event": "Freeze",
+            "params": [ { "name": "code", "type": "int", "value": 26 } ],
+            "outcome": "unhandled",
+            "rule": null,
+            "commands": [],
+            "changes": []
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "warning",
+      "kind": "deadlock",
+      "rules": [],
+      "file": "test/compile/paths/ledger.orthos",
+      "line": 17,
+      "message": "Frozen has no way out: no transition can fire in it, and the counterexample below reaches it; declare it `terminal` if the lifecycle ends there, or add a transition out of it",
+      "state": "Frozen",
+      "event": null,
+      "witness": null,
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Open" },
+          { "name": "total", "type": "int", "value": 0 },
+          { "name": "note", "type": "string", "value": "" },
+          { "name": "tags", "type": "set", "value": [] },
+          { "name": "amounts", "type": "map", "value": [] },
+          { "name": "owners", "type": "map", "value": [] },
+          { "name": "kids", "type": "map", "value": [] }
+        ],
+        "steps": [
+          {
+            "event": "Spawn",
+            "params": [ { "name": "k", "type": "string", "value": "a" } ],
+            "outcome": "transitioned",
+            "rule": "LG-07",
+            "commands": [],
+            "changes": [
+              {
+                "name": "kids",
+                "type": "map",
+                "value": [
+                  {
+                    "key": { "type": "string", "value": "a" },
+                    "value": { "type": "state", "value": "Kid::Active" }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "Add",
+            "params": [
+              { "name": "n", "type": "int", "value": 9057 },
+              { "name": "tag", "type": "string", "value": "x" }
+            ],
+            "outcome": "transitioned",
+            "rule": "LG-02",
+            "commands": [
+              {
+                "name": "Logged",
+                "args": [
+                  { "name": "total", "type": "int", "value": 0 },
+                  { "name": "n", "type": "int", "value": 9057 }
+                ]
+              },
+              { "name": "PersistState", "args": [] }
+            ],
+            "changes": [
+              { "name": "total", "type": "int", "value": 9057 },
+              {
+                "name": "tags",
+                "type": "set",
+                "value": [ { "type": "string", "value": "x" } ]
+              },
+              {
+                "name": "amounts",
+                "type": "map",
+                "value": [
+                  {
+                    "key": { "type": "int", "value": 9057 },
+                    "value": { "type": "int", "value": 0 }
+                  }
+                ]
+              },
+              {
+                "name": "owners",
+                "type": "map",
+                "value": [
+                  {
+                    "key": { "type": "string", "value": "x" },
+                    "value": { "type": "string", "value": "" }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "event": "StartReview",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "LG-08",
+            "commands": [],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Review" }
+            ]
+          },
+          {
+            "event": "Freeze",
+            "params": [ { "name": "code", "type": "int", "value": 7 } ],
+            "outcome": "transitioned",
+            "rule": "LG-09",
+            "commands": [ { "name": "PersistState", "args": [] } ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Frozen" }
+            ]
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    }
+  ],
+  "evidence": [
+    { "rule": "LG-01", "level": "proved", "method": "inductive" }
+  ]
+}
+[exit 0]
+=== test/compile/paths/meter.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "test/compile/paths/meter.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 0, "notes": 0 },
+  "findings": [],
+  "evidence": []
+}
+[exit 0]
+=== test/compile/paths/refund_roles.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "test/compile/paths/refund_roles.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 0, "notes": 0 },
+  "findings": [],
+  "evidence": [
+    { "rule": "captured:money", "level": "proved", "method": "inductive" },
+    { "rule": "refunded:money", "level": "proved", "method": "inductive" },
+    {
+      "rule": "refunded:at-most:captured",
+      "level": "proved",
+      "method": "inductive"
+    },
+    { "rule": "attempts:counter", "level": "proved", "method": "spacer" }
+  ]
+}
+[exit 0]
+=== test/compile/paths/request.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "test/compile/paths/request.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 0, "notes": 2 },
+  "findings": [
+    {
+      "severity": "note",
+      "kind": "missing-timeout",
+      "rules": [ "RQ-01" ],
+      "file": "test/compile/paths/request.orthos",
+      "line": null,
+      "message": "waiting state Charging (entered after emitting Charge) has no timeout handler: add a TimerFired or `timeout` event transition, or mark `waits indefinitely Charging`",
+      "state": "Charging",
+      "event": null,
+      "witness": null,
+      "trace_states": null,
+      "counterexample": null,
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "note",
+      "kind": "ignored-reply",
+      "rules": [ "RQ-06", "RQ-01" ],
+      "file": "test/compile/paths/request.orthos",
+      "line": 37,
+      "message": "reply ignored in Held: Expired, a reply to Charge (emitted by RQ-01), is only ever ignored there (RQ-06); make sure this is intended (counterexample below)",
+      "state": "Held",
+      "event": "Expired",
+      "witness": [ { "name": "status", "type": "state", "value": "Held" } ],
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Idle" },
+          { "name": "attempts", "type": "int", "value": 0 }
+        ],
+        "steps": [
+          {
+            "event": "Start",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "RQ-01",
+            "commands": [
+              {
+                "name": "Charge",
+                "args": [ { "name": "attempts", "type": "int", "value": 1 } ]
+              }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Charging" },
+              { "name": "attempts", "type": "int", "value": 1 }
+            ]
+          },
+          {
+            "event": "Hold",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "RQ-02",
+            "commands": [],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Held" }
+            ]
+          },
+          {
+            "event": "Expired",
+            "params": [],
+            "outcome": "ignored",
+            "rule": "RQ-06",
+            "commands": [],
+            "changes": []
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    }
+  ],
+  "evidence": []
+}
+[exit 0]
+=== test/compile/paths/retest.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "test/compile/paths/retest.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 0, "notes": 0 },
+  "findings": [],
+  "evidence": [
+    { "rule": "RT-01", "level": "proved", "method": "inductive" }
+  ]
+}
+[exit 0]
+=== test/compile/paths/rollout.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "test/compile/paths/rollout.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 2, "notes": 0 },
+  "findings": [
+    {
+      "severity": "warning",
+      "kind": "coverage-gap",
+      "rules": [ "RO-05" ],
+      "file": "test/compile/paths/rollout.orthos",
+      "line": 24,
+      "message": "Promote in Canary is unhandled for some inputs (no guard of RO-05 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`",
+      "state": "Canary",
+      "event": "Promote",
+      "witness": [ { "name": "min_ms", "type": "int", "value": 0 } ],
+      "trace_states": null,
+      "counterexample": {
+        "config": [
+          { "name": "floor_ms", "type": "int", "value": 0 },
+          { "name": "region", "type": "string", "value": "eu" }
+        ],
+        "initial": [
+          { "name": "status", "type": "state", "value": "Dark" },
+          { "name": "min_ms", "type": "int", "value": 0 },
+          { "name": "owner", "type": "string", "value": "!0!" }
+        ],
+        "steps": [
+          {
+            "event": "Start",
+            "params": [ { "name": "min", "type": "int", "value": 0 } ],
+            "outcome": "transitioned",
+            "rule": "RO-03",
+            "commands": [
+              {
+                "name": "Notify",
+                "args": [
+                  { "name": "region", "type": "string", "value": "eu" },
+                  { "name": "min", "type": "int", "value": 0 }
+                ]
+              }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Canary" },
+              { "name": "owner", "type": "string", "value": "eu" }
+            ]
+          },
+          {
+            "event": "Promote",
+            "params": [],
+            "outcome": "unhandled",
+            "rule": null,
+            "commands": [],
+            "changes": []
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "warning",
+      "kind": "deadlock",
+      "rules": [],
+      "file": "test/compile/paths/rollout.orthos",
+      "line": 12,
+      "message": "Live has no way out: no transition can fire in it, and the counterexample below reaches it; declare it `terminal` if the lifecycle ends there, or add a transition out of it",
+      "state": "Live",
+      "event": null,
+      "witness": null,
+      "trace_states": null,
+      "counterexample": {
+        "config": [
+          { "name": "floor_ms", "type": "int", "value": 0 },
+          { "name": "region", "type": "string", "value": "" }
+        ],
+        "initial": [
+          { "name": "status", "type": "state", "value": "Dark" },
+          { "name": "min_ms", "type": "int", "value": 0 },
+          { "name": "owner", "type": "string", "value": "!0!" }
+        ],
+        "steps": [
+          {
+            "event": "Start",
+            "params": [ { "name": "min", "type": "int", "value": 1 } ],
+            "outcome": "transitioned",
+            "rule": "RO-03",
+            "commands": [
+              {
+                "name": "Notify",
+                "args": [
+                  { "name": "region", "type": "string", "value": "" },
+                  { "name": "min", "type": "int", "value": 1 }
+                ]
+              }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Canary" },
+              { "name": "min_ms", "type": "int", "value": 1 },
+              { "name": "owner", "type": "string", "value": "" }
+            ]
+          },
+          {
+            "event": "Promote",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "RO-05",
+            "commands": [],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Live" }
+            ]
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    }
+  ],
+  "evidence": [
+    { "rule": "RO-01", "level": "proved", "method": "inductive" },
+    { "rule": "RO-02", "level": "proved", "method": "inductive" }
+  ]
+}
+[exit 0]
+=== test/compile/paths/rollout_policy.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "test/compile/paths/rollout_policy.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 0, "notes": 0 },
+  "findings": []
+}
+[exit 0]
+=== test/compile/paths/share.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "test/compile/paths/share.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 1, "notes": 0 },
+  "findings": [
+    {
+      "severity": "warning",
+      "kind": "coverage-gap",
+      "rules": [ "SHR-03", "SHR-04" ],
+      "file": "test/compile/paths/share.orthos",
+      "line": 22,
+      "message": "Divide in Open is unhandled for some inputs (no guard of SHR-03, SHR-04 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`",
+      "state": "Open",
+      "event": "Divide",
+      "witness": [
+        { "name": "total", "type": "int", "value": 26286 },
+        { "name": "parts", "type": "int", "value": 1 },
+        { "name": "n", "type": "int", "value": 1 }
+      ],
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Open" },
+          { "name": "total", "type": "int", "value": 26286 },
+          { "name": "parts", "type": "int", "value": 0 },
+          { "name": "taken", "type": "int", "value": 0 }
+        ],
+        "steps": [
+          {
+            "event": "Add",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "SHR-02",
+            "commands": [],
+            "changes": [ { "name": "parts", "type": "int", "value": 1 } ]
+          },
+          {
+            "event": "Divide",
+            "params": [ { "name": "n", "type": "int", "value": 1 } ],
+            "outcome": "unhandled",
+            "rule": null,
+            "commands": [],
+            "changes": [],
+            "calls": [
+              {
+                "fn": "portion",
+                "args": [
+                  { "type": "int", "value": 26286 },
+                  { "type": "int", "value": 1 }
+                ],
+                "result": { "type": "int", "value": 26287 }
+              }
+            ]
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    }
+  ],
+  "evidence": [
+    {
+      "rule": "SHR-01",
+      "level": "proved",
+      "method": "inductive",
+      "assumes": [ "portion" ]
+    }
+  ]
+}
+[exit 0]
+=== test/compile/paths/status_invariant.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "test/compile/paths/status_invariant.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 1, "notes": 0 },
+  "findings": [
+    {
+      "severity": "warning",
+      "kind": "deadlock",
+      "rules": [],
+      "file": "test/compile/paths/status_invariant.orthos",
+      "line": 7,
+      "message": "Live has no way out: no transition can fire in it, and the counterexample below reaches it; declare it `terminal` if the lifecycle ends there, or add a transition out of it",
+      "state": "Live",
+      "event": null,
+      "witness": null,
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Draft" },
+          { "name": "n", "type": "int", "value": 0 }
+        ],
+        "steps": [
+          {
+            "event": "Publish",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "DR-03",
+            "commands": [],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Live" }
+            ]
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    }
+  ],
+  "evidence": [
+    { "rule": "DR-01", "level": "proved", "method": "inductive" },
+    { "rule": "DR-02", "level": "proved", "method": "inductive" }
+  ]
+}
+[exit 0]
+=== test/compile/paths/window.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "test/compile/paths/window.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 1, "notes": 0 },
+  "findings": [
+    {
+      "severity": "warning",
+      "kind": "deadlock",
+      "rules": [],
+      "file": "test/compile/paths/window.orthos",
+      "line": 10,
+      "message": "Closed has no way out: no transition can fire in it, and the counterexample below reaches it; declare it `terminal` if the lifecycle ends there, or add a transition out of it",
+      "state": "Closed",
+      "event": null,
+      "witness": null,
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Open" },
+          { "name": "floor", "type": "int", "value": 0 },
+          { "name": "min_ms", "type": "int", "value": 0 }
+        ],
+        "steps": [
+          {
+            "event": "Close",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "WIN-04",
+            "commands": [],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Closed" }
+            ]
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    }
+  ],
+  "evidence": [
+    { "rule": "WIN-01", "level": "proved", "method": "inductive" }
+  ]
+}
+[exit 0]
+=== test/fixtures/exp01/escrow.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "test/fixtures/exp01/escrow.orthos",
+  "trace": null,
+  "ok": false,
+  "summary": { "errors": 3, "warnings": 6, "notes": 1 },
+  "findings": [
+    {
+      "severity": "error",
+      "kind": "effect-before-persist",
+      "rules": [ "ESC-11" ],
+      "file": "test/fixtures/exp01/escrow.orthos",
+      "line": 54,
+      "message": "ESC-11 emits ReserveFunds (command 1 of 3) before PersistState (command 2), which saves the state: a crash after the effect leaves the entity in the state before Fund, and Fund, delivered at least once, comes again, fires ESC-11 again and emits ReserveFunds a second time; the counterexample's last step fires ESC-11; emit PersistState first, before ReserveFunds, so that a redelivery finds the new state (commands after it must be safe to retry: give the receiver an idempotency key)",
+      "state": null,
+      "event": "Fund",
+      "witness": [
+        { "name": "status", "type": "state", "value": "Created" },
+        { "name": "amount", "type": "int", "value": 100 },
+        { "name": "kyc_verified", "type": "bool", "value": true },
+        { "name": "deposit_amount", "type": "int", "value": 100 }
+      ],
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Created" },
+          { "name": "amount", "type": "int", "value": 100 },
+          { "name": "fee", "type": "int", "value": 0 },
+          { "name": "kyc_verified", "type": "bool", "value": true },
+          { "name": "dispute_open", "type": "bool", "value": false }
+        ],
+        "steps": [
+          {
+            "event": "Fund",
+            "params": [
+              { "name": "deposit_amount", "type": "int", "value": 100 }
+            ],
+            "outcome": "transitioned",
+            "rule": "ESC-11",
+            "commands": [
+              { "name": "ReserveFunds", "args": [] },
+              { "name": "PersistState", "args": [] },
+              { "name": "EmitAuditLog", "args": [] }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Funded" }
+            ]
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "error",
+      "kind": "effect-before-persist",
+      "rules": [ "ESC-12" ],
+      "file": "test/fixtures/exp01/escrow.orthos",
+      "line": 59,
+      "message": "ESC-12 emits TransferToSeller (command 1 of 3) before PersistState (command 2), which saves the state: a crash after the effect leaves the entity in the state before Release, and Release, delivered at least once, comes again, fires ESC-12 again and emits TransferToSeller a second time; the counterexample's last step fires ESC-12; emit PersistState first, before TransferToSeller, so that a redelivery finds the new state (commands after it must be safe to retry: give the receiver an idempotency key)",
+      "state": null,
+      "event": "Release",
+      "witness": [
+        { "name": "status", "type": "state", "value": "Funded" },
+        { "name": "kyc_verified", "type": "bool", "value": true },
+        { "name": "dispute_open", "type": "bool", "value": false },
+        { "name": "approval_code", "type": "int", "value": 1 }
+      ],
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Created" },
+          { "name": "amount", "type": "int", "value": 100 },
+          { "name": "fee", "type": "int", "value": 0 },
+          { "name": "kyc_verified", "type": "bool", "value": true },
+          { "name": "dispute_open", "type": "bool", "value": false }
+        ],
+        "steps": [
+          {
+            "event": "Fund",
+            "params": [
+              { "name": "deposit_amount", "type": "int", "value": 100 }
+            ],
+            "outcome": "transitioned",
+            "rule": "ESC-11",
+            "commands": [
+              { "name": "ReserveFunds", "args": [] },
+              { "name": "PersistState", "args": [] },
+              { "name": "EmitAuditLog", "args": [] }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Funded" }
+            ]
+          },
+          {
+            "event": "Release",
+            "params": [
+              { "name": "approval_code", "type": "int", "value": 1 }
+            ],
+            "outcome": "transitioned",
+            "rule": "ESC-12",
+            "commands": [
+              { "name": "TransferToSeller", "args": [] },
+              { "name": "PersistState", "args": [] },
+              { "name": "EmitAuditLog", "args": [] }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Released" }
+            ]
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "error",
+      "kind": "effect-before-persist",
+      "rules": [ "ESC-14" ],
+      "file": "test/fixtures/exp01/escrow.orthos",
+      "line": 70,
+      "message": "ESC-14 emits RefundBuyer (command 1 of 3) before PersistState (command 2), which saves the state: a crash after the effect leaves the entity in the state before ResolveRefund, and ResolveRefund, delivered at least once, comes again, fires ESC-14 again and emits RefundBuyer a second time; the counterexample's last step fires ESC-14; emit PersistState first, before RefundBuyer, so that a redelivery finds the new state (commands after it must be safe to retry: give the receiver an idempotency key)",
+      "state": null,
+      "event": "ResolveRefund",
+      "witness": [
+        { "name": "status", "type": "state", "value": "Disputed" },
+        { "name": "dispute_open", "type": "bool", "value": true },
+        { "name": "arbitrator_id", "type": "int", "value": 1 }
+      ],
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Created" },
+          { "name": "amount", "type": "int", "value": 100 },
+          { "name": "fee", "type": "int", "value": 0 },
+          { "name": "kyc_verified", "type": "bool", "value": true },
+          { "name": "dispute_open", "type": "bool", "value": false }
+        ],
+        "steps": [
+          {
+            "event": "Fund",
+            "params": [
+              { "name": "deposit_amount", "type": "int", "value": 100 }
+            ],
+            "outcome": "transitioned",
+            "rule": "ESC-11",
+            "commands": [
+              { "name": "ReserveFunds", "args": [] },
+              { "name": "PersistState", "args": [] },
+              { "name": "EmitAuditLog", "args": [] }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Funded" }
+            ]
+          },
+          {
+            "event": "OpenDispute",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "ESC-13",
+            "commands": [
+              { "name": "NotifyDispute", "args": [] },
+              { "name": "PersistState", "args": [] },
+              { "name": "EmitAuditLog", "args": [] }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Disputed" },
+              { "name": "dispute_open", "type": "bool", "value": true }
+            ]
+          },
+          {
+            "event": "ResolveRefund",
+            "params": [
+              { "name": "arbitrator_id", "type": "int", "value": 1 }
+            ],
+            "outcome": "transitioned",
+            "rule": "ESC-14",
+            "commands": [
+              { "name": "RefundBuyer", "args": [] },
+              { "name": "PersistState", "args": [] },
+              { "name": "EmitAuditLog", "args": [] }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Refunded" },
+              { "name": "dispute_open", "type": "bool", "value": false }
+            ]
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "warning",
+      "kind": "coverage-gap",
+      "rules": [ "ESC-11" ],
+      "file": "test/fixtures/exp01/escrow.orthos",
+      "line": 54,
+      "message": "Fund in Created is unhandled for some inputs (no guard of ESC-11 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`",
+      "state": "Created",
+      "event": "Fund",
+      "witness": [
+        { "name": "amount", "type": "int", "value": 100 },
+        { "name": "kyc_verified", "type": "bool", "value": false },
+        { "name": "deposit_amount", "type": "int", "value": 6 }
+      ],
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Created" },
+          { "name": "amount", "type": "int", "value": 100 },
+          { "name": "fee", "type": "int", "value": 0 },
+          { "name": "kyc_verified", "type": "bool", "value": false },
+          { "name": "dispute_open", "type": "bool", "value": false }
+        ],
+        "steps": [
+          {
+            "event": "Fund",
+            "params": [
+              { "name": "deposit_amount", "type": "int", "value": 6 }
+            ],
+            "outcome": "unhandled",
+            "rule": null,
+            "commands": [],
+            "changes": []
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "warning",
+      "kind": "coverage-gap",
+      "rules": [ "ESC-12" ],
+      "file": "test/fixtures/exp01/escrow.orthos",
+      "line": 59,
+      "message": "Release in Funded is unhandled for some inputs (no guard of ESC-12 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`",
+      "state": "Funded",
+      "event": "Release",
+      "witness": [
+        { "name": "kyc_verified", "type": "bool", "value": true },
+        { "name": "dispute_open", "type": "bool", "value": false },
+        { "name": "approval_code", "type": "int", "value": 0 }
+      ],
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Created" },
+          { "name": "amount", "type": "int", "value": 100 },
+          { "name": "fee", "type": "int", "value": 0 },
+          { "name": "kyc_verified", "type": "bool", "value": true },
+          { "name": "dispute_open", "type": "bool", "value": false }
+        ],
+        "steps": [
+          {
+            "event": "Fund",
+            "params": [
+              { "name": "deposit_amount", "type": "int", "value": 100 }
+            ],
+            "outcome": "transitioned",
+            "rule": "ESC-11",
+            "commands": [
+              { "name": "ReserveFunds", "args": [] },
+              { "name": "PersistState", "args": [] },
+              { "name": "EmitAuditLog", "args": [] }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Funded" }
+            ]
+          },
+          {
+            "event": "Release",
+            "params": [
+              { "name": "approval_code", "type": "int", "value": 0 }
+            ],
+            "outcome": "unhandled",
+            "rule": null,
+            "commands": [],
+            "changes": []
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "warning",
+      "kind": "coverage-gap",
+      "rules": [ "ESC-14" ],
+      "file": "test/fixtures/exp01/escrow.orthos",
+      "line": 70,
+      "message": "ResolveRefund in Disputed is unhandled for some inputs (no guard of ESC-14 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`",
+      "state": "Disputed",
+      "event": "ResolveRefund",
+      "witness": [
+        { "name": "dispute_open", "type": "bool", "value": true },
+        { "name": "arbitrator_id", "type": "int", "value": 0 }
+      ],
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Created" },
+          { "name": "amount", "type": "int", "value": 100 },
+          { "name": "fee", "type": "int", "value": 0 },
+          { "name": "kyc_verified", "type": "bool", "value": true },
+          { "name": "dispute_open", "type": "bool", "value": false }
+        ],
+        "steps": [
+          {
+            "event": "Fund",
+            "params": [
+              { "name": "deposit_amount", "type": "int", "value": 100 }
+            ],
+            "outcome": "transitioned",
+            "rule": "ESC-11",
+            "commands": [
+              { "name": "ReserveFunds", "args": [] },
+              { "name": "PersistState", "args": [] },
+              { "name": "EmitAuditLog", "args": [] }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Funded" }
+            ]
+          },
+          {
+            "event": "OpenDispute",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "ESC-13",
+            "commands": [
+              { "name": "NotifyDispute", "args": [] },
+              { "name": "PersistState", "args": [] },
+              { "name": "EmitAuditLog", "args": [] }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Disputed" },
+              { "name": "dispute_open", "type": "bool", "value": true }
+            ]
+          },
+          {
+            "event": "ResolveRefund",
+            "params": [
+              { "name": "arbitrator_id", "type": "int", "value": 0 }
+            ],
+            "outcome": "unhandled",
+            "rule": null,
+            "commands": [],
+            "changes": []
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "warning",
+      "kind": "deadlock",
+      "rules": [],
+      "file": "test/fixtures/exp01/escrow.orthos",
+      "line": 18,
+      "message": "Released has no way out: no transition can fire in it, and the counterexample below reaches it; declare it `terminal` if the lifecycle ends there, or add a transition out of it",
+      "state": "Released",
+      "event": null,
+      "witness": null,
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Created" },
+          { "name": "amount", "type": "int", "value": 100 },
+          { "name": "fee", "type": "int", "value": 0 },
+          { "name": "kyc_verified", "type": "bool", "value": true },
+          { "name": "dispute_open", "type": "bool", "value": false }
+        ],
+        "steps": [
+          {
+            "event": "Fund",
+            "params": [
+              { "name": "deposit_amount", "type": "int", "value": 100 }
+            ],
+            "outcome": "transitioned",
+            "rule": "ESC-11",
+            "commands": [
+              { "name": "ReserveFunds", "args": [] },
+              { "name": "PersistState", "args": [] },
+              { "name": "EmitAuditLog", "args": [] }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Funded" }
+            ]
+          },
+          {
+            "event": "Release",
+            "params": [
+              { "name": "approval_code", "type": "int", "value": 1 }
+            ],
+            "outcome": "transitioned",
+            "rule": "ESC-12",
+            "commands": [
+              { "name": "TransferToSeller", "args": [] },
+              { "name": "PersistState", "args": [] },
+              { "name": "EmitAuditLog", "args": [] }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Released" }
+            ]
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "warning",
+      "kind": "deadlock",
+      "rules": [],
+      "file": "test/fixtures/exp01/escrow.orthos",
+      "line": 18,
+      "message": "Refunded has no way out: no transition can fire in it, and the counterexample below reaches it; declare it `terminal` if the lifecycle ends there, or add a transition out of it",
+      "state": "Refunded",
+      "event": null,
+      "witness": null,
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Created" },
+          { "name": "amount", "type": "int", "value": 100 },
+          { "name": "fee", "type": "int", "value": 0 },
+          { "name": "kyc_verified", "type": "bool", "value": true },
+          { "name": "dispute_open", "type": "bool", "value": false }
+        ],
+        "steps": [
+          {
+            "event": "Fund",
+            "params": [
+              { "name": "deposit_amount", "type": "int", "value": 100 }
+            ],
+            "outcome": "transitioned",
+            "rule": "ESC-11",
+            "commands": [
+              { "name": "ReserveFunds", "args": [] },
+              { "name": "PersistState", "args": [] },
+              { "name": "EmitAuditLog", "args": [] }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Funded" }
+            ]
+          },
+          {
+            "event": "OpenDispute",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "ESC-13",
+            "commands": [
+              { "name": "NotifyDispute", "args": [] },
+              { "name": "PersistState", "args": [] },
+              { "name": "EmitAuditLog", "args": [] }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Disputed" },
+              { "name": "dispute_open", "type": "bool", "value": true }
+            ]
+          },
+          {
+            "event": "ResolveRefund",
+            "params": [
+              { "name": "arbitrator_id", "type": "int", "value": 1 }
+            ],
+            "outcome": "transitioned",
+            "rule": "ESC-14",
+            "commands": [
+              { "name": "RefundBuyer", "args": [] },
+              { "name": "PersistState", "args": [] },
+              { "name": "EmitAuditLog", "args": [] }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Refunded" },
+              { "name": "dispute_open", "type": "bool", "value": false }
+            ]
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "warning",
+      "kind": "deadlock",
+      "rules": [],
+      "file": "test/fixtures/exp01/escrow.orthos",
+      "line": 18,
+      "message": "Cancelled has no way out: no transition can fire in it, and the counterexample below reaches it; declare it `terminal` if the lifecycle ends there, or add a transition out of it",
+      "state": "Cancelled",
+      "event": null,
+      "witness": null,
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "Created" },
+          { "name": "amount", "type": "int", "value": 100 },
+          { "name": "fee", "type": "int", "value": 0 },
+          { "name": "kyc_verified", "type": "bool", "value": false },
+          { "name": "dispute_open", "type": "bool", "value": false }
+        ],
+        "steps": [
+          {
+            "event": "Cancel",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "ESC-15",
+            "commands": [
+              { "name": "PersistState", "args": [] },
+              { "name": "EmitAuditLog", "args": [] }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Cancelled" }
+            ]
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "note",
+      "kind": "coverage-gap",
+      "rules": [ "ESC-13" ],
+      "file": "test/fixtures/exp01/escrow.orthos",
+      "line": 64,
+      "message": "OpenDispute in Funded is unhandled for some inputs (no guard of ESC-13 holds), but only in states not reached within 8 steps (witness is such a state)",
+      "state": "Funded",
+      "event": "OpenDispute",
+      "witness": [
+        { "name": "dispute_open", "type": "bool", "value": true }
+      ],
+      "trace_states": null,
+      "counterexample": null,
+      "other_order": null,
+      "suggestion": null
+    }
+  ],
+  "evidence": [
+    { "rule": "ESC-01", "level": "proved", "method": "inductive" },
+    { "rule": "ESC-02", "level": "proved", "method": "inductive" },
+    { "rule": "ESC-03", "level": "proved", "method": "inductive" },
+    { "rule": "ESC-04", "level": "proved", "method": "inductive" },
+    { "rule": "ESC-05", "level": "proved", "method": "inductive" },
+    { "rule": "ESC-06", "level": "proved", "method": "inductive" },
+    { "rule": "ESC-07", "level": "proved", "method": "inductive" },
+    { "rule": "ESC-08", "level": "proved", "method": "inductive" },
+    { "rule": "ESC-09", "level": "proved", "method": "inductive" },
+    { "rule": "ESC-10", "level": "proved", "method": "inductive" }
+  ]
+}
+[exit 1]
+=== test/fixtures/exp01/shipment.orthos
+{
+  "version": 1,
+  "command": "lint",
+  "file": "test/fixtures/exp01/shipment.orthos",
+  "trace": null,
+  "ok": true,
+  "summary": { "errors": 0, "warnings": 5, "notes": 1 },
+  "findings": [
+    {
+      "severity": "warning",
+      "kind": "coverage-gap",
+      "rules": [ "SHP-07" ],
+      "file": "test/fixtures/exp01/shipment.orthos",
+      "line": 44,
+      "message": "GenerateLabel in PendingLabel is unhandled for some inputs (no guard of SHP-07 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`",
+      "state": "PendingLabel",
+      "event": "GenerateLabel",
+      "witness": [
+        { "name": "carrier_name", "type": "string", "value": "" },
+        { "name": "tracking", "type": "string", "value": "!0!" }
+      ],
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "PendingLabel" },
+          { "name": "carrier", "type": "string", "value": "" },
+          { "name": "tracking_number", "type": "string", "value": "" },
+          { "name": "delivery_attempts", "type": "int", "value": 0 }
+        ],
+        "steps": [
+          {
+            "event": "GenerateLabel",
+            "params": [
+              { "name": "carrier_name", "type": "string", "value": "" },
+              { "name": "tracking", "type": "string", "value": "!0!" }
+            ],
+            "outcome": "unhandled",
+            "rule": null,
+            "commands": [],
+            "changes": []
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "warning",
+      "kind": "coverage-gap",
+      "rules": [ "SHP-11" ],
+      "file": "test/fixtures/exp01/shipment.orthos",
+      "line": 66,
+      "message": "RetryDelivery in DeliveryFailed is unhandled for some inputs (no guard of SHP-11 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`",
+      "state": "DeliveryFailed",
+      "event": "RetryDelivery",
+      "witness": [
+        { "name": "carrier", "type": "string", "value": "BF" },
+        { "name": "tracking_number", "type": "string", "value": "A" },
+        { "name": "delivery_attempts", "type": "int", "value": 3 }
+      ],
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "PendingLabel" },
+          { "name": "carrier", "type": "string", "value": "" },
+          { "name": "tracking_number", "type": "string", "value": "" },
+          { "name": "delivery_attempts", "type": "int", "value": 0 }
+        ],
+        "steps": [
+          {
+            "event": "GenerateLabel",
+            "params": [
+              { "name": "carrier_name", "type": "string", "value": "BF" },
+              { "name": "tracking", "type": "string", "value": "A" }
+            ],
+            "outcome": "transitioned",
+            "rule": "SHP-07",
+            "commands": [
+              {
+                "name": "PrintShippingLabel",
+                "args": [
+                  { "name": "carrier_name", "type": "string", "value": "BF" },
+                  { "name": "tracking", "type": "string", "value": "A" }
+                ]
+              }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "LabelCreated" },
+              { "name": "carrier", "type": "string", "value": "BF" },
+              { "name": "tracking_number", "type": "string", "value": "A" }
+            ]
+          },
+          {
+            "event": "HandOffToCarrier",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "SHP-08",
+            "commands": [
+              {
+                "name": "DispatchCarrier",
+                "args": [
+                  { "name": "carrier", "type": "string", "value": "BF" },
+                  {
+                    "name": "tracking_number",
+                    "type": "string",
+                    "value": "A"
+                  }
+                ]
+              }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "InTransit" }
+            ]
+          },
+          {
+            "event": "DeliveryAttemptFailed",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "SHP-10",
+            "commands": [
+              {
+                "name": "ScheduleRedelivery",
+                "args": [
+                  {
+                    "name": "tracking_number",
+                    "type": "string",
+                    "value": "A"
+                  }
+                ]
+              }
+            ],
+            "changes": [
+              {
+                "name": "status",
+                "type": "state",
+                "value": "DeliveryFailed"
+              },
+              { "name": "delivery_attempts", "type": "int", "value": 1 }
+            ]
+          },
+          {
+            "event": "RetryDelivery",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "SHP-11",
+            "commands": [
+              {
+                "name": "DispatchCarrier",
+                "args": [
+                  { "name": "carrier", "type": "string", "value": "BF" },
+                  {
+                    "name": "tracking_number",
+                    "type": "string",
+                    "value": "A"
+                  }
+                ]
+              }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "InTransit" }
+            ]
+          },
+          {
+            "event": "DeliveryAttemptFailed",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "SHP-10",
+            "commands": [
+              {
+                "name": "ScheduleRedelivery",
+                "args": [
+                  {
+                    "name": "tracking_number",
+                    "type": "string",
+                    "value": "A"
+                  }
+                ]
+              }
+            ],
+            "changes": [
+              {
+                "name": "status",
+                "type": "state",
+                "value": "DeliveryFailed"
+              },
+              { "name": "delivery_attempts", "type": "int", "value": 2 }
+            ]
+          },
+          {
+            "event": "RetryDelivery",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "SHP-11",
+            "commands": [
+              {
+                "name": "DispatchCarrier",
+                "args": [
+                  { "name": "carrier", "type": "string", "value": "BF" },
+                  {
+                    "name": "tracking_number",
+                    "type": "string",
+                    "value": "A"
+                  }
+                ]
+              }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "InTransit" }
+            ]
+          },
+          {
+            "event": "DeliveryAttemptFailed",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "SHP-10",
+            "commands": [
+              {
+                "name": "ScheduleRedelivery",
+                "args": [
+                  {
+                    "name": "tracking_number",
+                    "type": "string",
+                    "value": "A"
+                  }
+                ]
+              }
+            ],
+            "changes": [
+              {
+                "name": "status",
+                "type": "state",
+                "value": "DeliveryFailed"
+              },
+              { "name": "delivery_attempts", "type": "int", "value": 3 }
+            ]
+          },
+          {
+            "event": "RetryDelivery",
+            "params": [],
+            "outcome": "unhandled",
+            "rule": null,
+            "commands": [],
+            "changes": []
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "warning",
+      "kind": "coverage-gap",
+      "rules": [ "SHP-12" ],
+      "file": "test/fixtures/exp01/shipment.orthos",
+      "line": 71,
+      "message": "ReturnToSender in DeliveryFailed is unhandled for some inputs (no guard of SHP-12 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`",
+      "state": "DeliveryFailed",
+      "event": "ReturnToSender",
+      "witness": [
+        { "name": "delivery_attempts", "type": "int", "value": 1 }
+      ],
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "PendingLabel" },
+          { "name": "carrier", "type": "string", "value": "" },
+          { "name": "tracking_number", "type": "string", "value": "" },
+          { "name": "delivery_attempts", "type": "int", "value": 0 }
+        ],
+        "steps": [
+          {
+            "event": "GenerateLabel",
+            "params": [
+              { "name": "carrier_name", "type": "string", "value": "B" },
+              { "name": "tracking", "type": "string", "value": "A" }
+            ],
+            "outcome": "transitioned",
+            "rule": "SHP-07",
+            "commands": [
+              {
+                "name": "PrintShippingLabel",
+                "args": [
+                  { "name": "carrier_name", "type": "string", "value": "B" },
+                  { "name": "tracking", "type": "string", "value": "A" }
+                ]
+              }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "LabelCreated" },
+              { "name": "carrier", "type": "string", "value": "B" },
+              { "name": "tracking_number", "type": "string", "value": "A" }
+            ]
+          },
+          {
+            "event": "HandOffToCarrier",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "SHP-08",
+            "commands": [
+              {
+                "name": "DispatchCarrier",
+                "args": [
+                  { "name": "carrier", "type": "string", "value": "B" },
+                  {
+                    "name": "tracking_number",
+                    "type": "string",
+                    "value": "A"
+                  }
+                ]
+              }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "InTransit" }
+            ]
+          },
+          {
+            "event": "DeliveryAttemptFailed",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "SHP-10",
+            "commands": [
+              {
+                "name": "ScheduleRedelivery",
+                "args": [
+                  {
+                    "name": "tracking_number",
+                    "type": "string",
+                    "value": "A"
+                  }
+                ]
+              }
+            ],
+            "changes": [
+              {
+                "name": "status",
+                "type": "state",
+                "value": "DeliveryFailed"
+              },
+              { "name": "delivery_attempts", "type": "int", "value": 1 }
+            ]
+          },
+          {
+            "event": "ReturnToSender",
+            "params": [],
+            "outcome": "unhandled",
+            "rule": null,
+            "commands": [],
+            "changes": []
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "warning",
+      "kind": "deadlock",
+      "rules": [],
+      "file": "test/fixtures/exp01/shipment.orthos",
+      "line": 18,
+      "message": "Delivered has no way out: no transition can fire in it, and the counterexample below reaches it; declare it `terminal` if the lifecycle ends there, or add a transition out of it",
+      "state": "Delivered",
+      "event": null,
+      "witness": null,
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "PendingLabel" },
+          { "name": "carrier", "type": "string", "value": "" },
+          { "name": "tracking_number", "type": "string", "value": "" },
+          { "name": "delivery_attempts", "type": "int", "value": 0 }
+        ],
+        "steps": [
+          {
+            "event": "GenerateLabel",
+            "params": [
+              { "name": "carrier_name", "type": "string", "value": "B" },
+              { "name": "tracking", "type": "string", "value": "A" }
+            ],
+            "outcome": "transitioned",
+            "rule": "SHP-07",
+            "commands": [
+              {
+                "name": "PrintShippingLabel",
+                "args": [
+                  { "name": "carrier_name", "type": "string", "value": "B" },
+                  { "name": "tracking", "type": "string", "value": "A" }
+                ]
+              }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "LabelCreated" },
+              { "name": "carrier", "type": "string", "value": "B" },
+              { "name": "tracking_number", "type": "string", "value": "A" }
+            ]
+          },
+          {
+            "event": "HandOffToCarrier",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "SHP-08",
+            "commands": [
+              {
+                "name": "DispatchCarrier",
+                "args": [
+                  { "name": "carrier", "type": "string", "value": "B" },
+                  {
+                    "name": "tracking_number",
+                    "type": "string",
+                    "value": "A"
+                  }
+                ]
+              }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "InTransit" }
+            ]
+          },
+          {
+            "event": "ConfirmDelivery",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "SHP-09",
+            "commands": [
+              {
+                "name": "NotifyDelivered",
+                "args": [
+                  {
+                    "name": "tracking_number",
+                    "type": "string",
+                    "value": "A"
+                  }
+                ]
+              }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Delivered" }
+            ]
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "warning",
+      "kind": "deadlock",
+      "rules": [],
+      "file": "test/fixtures/exp01/shipment.orthos",
+      "line": 18,
+      "message": "Returned has no way out: no transition can fire in it, and the counterexample below reaches it; declare it `terminal` if the lifecycle ends there, or add a transition out of it",
+      "state": "Returned",
+      "event": null,
+      "witness": null,
+      "trace_states": null,
+      "counterexample": {
+        "initial": [
+          { "name": "status", "type": "state", "value": "PendingLabel" },
+          { "name": "carrier", "type": "string", "value": "" },
+          { "name": "tracking_number", "type": "string", "value": "" },
+          { "name": "delivery_attempts", "type": "int", "value": 0 }
+        ],
+        "steps": [
+          {
+            "event": "GenerateLabel",
+            "params": [
+              { "name": "carrier_name", "type": "string", "value": "BE" },
+              { "name": "tracking", "type": "string", "value": "A" }
+            ],
+            "outcome": "transitioned",
+            "rule": "SHP-07",
+            "commands": [
+              {
+                "name": "PrintShippingLabel",
+                "args": [
+                  { "name": "carrier_name", "type": "string", "value": "BE" },
+                  { "name": "tracking", "type": "string", "value": "A" }
+                ]
+              }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "LabelCreated" },
+              { "name": "carrier", "type": "string", "value": "BE" },
+              { "name": "tracking_number", "type": "string", "value": "A" }
+            ]
+          },
+          {
+            "event": "HandOffToCarrier",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "SHP-08",
+            "commands": [
+              {
+                "name": "DispatchCarrier",
+                "args": [
+                  { "name": "carrier", "type": "string", "value": "BE" },
+                  {
+                    "name": "tracking_number",
+                    "type": "string",
+                    "value": "A"
+                  }
+                ]
+              }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "InTransit" }
+            ]
+          },
+          {
+            "event": "DeliveryAttemptFailed",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "SHP-10",
+            "commands": [
+              {
+                "name": "ScheduleRedelivery",
+                "args": [
+                  {
+                    "name": "tracking_number",
+                    "type": "string",
+                    "value": "A"
+                  }
+                ]
+              }
+            ],
+            "changes": [
+              {
+                "name": "status",
+                "type": "state",
+                "value": "DeliveryFailed"
+              },
+              { "name": "delivery_attempts", "type": "int", "value": 1 }
+            ]
+          },
+          {
+            "event": "RetryDelivery",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "SHP-11",
+            "commands": [
+              {
+                "name": "DispatchCarrier",
+                "args": [
+                  { "name": "carrier", "type": "string", "value": "BE" },
+                  {
+                    "name": "tracking_number",
+                    "type": "string",
+                    "value": "A"
+                  }
+                ]
+              }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "InTransit" }
+            ]
+          },
+          {
+            "event": "DeliveryAttemptFailed",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "SHP-10",
+            "commands": [
+              {
+                "name": "ScheduleRedelivery",
+                "args": [
+                  {
+                    "name": "tracking_number",
+                    "type": "string",
+                    "value": "A"
+                  }
+                ]
+              }
+            ],
+            "changes": [
+              {
+                "name": "status",
+                "type": "state",
+                "value": "DeliveryFailed"
+              },
+              { "name": "delivery_attempts", "type": "int", "value": 2 }
+            ]
+          },
+          {
+            "event": "RetryDelivery",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "SHP-11",
+            "commands": [
+              {
+                "name": "DispatchCarrier",
+                "args": [
+                  { "name": "carrier", "type": "string", "value": "BE" },
+                  {
+                    "name": "tracking_number",
+                    "type": "string",
+                    "value": "A"
+                  }
+                ]
+              }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "InTransit" }
+            ]
+          },
+          {
+            "event": "DeliveryAttemptFailed",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "SHP-10",
+            "commands": [
+              {
+                "name": "ScheduleRedelivery",
+                "args": [
+                  {
+                    "name": "tracking_number",
+                    "type": "string",
+                    "value": "A"
+                  }
+                ]
+              }
+            ],
+            "changes": [
+              {
+                "name": "status",
+                "type": "state",
+                "value": "DeliveryFailed"
+              },
+              { "name": "delivery_attempts", "type": "int", "value": 3 }
+            ]
+          },
+          {
+            "event": "ReturnToSender",
+            "params": [],
+            "outcome": "transitioned",
+            "rule": "SHP-12",
+            "commands": [
+              {
+                "name": "InitiateCarrierReturn",
+                "args": [
+                  {
+                    "name": "tracking_number",
+                    "type": "string",
+                    "value": "A"
+                  }
+                ]
+              }
+            ],
+            "changes": [
+              { "name": "status", "type": "state", "value": "Returned" }
+            ]
+          }
+        ]
+      },
+      "other_order": null,
+      "suggestion": null
+    },
+    {
+      "severity": "note",
+      "kind": "coverage-gap",
+      "rules": [ "SHP-10" ],
+      "file": "test/fixtures/exp01/shipment.orthos",
+      "line": 60,
+      "message": "DeliveryAttemptFailed in InTransit is unhandled for some inputs (no guard of SHP-10 holds), but only in states not reached within 8 steps (witness is such a state)",
+      "state": "InTransit",
+      "event": "DeliveryAttemptFailed",
+      "witness": [
+        { "name": "delivery_attempts", "type": "int", "value": 3 }
+      ],
+      "trace_states": null,
+      "counterexample": null,
+      "other_order": null,
+      "suggestion": null
+    }
+  ],
+  "evidence": [
+    { "rule": "SHP-01", "level": "proved", "method": "inductive" },
+    { "rule": "SHP-02", "level": "proved", "method": "inductive" },
+    { "rule": "SHP-03", "level": "proved", "method": "inductive" },
+    { "rule": "SHP-04", "level": "proved", "method": "inductive" },
+    { "rule": "SHP-05", "level": "proved", "method": "inductive" },
+    { "rule": "SHP-06", "level": "proved", "method": "inductive" }
+  ]
+}
+[exit 0]

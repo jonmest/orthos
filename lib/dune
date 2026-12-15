@@ -1,0 +1,7 @@
+; Every library module has an interface (docs/STYLE.md): a module without an
+; .mli is an error (warning 70, missing-mli).
+
+(env
+ (_
+  (flags
+   (:standard -w @70))))

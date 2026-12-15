@@ -1,0 +1,31 @@
+// An upload: sent, retried after a failure, and deleted once it is done
+// with. The equivalence tests refactor it by hand (upload_merged.orthos,
+// upload_renamed.orthos).
+
+domain Upload {
+  entity Upload { file_id: String, retry_count: Int }
+  states { Queued, Sending, Sent, Failed, Discarded }
+  initial Queued where file_id == "" and retry_count == 0
+  terminal Discarded
+  events { Start(id: String), Done, Fail, Retry, Discard }
+  commands { SendFile(file_id: String), DeleteFile(file_id: String) }
+}
+
+[UP-01] Every Upload shall have retry_count >= 0.
+[UP-02] While in Sending, Upload shall have file_id != "".
+[UP-03] While in Failed, Upload shall have file_id != "".
+
+[UP-10] When Start(id) occurs, if status == Queued and id != "",
+        the system shall transition to Sending and set file_id = id and emit SendFile(id).
+[UP-11] When Done occurs, if status == Sending,
+        the system shall transition to Sent.
+[UP-12] When Fail occurs, if status == Sending,
+        the system shall transition to Failed and set retry_count = retry_count + 1.
+[UP-13] When Retry occurs, if status == Failed and file_id != "",
+        the system shall transition to Sending and emit SendFile(file_id).
+[UP-14] When Discard occurs, if status == Sent,
+        the system shall transition to Discarded and emit DeleteFile(file_id).
+[UP-15] When Discard occurs, if status == Failed,
+        the system shall transition to Discarded and emit DeleteFile(file_id).
+[UP-16] When Start(id) occurs, if status == Queued and id == "",
+        the system shall reject with "an upload needs a file".

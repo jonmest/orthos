@@ -1,0 +1,670 @@
+=== examples/escrow/escrow.orthos
+# Assurance Report — Escrow
+
+- **Spec hash:** `sha256:ab92fd3def1ecc2424cbea3671a1c70a5ac20d940f3eb32257ae8fe4f041704f`
+- **BMC search depth:** 8
+- **Findings:** 0 errors, 0 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+| `ESC-01` | invariant | proved (inductive) | — | — |
+| `ESC-02` | invariant | proved (inductive) | — | — |
+| `ESC-03` | invariant | proved (inductive) | — | — |
+| `ESC-04` | invariant | proved (inductive) | — | — |
+| `ESC-05` | invariant | proved (inductive) | — | — |
+| `ESC-06` | invariant | proved (inductive) | — | — |
+| `ESC-07` | forbid-emit | proved (inductive) | — | — |
+| `ESC-08` | forbid-emit | proved (inductive) | — | — |
+| `ESC-09` | forbid-emit | proved (inductive) | — | — |
+| `ESC-10` | forbid-emit | proved (inductive) | — | — |
+| `ESC-22` | temporal | proved (spacer) | — | — |
+| `ESC-23` | temporal | proved (spacer) | — | — |
+| `ESC-11` | transition | checked (consistent, depth 8) | — | — |
+| `ESC-12` | transition | checked (consistent, depth 8) | — | — |
+| `ESC-13` | transition | checked (consistent, depth 8) | — | — |
+| `ESC-14` | transition | checked (consistent, depth 8) | — | — |
+| `ESC-15` | transition | checked (consistent, depth 8) | — | — |
+| `ESC-16` | reject | checked (consistent, depth 8) | — | — |
+| `ESC-17` | reject | checked (consistent, depth 8) | — | — |
+| `ESC-18` | reject | checked (consistent, depth 8) | — | — |
+| `ESC-19` | reject | checked (consistent, depth 8) | — | — |
+| `ESC-20` | ignore | checked (consistent, depth 8) | — | — |
+| `ESC-21` | reject | checked (consistent, depth 8) | — | — |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (5 events, 11 branches) |
+| `rust` | proved equivalent (5 events, 11 branches) |
+| `ocaml` | proved equivalent (5 events, 11 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+[exit 0]
+=== examples/onboarding/onboarding.orthos
+# Assurance Report — Onboarding
+
+- **Spec hash:** `sha256:0ba231f745a6a1d0f1c6309548e9934b4c8c3ffe2e70288d0436dc897e943263`
+- **BMC search depth:** 8
+- **Findings:** 0 errors, 0 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+| `ONB-01` | invariant | proved (inductive) | — | — |
+| `ONB-02` | invariant | proved (inductive) | — | — |
+| `ONB-03` | invariant | proved (inductive) | — | — |
+| `ONB-04` | invariant | proved (inductive) | — | — |
+| `ONB-05` | invariant | proved (inductive) | — | — |
+| `ONB-05B` | invariant | proved (inductive) | — | — |
+| `ONB-06` | forbid-emit | proved (inductive) | — | — |
+| `ONB-07` | forbid-emit | proved (inductive) | — | — |
+| `ONB-08` | forbid-emit | proved (inductive) | — | — |
+| `ONB-09` | forbid-emit | proved (inductive) | — | — |
+| `ONB-10` | transition | checked (consistent, depth 8) | — | — |
+| `ONB-11` | transition | checked (consistent, depth 8) | — | — |
+| `ONB-12` | transition | checked (consistent, depth 8) | — | — |
+| `ONB-13` | transition | checked (consistent, depth 8) | — | — |
+| `ONB-14` | transition | checked (consistent, depth 8) | — | — |
+| `ONB-15` | transition | checked (consistent, depth 8) | — | missing-timeout |
+| `ONB-16` | transition | checked (consistent, depth 8) | — | — |
+| `ONB-17` | transition | checked (consistent, depth 8) | — | — |
+| `ONB-18` | transition | checked (consistent, depth 8) | — | — |
+| `ONB-19` | transition | checked (consistent, depth 8) | — | — |
+| `ONB-20` | transition | checked (consistent, depth 8) | — | — |
+| `ONB-21` | transition | checked (consistent, depth 8) | — | — |
+| `ONB-22` | reject | checked (consistent, depth 8) | — | — |
+| `ONB-23` | reject | checked (consistent, depth 8) | — | — |
+| `ONB-24` | reject | checked (consistent, depth 8) | — | — |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (10 events, 15 branches) |
+| `rust` | proved equivalent (10 events, 15 branches) |
+| `ocaml` | proved equivalent (10 events, 15 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+[exit 0]
+=== examples/order_saga/shipment.orthos
+# Assurance Report — Shipment
+
+- **Spec hash:** `sha256:d412871a6f661b83c1d82db47065b139f74e09cabfa2365ae568ed2847023504`
+- **BMC search depth:** 8
+- **Findings:** 0 errors, 0 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+| `SHP-02` | invariant | proved (inductive) | — | — |
+| `SHP-03` | invariant | proved (inductive) | — | — |
+| `SHP-04` | invariant | proved (inductive) | — | — |
+| `SHP-17` | invariant | proved (inductive) | — | — |
+| `SHP-05` | forbid-emit | proved (inductive) | — | — |
+| `SHP-06` | forbid-emit | proved (inductive) | — | — |
+| `SHP-07` | transition | checked (consistent, depth 8) | — | — |
+| `SHP-08` | transition | checked (consistent, depth 8) | — | missing-timeout |
+| `SHP-09` | transition | checked (consistent, depth 8) | — | — |
+| `SHP-10` | transition | checked (consistent, depth 8) | — | missing-timeout |
+| `SHP-16` | transition | checked (consistent, depth 8) | — | — |
+| `SHP-11` | transition | checked (consistent, depth 8) | — | — |
+| `SHP-12` | transition | checked (consistent, depth 8) | — | — |
+| `SHP-13` | reject | checked (consistent, depth 8) | — | — |
+| `SHP-14` | ignore | checked (consistent, depth 8) | — | — |
+| `SHP-15` | reject | checked (consistent, depth 8) | — | — |
+| `SHP-18` | ignore | checked (consistent, depth 8) | — | — |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (6 events, 11 branches) |
+| `rust` | proved equivalent (6 events, 11 branches) |
+| `ocaml` | proved equivalent (6 events, 11 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+[exit 0]
+=== examples/payment/payment.orthos
+# Assurance Report — Payment
+
+- **Spec hash:** `sha256:e3b31ad89dcaa464956b4d5eb6a1993ada29fa81a3c24a2fb8b8007dc1a1a12c`
+- **BMC search depth:** 8
+- **Findings:** 0 errors, 1 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+| `POL-01` | invariant | proved (inductive) | — | redundant-invariant |
+| `POL-02` | invariant | proved (inductive) | — | redundant-invariant |
+| `POL-03` | invariant | proved (inductive) | — | — |
+| `PAY-01` | transition | checked (consistent, depth 8) | — | — |
+| `PAY-02` | transition | checked (consistent, depth 8) | — | — |
+| `PAY-03` | transition | checked (consistent, depth 8) | — | — |
+| `PAY-04` | reject | checked (consistent, depth 8) | — | — |
+| `PAY-05` | reject | checked (consistent, depth 8) | — | — |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (3 events, 5 branches) |
+| `rust` | proved equivalent (3 events, 5 branches) |
+| `ocaml` | proved equivalent (3 events, 5 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+[exit 0]
+=== examples/refunds/payment.orthos
+# Assurance Report — Payment
+
+- **Spec hash:** `sha256:c20e2581589b6bb0841bcce9ea0b41348782cc22261fc4f4ef4da414490410e3`
+- **BMC search depth:** 8
+- **Findings:** 0 errors, 0 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+| `P-01` | invariant | proved (inductive) | — | — |
+| `P-02` | invariant | proved (inductive) | — | — |
+| `P-10` | transition | checked (consistent, depth 8) | — | — |
+| `P-11` | reject | checked (consistent, depth 8) | — | — |
+| `P-12` | transition | checked (consistent, depth 8) | — | — |
+| `P-13` | reject | checked (consistent, depth 8) | — | — |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (2 events, 4 branches) |
+| `rust` | proved equivalent (2 events, 4 branches) |
+| `ocaml` | proved equivalent (2 events, 4 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+[exit 0]
+=== examples/refunds/refund.orthos
+# Assurance Report — Refund
+
+- **Spec hash:** `sha256:be5779c710a838729fe17551dc5b38e5c6dd36ec184b65fddc816597367da453`
+- **BMC search depth:** 8
+- **Findings:** 0 errors, 0 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+| `R-01` | invariant | proved (inductive) | — | — |
+| `R-10` | transition | checked (consistent, depth 8) | — | — |
+| `R-11` | reject | checked (consistent, depth 8) | — | — |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (1 events, 2 branches) |
+| `rust` | proved equivalent (1 events, 2 branches) |
+| `ocaml` | proved equivalent (1 events, 2 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+[exit 0]
+=== examples/subscription/subscription.orthos
+# Assurance Report — Subscription
+
+- **Spec hash:** `sha256:5dddb3a491d68505aebb79a46c35d0ac8f3d14c361a1fd4b62d833f061ea3f9a`
+- **BMC search depth:** 8
+- **Findings:** 0 errors, 0 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+| `SUB-01` | invariant | proved (inductive) | refund | — |
+| `SUB-02` | invariant | proved (inductive) | — | — |
+| `SUB-03` | transition | checked (consistent, depth 8) | — | — |
+| `SUB-04` | reject | checked (consistent, depth 8) | — | — |
+| `SUB-05` | transition | checked (consistent, depth 8) | — | — |
+| `SUB-06` | transition | checked (consistent, depth 8) | — | — |
+
+## Pure Functions (Host Trust Boundary)
+
+| Function | Realizable | Z3 Vectors | Assurance |
+| --- | --- | --- | --- |
+| `refund` | yes | 10 | contract-checked at runtime + 10 Z3 boundary vectors + property-tested |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (3 events, 4 branches) |
+| `rust` | proved equivalent (3 events, 4 branches) |
+| `ocaml` | proved equivalent (3 events, 4 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+- Host `pure fn` bodies: checked at runtime and by Z3 boundary + property tests, not statically proved.
+[exit 0]
+=== test/compile/paths/gauge.orthos
+# Assurance Report — Gauge
+
+- **Spec hash:** `sha256:d56ee802dea4929e950a81a0b363a73057ab41e3e27b08565be78fc60fbffe25`
+- **BMC search depth:** 8
+- **Findings:** 0 errors, 1 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+| `GA-01` | invariant | proved (inductive) | — | — |
+| `GA-02` | invariant | proved (inductive) | — | — |
+| `GA-03` | invariant | proved (inductive) | — | — |
+| `GA-10` | transition | checked (consistent, depth 8) | — | coverage-gap |
+| `GA-11` | transition | checked (consistent, depth 8) | — | — |
+| `GA-12` | transition | checked (consistent, depth 8) | — | — |
+| `GA-13` | reject | checked (consistent, depth 8) | — | — |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (3 events, 4 branches) |
+| `rust` | proved equivalent (3 events, 4 branches) |
+| `ocaml` | proved equivalent (3 events, 4 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+[exit 0]
+=== test/compile/paths/kid.orthos
+# Assurance Report — Kid
+
+- **Spec hash:** `sha256:dec87f3925a4dbc62e4290bdd55de15703f067b9caf583b31ce87198f7148e3b`
+- **BMC search depth:** 8
+- **Findings:** 0 errors, 1 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (0 events, 0 branches) |
+| `rust` | proved equivalent (0 events, 0 branches) |
+| `ocaml` | proved equivalent (0 events, 0 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+[exit 0]
+=== test/compile/paths/ledger.orthos
+# Assurance Report — Ledger
+
+- **Spec hash:** `sha256:20180e77630423ebcb2cad1334c68e0256b1b64d6c3ae34ec1c47ca847a96086`
+- **BMC search depth:** 8
+- **Findings:** 0 errors, 7 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+| `LG-01` | invariant | proved (inductive) | — | — |
+| `LG-02` | transition | checked (consistent, depth 8) | — | coverage-gap |
+| `LG-03` | reject | checked (consistent, depth 8) | — | coverage-gap |
+| `LG-04` | ignore | checked (consistent, depth 8) | — | coverage-gap |
+| `LG-05` | transition | checked (consistent, depth 8) | — | coverage-gap |
+| `LG-06` | transition | checked (consistent, depth 8) | — | coverage-gap |
+| `LG-07` | transition | checked (consistent, depth 8) | — | coverage-gap |
+| `LG-08` | transition | checked (consistent, depth 8) | — | coverage-gap |
+| `LG-09` | transition | checked (consistent, depth 8) | — | coverage-gap |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (6 events, 8 branches) |
+| `rust` | proved equivalent (6 events, 8 branches) |
+| `ocaml` | proved equivalent (6 events, 8 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+[exit 0]
+=== test/compile/paths/meter.orthos
+# Assurance Report — Meter
+
+- **Spec hash:** `sha256:3e82a1019e5e692755c5417bdd8c5cd1e6bd7b764fbd779e999aedf8d1a4ce55`
+- **BMC search depth:** 8
+- **Findings:** 0 errors, 0 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+| `M-01` | transition | checked (consistent, depth 8) | — | — |
+| `M-02` | transition | checked (consistent, depth 8) | — | — |
+| `M-03` | reject | checked (consistent, depth 8) | — | — |
+| `M-04` | transition | checked (consistent, depth 8) | — | — |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (3 events, 4 branches) |
+| `rust` | proved equivalent (3 events, 4 branches) |
+| `ocaml` | proved equivalent (3 events, 4 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+[exit 0]
+=== test/compile/paths/refund_roles.orthos
+# Assurance Report — Capture
+
+- **Spec hash:** `sha256:0a8fb3e4a9e54943828e80b0d8a74f647dc27fe1742d0771bc0c535910a8d1a8`
+- **BMC search depth:** 8
+- **Findings:** 0 errors, 0 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+| `captured:money` | invariant | proved (inductive) | — | — |
+| `refunded:money` | invariant | proved (inductive) | — | — |
+| `refunded:at-most:captured` | invariant | proved (inductive) | — | — |
+| `C-01` | transition | checked (consistent, depth 8) | — | — |
+| `C-02` | reject | checked (consistent, depth 8) | — | — |
+| `C-03` | transition | checked (consistent, depth 8) | — | — |
+| `C-04` | transition | checked (consistent, depth 8) | — | — |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (3 events, 4 branches) |
+| `rust` | proved equivalent (3 events, 4 branches) |
+| `ocaml` | proved equivalent (3 events, 4 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+[exit 0]
+=== test/compile/paths/request.orthos
+# Assurance Report — Request
+
+- **Spec hash:** `sha256:c9f6a509a59c5f74fc9dec8ca09495a8243b61ade8f4f122dffdb4f234539b64`
+- **BMC search depth:** 8
+- **Findings:** 0 errors, 0 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+| `RQ-01` | transition | checked (consistent, depth 8) | — | ignored-reply, missing-timeout |
+| `RQ-02` | transition | checked (consistent, depth 8) | — | — |
+| `RQ-03` | transition | checked (consistent, depth 8) | — | — |
+| `RQ-04` | transition | checked (consistent, depth 8) | — | — |
+| `RQ-05` | transition | checked (consistent, depth 8) | — | — |
+| `RQ-06` | ignore | checked (consistent, depth 8) | — | ignored-reply |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (5 events, 6 branches) |
+| `rust` | proved equivalent (5 events, 6 branches) |
+| `ocaml` | proved equivalent (5 events, 6 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+[exit 0]
+=== test/compile/paths/retest.orthos
+# Assurance Report — Retest
+
+- **Spec hash:** `sha256:06efd53dbeee04334d6233b1d6c3bdf8b95e92bb0cb6470e7b15a7a073032253`
+- **BMC search depth:** 8
+- **Findings:** 0 errors, 0 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+| `RT-01` | invariant | proved (inductive) | — | — |
+| `RT-10` | transition | checked (consistent, depth 8) | — | — |
+| `RT-11` | reject | checked (consistent, depth 8) | — | — |
+| `RT-12` | reject | checked (consistent, depth 8) | — | — |
+| `RT-20` | transition | checked (consistent, depth 8) | — | — |
+| `RT-21` | ignore | checked (consistent, depth 8) | — | — |
+| `RT-30` | ignore | checked (consistent, depth 8) | — | — |
+| `RT-31` | transition | checked (consistent, depth 8) | — | — |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (3 events, 7 branches) |
+| `rust` | proved equivalent (3 events, 7 branches) |
+| `ocaml` | proved equivalent (3 events, 7 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+[exit 0]
+=== test/compile/paths/rollout.orthos
+# Assurance Report — Rollout
+
+- **Spec hash:** `sha256:f97e7bf82c2e0b98afcd4d652a8565bbce32bf12078fd3b93a4b89c655aa3ddc`
+- **BMC search depth:** 8
+- **Findings:** 0 errors, 2 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+| `RO-01` | invariant | proved (inductive) | — | — |
+| `RO-02` | invariant | proved (inductive) | — | — |
+| `RO-03` | transition | checked (consistent, depth 8) | — | — |
+| `RO-04` | reject | checked (consistent, depth 8) | — | — |
+| `RO-05` | transition | checked (consistent, depth 8) | — | coverage-gap |
+| `RO-06` | transition | checked (consistent, depth 8) | — | — |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (3 events, 4 branches) |
+| `rust` | proved equivalent (3 events, 4 branches) |
+| `ocaml` | proved equivalent (3 events, 4 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+[exit 0]
+=== test/compile/paths/rollout_policy.orthos
+test/compile/paths/rollout_policy.orthos:1:1: this is a definitions file, not a spec: import it from a spec (import "..." as name) and use its names as name::..., or lint it with `orthos lint`
+[exit 2]
+=== test/compile/paths/share.orthos
+# Assurance Report — Share
+
+- **Spec hash:** `sha256:97e1f0887deadda38f132c33ef93eab3e979ac82a1e85ee06f8bd9112393cecb`
+- **BMC search depth:** 8
+- **Findings:** 0 errors, 1 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+| `SHR-01` | invariant | proved (inductive) | portion | — |
+| `SHR-02` | transition | checked (consistent, depth 8) | — | — |
+| `SHR-03` | transition | checked (consistent, depth 8) | — | coverage-gap |
+| `SHR-04` | reject | checked (consistent, depth 8) | — | coverage-gap |
+
+## Pure Functions (Host Trust Boundary)
+
+| Function | Realizable | Z3 Vectors | Assurance |
+| --- | --- | --- | --- |
+| `portion` | yes | 9 | contract-checked at runtime + 9 Z3 boundary vectors + property-tested |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (2 events, 3 branches) |
+| `rust` | proved equivalent (2 events, 3 branches) |
+| `ocaml` | proved equivalent (2 events, 3 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+- Host `pure fn` bodies: checked at runtime and by Z3 boundary + property tests, not statically proved.
+[exit 0]
+=== test/compile/paths/status_invariant.orthos
+# Assurance Report — Draftable
+
+- **Spec hash:** `sha256:945b619ca59f6a7857cd6c107e766008ad83008069abededc6fe1aba63c888f2`
+- **BMC search depth:** 8
+- **Findings:** 0 errors, 1 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+| `DR-01` | invariant | proved (inductive) | — | — |
+| `DR-02` | invariant | proved (inductive) | — | — |
+| `DR-03` | transition | checked (consistent, depth 8) | — | — |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (1 events, 1 branches) |
+| `rust` | proved equivalent (1 events, 1 branches) |
+| `ocaml` | proved equivalent (1 events, 1 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+[exit 0]
+=== test/compile/paths/window.orthos
+# Assurance Report — Window
+
+- **Spec hash:** `sha256:b6a3660f696d68c1c3c2b1823477f79f843d0f15c82fb0c51bf12dafc23e8885`
+- **BMC search depth:** 8
+- **Findings:** 0 errors, 1 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+| `WIN-01` | invariant | proved (inductive) | — | — |
+| `WIN-02` | transition | checked (consistent, depth 8) | — | — |
+| `WIN-03` | reject | checked (consistent, depth 8) | — | — |
+| `WIN-04` | transition | checked (consistent, depth 8) | — | — |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (2 events, 3 branches) |
+| `rust` | proved equivalent (2 events, 3 branches) |
+| `ocaml` | proved equivalent (2 events, 3 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+[exit 0]
+=== test/fixtures/exp01/escrow.orthos
+# Assurance Report — Escrow
+
+- **Spec hash:** `sha256:0c682879e9a328a842d3625eb3fea3b7bf083ecd81ed1c68ee8cf01ff4c5c351`
+- **BMC search depth:** 8
+- **Findings:** 3 errors, 6 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+| `ESC-01` | invariant | proved (inductive) | — | — |
+| `ESC-02` | invariant | proved (inductive) | — | — |
+| `ESC-03` | invariant | proved (inductive) | — | — |
+| `ESC-04` | invariant | proved (inductive) | — | — |
+| `ESC-05` | invariant | proved (inductive) | — | — |
+| `ESC-06` | invariant | proved (inductive) | — | — |
+| `ESC-07` | forbid-emit | proved (inductive) | — | — |
+| `ESC-08` | forbid-emit | proved (inductive) | — | — |
+| `ESC-09` | forbid-emit | proved (inductive) | — | — |
+| `ESC-10` | forbid-emit | proved (inductive) | — | — |
+| `ESC-11` | transition | violated | — | coverage-gap, effect-before-persist |
+| `ESC-12` | transition | violated | — | coverage-gap, effect-before-persist |
+| `ESC-13` | transition | checked (consistent, depth 8) | — | coverage-gap |
+| `ESC-14` | transition | violated | — | coverage-gap, effect-before-persist |
+| `ESC-15` | transition | checked (consistent, depth 8) | — | — |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (5 events, 5 branches) |
+| `rust` | proved equivalent (5 events, 5 branches) |
+| `ocaml` | proved equivalent (5 events, 5 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+[exit 1]
+=== test/fixtures/exp01/shipment.orthos
+# Assurance Report — Shipment
+
+- **Spec hash:** `sha256:5579a383b671c7345a978391b680e918aac6c26c2f2fc4683b17619e02ab08a0`
+- **BMC search depth:** 8
+- **Findings:** 0 errors, 5 warnings
+
+## Rules
+
+| Rule | Kind | Evidence | Assumes | Findings |
+| --- | --- | --- | --- | --- |
+| `SHP-01` | invariant | proved (inductive) | — | — |
+| `SHP-02` | invariant | proved (inductive) | — | — |
+| `SHP-03` | invariant | proved (inductive) | — | — |
+| `SHP-04` | invariant | proved (inductive) | — | — |
+| `SHP-05` | forbid-emit | proved (inductive) | — | — |
+| `SHP-06` | forbid-emit | proved (inductive) | — | — |
+| `SHP-07` | transition | checked (consistent, depth 8) | — | coverage-gap |
+| `SHP-08` | transition | checked (consistent, depth 8) | — | — |
+| `SHP-09` | transition | checked (consistent, depth 8) | — | — |
+| `SHP-10` | transition | checked (consistent, depth 8) | — | coverage-gap |
+| `SHP-11` | transition | checked (consistent, depth 8) | — | coverage-gap |
+| `SHP-12` | transition | checked (consistent, depth 8) | — | coverage-gap |
+
+## Generated Core Equivalence (Translation Validation)
+
+| Target | Status |
+| --- | --- |
+| `ts` | proved equivalent (6 events, 6 branches) |
+| `rust` | proved equivalent (6 events, 6 branches) |
+| `ocaml` | proved equivalent (6 events, 6 branches) |
+
+## Unverified Boundary
+
+- Imperative I/O shell (database, HTTP, queues): verify via `orthos verify --trace` and shell conformance tests.
+[exit 0]

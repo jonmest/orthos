@@ -1,0 +1,245 @@
+=== examples/escrow/escrow.orthos
+Simplification analysis for Escrow: 8 suggestion(s)
+  [S4-01] (drop-conjunct) Drop redundant conjunct `dispute_open` from ESC-14
+    - [ESC-14] When ResolveRefund(arbitrator_id) occurs, if status == Disputed and dispute_open and arbitrator_id > 0, the system shall transition to Refunded and set dispute_open = false and emit PersistState, RefundBuyer, EmitAuditLog.
+    + [ESC-14] When ResolveRefund(arbitrator_id) occurs, if status == Disputed and arbitrator_id > 0, the system shall transition to Refunded and set dispute_open = false and emit PersistState, RefundBuyer, EmitAuditLog.
+  [S4-02] (drop-conjunct) Drop redundant conjunct `not dispute_open` from ESC-15
+    - [ESC-15] When Cancel occurs, if status == Created and not dispute_open, the system shall transition to Cancelled and emit PersistState, EmitAuditLog.
+    + [ESC-15] When Cancel occurs, if status == Created, the system shall transition to Cancelled and emit PersistState, EmitAuditLog.
+  [S4-03] (drop-conjunct) Drop redundant conjunct `kyc_verified` from ESC-17
+    - [ESC-17] When Fund(deposit_amount) occurs, if status == Created and kyc_verified and deposit_amount != amount, the system shall reject with "the deposit must equal the escrow amount".
+    + [ESC-17] When Fund(deposit_amount) occurs, if status == Created and deposit_amount != amount, the system shall reject with "the deposit must equal the escrow amount".
+  [S4-04] (drop-conjunct) Drop redundant conjunct `deposit_amount != amount` from ESC-17
+    - [ESC-17] When Fund(deposit_amount) occurs, if status == Created and kyc_verified and deposit_amount != amount, the system shall reject with "the deposit must equal the escrow amount".
+    + [ESC-17] When Fund(deposit_amount) occurs, if status == Created and kyc_verified, the system shall reject with "the deposit must equal the escrow amount".
+  [S4-05] (drop-conjunct) Drop redundant conjunct `approval_code > 0` from ESC-19
+    - [ESC-19] When Release(approval_code) occurs, if status == Funded and approval_code > 0 and (not kyc_verified or dispute_open), the system shall reject with "release requires a KYC-verified buyer and no open dispute".
+    + [ESC-19] When Release(approval_code) occurs, if status == Funded and (not kyc_verified or dispute_open), the system shall reject with "release requires a KYC-verified buyer and no open dispute".
+  [S4-06] (drop-conjunct) Drop redundant conjunct `not kyc_verified or dispute_open` from ESC-19
+    - [ESC-19] When Release(approval_code) occurs, if status == Funded and approval_code > 0 and (not kyc_verified or dispute_open), the system shall reject with "release requires a KYC-verified buyer and no open dispute".
+    + [ESC-19] When Release(approval_code) occurs, if status == Funded and approval_code > 0, the system shall reject with "release requires a KYC-verified buyer and no open dispute".
+  [S4-07] (drop-conjunct) Drop redundant conjunct `dispute_open` from ESC-20
+    - [ESC-20] When OpenDispute occurs, if status == Funded and dispute_open, the system shall ignore because "a dispute is already open".
+    + [ESC-20] When OpenDispute occurs, if status == Funded, the system shall ignore because "a dispute is already open".
+  [S4-08] (drop-conjunct) Drop redundant conjunct `arbitrator_id <= 0` from ESC-21
+    - [ESC-21] When ResolveRefund(arbitrator_id) occurs, if status == Disputed and arbitrator_id <= 0, the system shall reject with "a refund must name a valid arbitrator".
+    + [ESC-21] When ResolveRefund(arbitrator_id) occurs, if status == Disputed, the system shall reject with "a refund must name a valid arbitrator".
+[exit 0]
+=== examples/onboarding/onboarding.orthos
+Simplification analysis for Onboarding: 9 suggestion(s)
+  [S4-01] (drop-conjunct) Drop redundant conjunct `org_name != ""` from ONB-11
+    - [ONB-11] When SelectApp(app: String) occurs, if status == AppStep and org_name != "" and app != "", the system shall transition to AgreementsStep and set selected_app = app, app_agreements_accepted = false.
+    + [ONB-11] When SelectApp(app: String) occurs, if status == AppStep and app != "", the system shall transition to AgreementsStep and set selected_app = app, app_agreements_accepted = false.
+  [S4-02] (drop-conjunct) Drop redundant conjunct `selected_app != ""` from ONB-13
+    - [ONB-13] When AcceptAppAgreements occurs, if status == AgreementsStep and selected_app != "", the system shall transition to AgreementsStep and set app_agreements_accepted = true.
+    + [ONB-13] When AcceptAppAgreements occurs, if status == AgreementsStep, the system shall transition to AgreementsStep and set app_agreements_accepted = true.
+  [S4-03] (drop-conjunct) Drop redundant conjunct `org_name != ""` from ONB-15
+    - [ONB-15] When Confirm occurs, if status == ConfirmStep and org_name != "" and selected_app != "" and general_accepted and app_agreements_accepted, the system shall transition to Submitting and emit SubmitOnboarding(org_name, selected_app).
+    + [ONB-15] When Confirm occurs, if status == ConfirmStep and selected_app != "" and general_accepted and app_agreements_accepted, the system shall transition to Submitting and emit SubmitOnboarding(org_name, selected_app).
+  [S4-04] (drop-conjunct) Drop redundant conjunct `selected_app != ""` from ONB-15
+    - [ONB-15] When Confirm occurs, if status == ConfirmStep and org_name != "" and selected_app != "" and general_accepted and app_agreements_accepted, the system shall transition to Submitting and emit SubmitOnboarding(org_name, selected_app).
+    + [ONB-15] When Confirm occurs, if status == ConfirmStep and org_name != "" and general_accepted and app_agreements_accepted, the system shall transition to Submitting and emit SubmitOnboarding(org_name, selected_app).
+  [S4-05] (drop-conjunct) Drop redundant conjunct `general_accepted` from ONB-15
+    - [ONB-15] When Confirm occurs, if status == ConfirmStep and org_name != "" and selected_app != "" and general_accepted and app_agreements_accepted, the system shall transition to Submitting and emit SubmitOnboarding(org_name, selected_app).
+    + [ONB-15] When Confirm occurs, if status == ConfirmStep and org_name != "" and selected_app != "" and app_agreements_accepted, the system shall transition to Submitting and emit SubmitOnboarding(org_name, selected_app).
+  [S4-06] (drop-conjunct) Drop redundant conjunct `app_agreements_accepted` from ONB-15
+    - [ONB-15] When Confirm occurs, if status == ConfirmStep and org_name != "" and selected_app != "" and general_accepted and app_agreements_accepted, the system shall transition to Submitting and emit SubmitOnboarding(org_name, selected_app).
+    + [ONB-15] When Confirm occurs, if status == ConfirmStep and org_name != "" and selected_app != "" and general_accepted, the system shall transition to Submitting and emit SubmitOnboarding(org_name, selected_app).
+  [S4-07] (drop-conjunct) Drop redundant conjunct `name == ""` from ONB-22
+    - [ONB-22] When SetOrgName(name: String) occurs, if status == OrgStep and name == "", the system shall reject with "the organization name must not be empty".
+    + [ONB-22] When SetOrgName(name: String) occurs, if status == OrgStep, the system shall reject with "the organization name must not be empty".
+  [S4-08] (drop-conjunct) Drop redundant conjunct `app == ""` from ONB-23
+    - [ONB-23] When SelectApp(app: String) occurs, if status == AppStep and app == "", the system shall reject with "an app must be selected".
+    + [ONB-23] When SelectApp(app: String) occurs, if status == AppStep, the system shall reject with "an app must be selected".
+  [S4-09] (drop-conjunct) Drop redundant conjunct `not general_accepted or not app_agreements_accepted` from ONB-24
+    - [ONB-24] When ProceedToConfirm occurs, if status == AgreementsStep and (not general_accepted or not app_agreements_accepted), the system shall reject with "both agreements must be accepted first".
+    + [ONB-24] When ProceedToConfirm occurs, if status == AgreementsStep, the system shall reject with "both agreements must be accepted first".
+[exit 0]
+=== examples/order_saga/order_saga.orthos
+Simplification analysis for OrderSaga: 11 suggestion(s)
+  [S4-01] (drop-conjunct) Drop redundant conjunct `compensation_steps == 0` from ORD-19
+    - [ORD-19] When FraudRejected(score: Int) occurs, if status == FraudReview and score >= 80 and score <= 100 and compensation_steps == 0, the system shall transition to Cancelled and set fraud_score = score, fraud_cleared = false and emit NotifyOrderRejected(customer_id, score).
+    + [ORD-19] When FraudRejected(score: Int) occurs, if status == FraudReview and score >= 80 and score <= 100, the system shall transition to Cancelled and set fraud_score = score, fraud_cleared = false and emit NotifyOrderRejected(customer_id, score).
+  [S4-02] (drop-conjunct) Drop redundant conjunct `compensation_steps == 0` from ORD-22
+    - [ORD-22] When InventoryOutOfStock occurs, if status == ReservingInventory and compensation_steps == 0, the system shall transition to Cancelled and set inventory_reserved = false and emit ReleaseWarehouseStock(customer_id), ReleaseSkuLocks(reserved_skus), NotifyOutOfStock(customer_id).
+    + [ORD-22] When InventoryOutOfStock occurs, if status == ReservingInventory, the system shall transition to Cancelled and set inventory_reserved = false and emit ReleaseWarehouseStock(customer_id), ReleaseSkuLocks(reserved_skus), NotifyOutOfStock(customer_id).
+  [S4-03] (drop-conjunct) Drop redundant conjunct `compensation_steps == 1` from ORD-25
+    - [ORD-25] When CompensationCompleted occurs, if status == Compensating and compensation_steps == 1, the system shall transition to Cancelled and set inventory_reserved = false, compensation_steps = 0 and emit RecordOrderCancelled(customer_id).
+    + [ORD-25] When CompensationCompleted occurs, if status == Compensating, the system shall transition to Cancelled and set inventory_reserved = false, compensation_steps = 0 and emit RecordOrderCancelled(customer_id).
+  [S4-04] (drop-conjunct) Drop redundant conjunct `score < 0 or score >= 80` from ORD-30
+    - [ORD-30] When FraudPassed(score: Int) occurs, if status == FraudReview and (score < 0 or score >= 80), the system shall transition to Cancelled and set fraud_cleared = false and emit NotifyOrderRejected(customer_id, score).
+    + [ORD-30] When FraudPassed(score: Int) occurs, if status == FraudReview, the system shall transition to Cancelled and set fraud_cleared = false and emit NotifyOrderRejected(customer_id, score).
+  [S4-05] (drop-conjunct) Drop redundant conjunct `score < 80 or score > 100` from ORD-31
+    - [ORD-31] When FraudRejected(score: Int) occurs, if status == FraudReview and (score < 80 or score > 100), the system shall transition to Cancelled and set fraud_cleared = false and emit NotifyOrderRejected(customer_id, score).
+    + [ORD-31] When FraudRejected(score: Int) occurs, if status == FraudReview, the system shall transition to Cancelled and set fraud_cleared = false and emit NotifyOrderRejected(customer_id, score).
+  [S4-06] (drop-conjunct) Drop redundant conjunct `sku != ""` from ORD-38
+    - [ORD-38] When ReserveSku(sku: Sku) occurs, if status == ReservingInventory and sku != "" and sku in reserved_skus, the system shall ignore because "the SKU is already locked: a redelivered reservation".
+    + [ORD-38] When ReserveSku(sku: Sku) occurs, if status == ReservingInventory and sku in reserved_skus, the system shall ignore because "the SKU is already locked: a redelivered reservation".
+  [S4-07] (drop-conjunct) Drop redundant conjunct `sku in reserved_skus` from ORD-38
+    - [ORD-38] When ReserveSku(sku: Sku) occurs, if status == ReservingInventory and sku != "" and sku in reserved_skus, the system shall ignore because "the SKU is already locked: a redelivered reservation".
+    + [ORD-38] When ReserveSku(sku: Sku) occurs, if status == ReservingInventory and sku != "", the system shall ignore because "the SKU is already locked: a redelivered reservation".
+  [S4-08] (drop-conjunct) Drop redundant conjunct `capture_refunded` from ORD-44
+    - [ORD-44] When PaymentCaptured occurs, if status == Compensating and capture_refunded, the system shall ignore because "the late capture is refunded already: a redelivered capture".
+    + [ORD-44] When PaymentCaptured occurs, if status == Compensating, the system shall ignore because "the late capture is refunded already: a redelivered capture".
+  [S4-09] (drop-conjunct) Drop redundant conjunct `shipment_id == ""` from ORD-34
+    - [ORD-34] When CarrierPickedUp(shipment_id: ShipmentId) occurs, if status == AwaitingShipment and shipment_id == "", the system shall reject with "a pickup must name the shipment".
+    + [ORD-34] When CarrierPickedUp(shipment_id: ShipmentId) occurs, if status == AwaitingShipment, the system shall reject with "a pickup must name the shipment".
+  [S4-10] (drop-conjunct) Drop redundant conjunct `not (shipment_id in shipments)` from ORD-35
+    - [ORD-35] When CarrierDelivered(shipment_id: ShipmentId) occurs, if status == InTransit and not (shipment_id in shipments), the system shall reject with "only a shipment that was picked up can be delivered".
+    + [ORD-35] When CarrierDelivered(shipment_id: ShipmentId) occurs, if status == InTransit, the system shall reject with "only a shipment that was picked up can be delivered".
+  [S4-11] (drop-conjunct) Drop redundant conjunct `reason == ""` from ORD-36
+    - [ORD-36] When RequestRefund(reason: String) occurs, if status == Delivered and reason == "", the system shall reject with "a refund request must give a reason".
+    + [ORD-36] When RequestRefund(reason: String) occurs, if status == Delivered, the system shall reject with "a refund request must give a reason".
+[exit 0]
+=== examples/order_saga/shipment.orthos
+Simplification analysis for Shipment: 10 suggestion(s)
+  [S4-01] (drop-conjunct) Drop redundant conjunct `carrier != ""` from SHP-08
+    - [SHP-08] When HandOffToCarrier occurs, if status == LabelCreated and carrier != "" and tracking_number != "", the system shall transition to InTransit and emit DispatchCarrier(carrier, tracking_number).
+    + [SHP-08] When HandOffToCarrier occurs, if status == LabelCreated and tracking_number != "", the system shall transition to InTransit and emit DispatchCarrier(carrier, tracking_number).
+  [S4-02] (drop-conjunct) Drop redundant conjunct `tracking_number != ""` from SHP-08
+    - [SHP-08] When HandOffToCarrier occurs, if status == LabelCreated and carrier != "" and tracking_number != "", the system shall transition to InTransit and emit DispatchCarrier(carrier, tracking_number).
+    + [SHP-08] When HandOffToCarrier occurs, if status == LabelCreated and carrier != "", the system shall transition to InTransit and emit DispatchCarrier(carrier, tracking_number).
+  [S4-03] (drop-conjunct) Drop redundant conjunct `carrier != ""` from SHP-09
+    - [SHP-09] When ConfirmDelivery occurs, if status == InTransit and carrier != "" and tracking_number != "", the system shall transition to Delivered and emit NotifyDelivered(tracking_number).
+    + [SHP-09] When ConfirmDelivery occurs, if status == InTransit and tracking_number != "", the system shall transition to Delivered and emit NotifyDelivered(tracking_number).
+  [S4-04] (drop-conjunct) Drop redundant conjunct `tracking_number != ""` from SHP-09
+    - [SHP-09] When ConfirmDelivery occurs, if status == InTransit and carrier != "" and tracking_number != "", the system shall transition to Delivered and emit NotifyDelivered(tracking_number).
+    + [SHP-09] When ConfirmDelivery occurs, if status == InTransit and carrier != "", the system shall transition to Delivered and emit NotifyDelivered(tracking_number).
+  [S4-05] (drop-conjunct) Drop redundant conjunct `delivery_attempts >= 2` from SHP-16
+    - [SHP-16] When DeliveryAttemptFailed occurs, if status == InTransit and delivery_attempts >= 2, the system shall transition to DeliveryFailed and set delivery_attempts = 3.
+    + [SHP-16] When DeliveryAttemptFailed occurs, if status == InTransit, the system shall transition to DeliveryFailed and set delivery_attempts = 3.
+  [S4-06] (drop-conjunct) Drop redundant conjunct `carrier != ""` from SHP-11
+    - [SHP-11] When RetryDelivery occurs, if status == DeliveryFailed and carrier != "" and tracking_number != "" and delivery_attempts < 3, the system shall transition to InTransit and emit DispatchCarrier(carrier, tracking_number).
+    + [SHP-11] When RetryDelivery occurs, if status == DeliveryFailed and tracking_number != "" and delivery_attempts < 3, the system shall transition to InTransit and emit DispatchCarrier(carrier, tracking_number).
+  [S4-07] (drop-conjunct) Drop redundant conjunct `tracking_number != ""` from SHP-11
+    - [SHP-11] When RetryDelivery occurs, if status == DeliveryFailed and carrier != "" and tracking_number != "" and delivery_attempts < 3, the system shall transition to InTransit and emit DispatchCarrier(carrier, tracking_number).
+    + [SHP-11] When RetryDelivery occurs, if status == DeliveryFailed and carrier != "" and delivery_attempts < 3, the system shall transition to InTransit and emit DispatchCarrier(carrier, tracking_number).
+  [S4-08] (drop-conjunct) Drop redundant conjunct `carrier_name == "" or tracking == ""` from SHP-13
+    - [SHP-13] When GenerateLabel(carrier_name: String, tracking: String) occurs, if status == PendingLabel and (carrier_name == "" or tracking == ""), the system shall reject with "a label needs a carrier and a tracking number".
+    + [SHP-13] When GenerateLabel(carrier_name: String, tracking: String) occurs, if status == PendingLabel, the system shall reject with "a label needs a carrier and a tracking number".
+  [S4-09] (drop-conjunct) Drop redundant conjunct `delivery_attempts >= 3` from SHP-14
+    - [SHP-14] When RetryDelivery occurs, if status == DeliveryFailed and delivery_attempts >= 3, the system shall ignore because "no redelivery is scheduled after the third failed attempt".
+    + [SHP-14] When RetryDelivery occurs, if status == DeliveryFailed, the system shall ignore because "no redelivery is scheduled after the third failed attempt".
+  [S4-10] (drop-conjunct) Drop redundant conjunct `delivery_attempts < 3` from SHP-15
+    - [SHP-15] When ReturnToSender occurs, if status == DeliveryFailed and delivery_attempts < 3, the system shall reject with "return to sender only after 3 failed delivery attempts".
+    + [SHP-15] When ReturnToSender occurs, if status == DeliveryFailed, the system shall reject with "return to sender only after 3 failed delivery attempts".
+[exit 0]
+=== examples/payment/payment.orthos
+Simplification analysis for Payment: 2 suggestion(s)
+  [S4-01] (drop-conjunct) Drop redundant conjunct `code == ""` from PAY-04
+    - [PAY-04] When Authorize(code) occurs, if status == Pending and code == "", the system shall reject with "an authorization needs a code".
+    + [PAY-04] When Authorize(code) occurs, if status == Pending, the system shall reject with "an authorization needs a code".
+  [S4-02] (drop-conjunct) Drop redundant conjunct `id == ""` from PAY-05
+    - [PAY-05] When Capture(id) occurs, if status == Authorized and id == "", the system shall reject with "a capture needs an ID".
+    + [PAY-05] When Capture(id) occurs, if status == Authorized, the system shall reject with "a capture needs an ID".
+[exit 0]
+=== examples/refunds/payment.orthos
+Simplification analysis for Payment: 0 suggestion(s)
+  No simplifications found.
+[exit 0]
+=== examples/refunds/refund.orthos
+Simplification analysis for Refund: 0 suggestion(s)
+  No simplifications found.
+[exit 0]
+=== examples/subscription/subscription.orthos
+Simplification analysis for Subscription: 1 suggestion(s)
+  [S4-01] (drop-conjunct) Drop redundant conjunct `used_days == period_days` from SUB-04
+    - [SUB-04] When UseDay occurs, if status == Active and used_days == period_days, the system shall reject with "the period is used up".
+    + [SUB-04] When UseDay occurs, if status == Active, the system shall reject with "the period is used up".
+[exit 0]
+=== test/compile/paths/gauge.orthos
+Simplification analysis for Gauge: 0 suggestion(s)
+  No simplifications found.
+[exit 0]
+=== test/compile/paths/kid.orthos
+Simplification analysis for Kid: 1 suggestion(s)
+  [S7-01] (merge-states) Proposal: states {Idle, Active} are observationally indistinguishable (Z3-checked) and may merge into Idle
+[exit 0]
+=== test/compile/paths/ledger.orthos
+Simplification analysis for Ledger: 1 suggestion(s)
+  [S4-01] (drop-conjunct) Drop redundant conjunct `not (tag in tags)` from LG-05
+    - [LG-05] When Tag(tag: String) occurs, if status == Open and not (tag in tags) and tag != "", the system shall transition to Open and set tags = add(tags, tag), note = tag and emit Flagged(tag).
+    + [LG-05] When Tag(tag: String) occurs, if status == Open and tag != "", the system shall transition to Open and set tags = add(tags, tag), note = tag and emit Flagged(tag).
+[exit 0]
+=== test/compile/paths/meter.orthos
+Simplification analysis for Meter: 1 suggestion(s)
+  [S4-01] (drop-conjunct) Drop redundant conjunct `pct + by > cap` from M-03
+    - [M-03] When Bump(by) occurs, if status == Active and pct + by > cap, the system shall reject with "over the cap".
+    + [M-03] When Bump(by) occurs, if status == Active, the system shall reject with "over the cap".
+[exit 0]
+=== test/compile/paths/refund_roles.orthos
+Simplification analysis for Capture: 1 suggestion(s)
+  [S4-01] (drop-conjunct) Drop redundant conjunct `amount <= 0 or refunded + amount > captured` from C-02
+    - [C-02] When Refund(amount) occurs, if status == Open and (amount <= 0 or refunded + amount > captured), the system shall reject with "bad amount".
+    + [C-02] When Refund(amount) occurs, if status == Open, the system shall reject with "bad amount".
+[exit 0]
+=== test/compile/paths/request.orthos
+Simplification analysis for Request: 1 suggestion(s)
+  [S7-01] (merge-states) Proposal: states {Paid, Failed} are observationally indistinguishable (Z3-checked) and may merge into Paid
+[exit 0]
+=== test/compile/paths/retest.orthos
+Simplification analysis for Retest: 4 suggestion(s)
+  [S4-01] (drop-conjunct) Drop redundant conjunct `open()` from RT-10
+    - [RT-10] When Start(j) occurs, if status == Idle and open() and j != "", the system shall transition to Busy and set job = j.
+    + [RT-10] When Start(j) occurs, if status == Idle and j != "", the system shall transition to Busy and set job = j.
+  [S4-02] (drop-conjunct) Drop redundant conjunct `j == ""` from RT-11
+    - [RT-11] When Start(j) occurs, if status == Idle and j == "", the system shall reject with "a job needs a name".
+    + [RT-11] When Start(j) occurs, if status == Idle, the system shall reject with "a job needs a name".
+  [S4-03] (drop-conjunct) Drop redundant conjunct `job != ""` from RT-20
+    - [RT-20] When Finish occurs, if status == Busy and job != "" and (status == Busy or n > 0), the system shall transition to Done.
+    + [RT-20] When Finish occurs, if status == Busy and (status == Busy or n > 0), the system shall transition to Done.
+  [S4-04] (drop-conjunct) Drop redundant conjunct `status == Busy or n > 0` from RT-20
+    - [RT-20] When Finish occurs, if status == Busy and job != "" and (status == Busy or n > 0), the system shall transition to Done.
+    + [RT-20] When Finish occurs, if status == Busy and job != "", the system shall transition to Done.
+[exit 0]
+=== test/compile/paths/rollout.orthos
+Simplification analysis for Rollout: 1 suggestion(s)
+  [S4-01] (drop-conjunct) Drop redundant conjunct `not policy::within(min, floor_ms)` from RO-04
+    - [RO-04] When Start(min) occurs, if status == Dark and not policy::within(min, floor_ms), the system shall reject with "outside the canary window".
+    + [RO-04] When Start(min) occurs, if status == Dark, the system shall reject with "outside the canary window".
+[exit 0]
+=== test/compile/paths/rollout_policy.orthos
+test/compile/paths/rollout_policy.orthos:1:1: this is a definitions file, not a spec: import it from a spec (import "..." as name) and use its names as name::..., or lint it with `orthos lint`
+[exit 2]
+=== test/compile/paths/share.orthos
+Simplification analysis for Share: 0 suggestion(s)
+  No simplifications found.
+[exit 0]
+=== test/compile/paths/status_invariant.orthos
+Simplification analysis for Draftable: 0 suggestion(s)
+  No simplifications found.
+[exit 0]
+=== test/compile/paths/window.orthos
+Simplification analysis for Window: 1 suggestion(s)
+  [S4-01] (drop-conjunct) Drop redundant conjunct `not policy::within(min, floor)` from WIN-03
+    - [WIN-03] When Ask(min) occurs, if status == Open and not policy::within(min, floor), the system shall reject with "outside the window".
+    + [WIN-03] When Ask(min) occurs, if status == Open, the system shall reject with "outside the window".
+[exit 0]
+=== test/fixtures/exp01/escrow.orthos
+Simplification analysis for Escrow: 2 suggestion(s)
+  [S4-01] (drop-conjunct) Drop redundant conjunct `dispute_open` from ESC-14
+    - [ESC-14] When ResolveRefund(arbitrator_id) occurs, if status == Disputed and dispute_open and arbitrator_id > 0, the system shall transition to Refunded and set dispute_open = false and emit RefundBuyer, PersistState, EmitAuditLog.
+    + [ESC-14] When ResolveRefund(arbitrator_id) occurs, if status == Disputed and arbitrator_id > 0, the system shall transition to Refunded and set dispute_open = false and emit RefundBuyer, PersistState, EmitAuditLog.
+  [S4-02] (drop-conjunct) Drop redundant conjunct `not dispute_open` from ESC-15
+    - [ESC-15] When Cancel occurs, if status == Created and not dispute_open, the system shall transition to Cancelled and emit PersistState, EmitAuditLog.
+    + [ESC-15] When Cancel occurs, if status == Created, the system shall transition to Cancelled and emit PersistState, EmitAuditLog.
+[exit 0]
+=== test/fixtures/exp01/order_saga.orthos
+Simplification analysis for OrderSaga: 0 suggestion(s)
+  No simplifications found.
+[exit 0]
+=== test/fixtures/exp01/shipment.orthos
+Simplification analysis for Shipment: 4 suggestion(s)
+  [S4-01] (drop-conjunct) Drop redundant conjunct `carrier != ""` from SHP-08
+    - [SHP-08] When HandOffToCarrier occurs, if status == LabelCreated and carrier != "" and tracking_number != "", the system shall transition to InTransit and emit DispatchCarrier(carrier, tracking_number).
+    + [SHP-08] When HandOffToCarrier occurs, if status == LabelCreated and tracking_number != "", the system shall transition to InTransit and emit DispatchCarrier(carrier, tracking_number).
+  [S4-02] (drop-conjunct) Drop redundant conjunct `tracking_number != ""` from SHP-08
+    - [SHP-08] When HandOffToCarrier occurs, if status == LabelCreated and carrier != "" and tracking_number != "", the system shall transition to InTransit and emit DispatchCarrier(carrier, tracking_number).
+    + [SHP-08] When HandOffToCarrier occurs, if status == LabelCreated and carrier != "", the system shall transition to InTransit and emit DispatchCarrier(carrier, tracking_number).
+  [S4-03] (drop-conjunct) Drop redundant conjunct `carrier != ""` from SHP-09
+    - [SHP-09] When ConfirmDelivery occurs, if status == InTransit and carrier != "" and tracking_number != "", the system shall transition to Delivered and emit NotifyDelivered(tracking_number).
+    + [SHP-09] When ConfirmDelivery occurs, if status == InTransit and tracking_number != "", the system shall transition to Delivered and emit NotifyDelivered(tracking_number).
+  [S4-04] (drop-conjunct) Drop redundant conjunct `tracking_number != ""` from SHP-09
+    - [SHP-09] When ConfirmDelivery occurs, if status == InTransit and carrier != "" and tracking_number != "", the system shall transition to Delivered and emit NotifyDelivered(tracking_number).
+    + [SHP-09] When ConfirmDelivery occurs, if status == InTransit and carrier != "", the system shall transition to Delivered and emit NotifyDelivered(tracking_number).
+[exit 0]

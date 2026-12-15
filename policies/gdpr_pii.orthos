@@ -1,0 +1,55 @@
+// STD-02 Policy Pack: GDPR Personal Data Consent & Right-to-Erasure
+// Base policy spec: product specs handling personal data refine this policy
+// and must satisfy both its lifecycle transitions and @pii flow boundaries.
+
+domain GdprPiiPolicy {
+  entity Subject {
+    email: String @pii,
+    consented: Bool,
+    erased: Bool
+  }
+  states { Unconsented, Active, Erased }
+  initial Unconsented where (not consented) and (not erased)
+  terminal Erased
+  events {
+    GrantConsent,
+    ProcessData,
+    RequestErasure
+  }
+  commands {
+    PersistState persists,
+    SendPiiExport(addr: String) external allows pii,
+    EmitAuditMetric(event_name: String) external,
+    PurgePiiRecords irreversible
+  }
+}
+
+[GDPR-01] While in Unconsented, Subject shall have (not consented) and (not erased).
+[GDPR-02] While in Active, Subject shall have consented and (not erased).
+[GDPR-03] While in Erased, Subject shall have erased and (not consented).
+[GDPR-04] While in Unconsented, Subject shall not emit SendPiiExport.
+[GDPR-05] While in Erased, Subject shall not emit SendPiiExport.
+[GDPR-06] After Erased, the system shall never emit SendPiiExport.
+
+[GDPR-10] When GrantConsent occurs,
+          if status == Unconsented and (not erased),
+          the system shall transition to Active
+          and set consented = true
+          and emit PersistState, EmitAuditMetric("consent_granted").
+
+[GDPR-11] When ProcessData occurs,
+          if status == Active and consented and (not erased),
+          the system shall stay in Active
+          and emit SendPiiExport(email), EmitAuditMetric("data_processed").
+
+[GDPR-12] When RequestErasure occurs,
+          if status == Active and (not erased),
+          the system shall transition to Erased
+          and set consented = false, erased = true
+          and emit PersistState, PurgePiiRecords, EmitAuditMetric("erased").
+
+[GDPR-13] When RequestErasure occurs,
+          if status == Unconsented and (not erased),
+          the system shall transition to Erased
+          and set erased = true
+          and emit PersistState, PurgePiiRecords, EmitAuditMetric("erased").

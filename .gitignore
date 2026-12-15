@@ -1,0 +1,9 @@
+_build/
+_opam/
+*.merlin
+.DS_Store
+.claude/worktrees/
+docs/site/book/
+dist/
+*.vsix
+_apalache-out/

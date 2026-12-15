@@ -1,0 +1,6 @@
+migration Risk
+  from "versions/risk@1.orthos"
+  to   "risk.orthos"
+
+// Only the migration does arithmetic: its runtime helpers must still be emitted.
+[MIG-01] set score = amount % 100.

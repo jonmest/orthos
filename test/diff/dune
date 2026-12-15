@@ -1,0 +1,6 @@
+(test
+ (name diff_test)
+ (libraries ears smt model traces codegen alcotest yojson z3 unix)
+ (deps
+  (glob_files_rec %{project_root}/examples/*.orthos)
+  (glob_files_rec %{project_root}/test/compile/paths/*.orthos)))

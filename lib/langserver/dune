@@ -1,0 +1,3 @@
+(library
+ (name langserver)
+ (libraries ears lint smt system spec_equiv jsonrpc yojson unix))

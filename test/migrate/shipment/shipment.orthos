@@ -1,0 +1,111 @@
+// Version 2 of the carrier shipment sub-machine (the migration example):
+// DeliveryFailed is split into AwaitingRedelivery (fewer than 3 attempts)
+// and AwaitingReturn (the third failed attempt), which records why the
+// shipment goes back. Its v1 snapshot is versions/shipment@1.orthos.
+// The replies of DispatchCarrier keep their v1 signatures.
+
+domain Shipment {
+  version 2
+  entity Shipment {
+    carrier: String,
+    tracking_number: String,
+    delivery_attempts: Int,
+    return_reason: String
+  }
+  states {
+    PendingLabel,
+    LabelCreated,
+    InTransit,
+    Delivered,
+    AwaitingRedelivery,
+    AwaitingReturn,
+    Returned
+  }
+  initial PendingLabel
+    where carrier == "" and tracking_number == "" and delivery_attempts == 0 and return_reason == ""
+  terminal Delivered, Returned
+  events {
+    GenerateLabel(carrier_name: String, tracking: String),
+    HandOffToCarrier,
+    ConfirmDelivery,
+    DeliveryAttemptFailed,
+    RetryDelivery,
+    ReturnToSender
+  }
+  commands {
+    NotifyDelivered(tracking_number: String),
+    DispatchCarrier(carrier: String, tracking_number: String) replies ConfirmDelivery | DeliveryAttemptFailed,
+    PrintShippingLabel(carrier_name: String, tracking: String),
+    ScheduleRedelivery(tracking_number: String) replies RetryDelivery,
+    InitiateCarrierReturn(tracking_number: String)
+  }
+}
+
+[SHP-01] Every Shipment shall have delivery_attempts >= 0 and delivery_attempts <= 3.
+[SHP-02] While in LabelCreated, Shipment shall have carrier != "" and tracking_number != "".
+[SHP-03] While in InTransit, Shipment shall have carrier != "" and tracking_number != "".
+[SHP-04] While in Delivered, Shipment shall have carrier != "" and tracking_number != "".
+[SHP-17] While in AwaitingRedelivery, Shipment shall have carrier != "" and tracking_number != "".
+[SHP-21] While in AwaitingReturn, Shipment shall have carrier != "" and tracking_number != "".
+[SHP-19] While in AwaitingRedelivery, Shipment shall have delivery_attempts < 3.
+[SHP-20] While in AwaitingReturn, Shipment shall have return_reason != "".
+
+[SHP-05] While in PendingLabel, a Shipment shall not emit NotifyDelivered, DispatchCarrier.
+[SHP-06] While in Returned, a Shipment shall not emit NotifyDelivered.
+
+[SHP-07] When GenerateLabel(carrier_name: String, tracking: String) occurs,
+         if status == PendingLabel and carrier_name != "" and tracking != "",
+         the system shall transition to LabelCreated
+         and set carrier = carrier_name, tracking_number = tracking
+         and emit PrintShippingLabel(carrier_name, tracking).
+
+[SHP-08] When HandOffToCarrier() occurs,
+         if status == LabelCreated and carrier != "" and tracking_number != "",
+         the system shall transition to InTransit
+         and emit DispatchCarrier(carrier, tracking_number).
+
+[SHP-09] When ConfirmDelivery() occurs,
+         if status == InTransit and carrier != "" and tracking_number != "",
+         the system shall transition to Delivered
+         and emit NotifyDelivered(tracking_number).
+
+[SHP-10] When DeliveryAttemptFailed() occurs,
+         if status == InTransit and delivery_attempts < 2,
+         the system shall transition to AwaitingRedelivery
+         and set delivery_attempts = delivery_attempts + 1
+         and emit ScheduleRedelivery(tracking_number).
+
+// The third failed attempt schedules no redelivery: the shipment goes back
+// to the sender (SHP-12).
+[SHP-16] When DeliveryAttemptFailed() occurs,
+         if status == InTransit and delivery_attempts >= 2,
+         the system shall transition to AwaitingReturn
+         and set delivery_attempts = 3, return_reason = "max-attempts".
+
+[SHP-11] When RetryDelivery() occurs,
+         if status == AwaitingRedelivery and carrier != "" and tracking_number != "",
+         the system shall transition to InTransit
+         and emit DispatchCarrier(carrier, tracking_number).
+
+[SHP-12] When ReturnToSender() occurs,
+         if status == AwaitingReturn,
+         the system shall transition to Returned
+         and emit InitiateCarrierReturn(tracking_number).
+
+// --- Rejected Inputs ---
+
+[SHP-13] When GenerateLabel(carrier_name: String, tracking: String) occurs,
+         if status == PendingLabel and (carrier_name == "" or tracking == ""),
+         the system shall reject with "a label needs a carrier and a tracking number".
+
+[SHP-14] When RetryDelivery() occurs,
+         if status == AwaitingReturn,
+         the system shall ignore because "no redelivery is scheduled after the third failed attempt".
+
+[SHP-15] When ReturnToSender() occurs,
+         if status == AwaitingRedelivery,
+         the system shall reject with "return to sender only after 3 failed delivery attempts".
+
+[SHP-18] When RetryDelivery() occurs,
+         if status == Returned,
+         the system shall ignore because "the shipment is already on its way back to the sender".

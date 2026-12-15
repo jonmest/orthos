@@ -1,0 +1,11 @@
+// The split: a failed delivery with attempts left awaits redelivery; the
+// third failure awaits the return, with its reason. Every other state maps
+// to itself, with no return reason.
+migration Shipment
+  from "versions/shipment@1.orthos"
+  to   "shipment.orthos"
+
+[MIG-01] DeliveryFailed where delivery_attempts < 3  -> AwaitingRedelivery.
+[MIG-02] DeliveryFailed where delivery_attempts == 3 -> AwaitingReturn
+         and set return_reason = "max-attempts".
+[MIG-03] set return_reason = "".

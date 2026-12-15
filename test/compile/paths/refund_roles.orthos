@@ -1,0 +1,19 @@
+// Field roles (FIND-07): money and its bound are invariants the generated code
+// checks; attempts is a counter, which lint proves never decreases.
+domain Capture {
+  entity Capture { captured: Int money, refunded: Int money at most captured, attempts: Int counter }
+  states { Open, Closed }
+  initial Open where captured == 100 and refunded == 0 and attempts == 0
+  terminal Closed
+  events { Refund(amount: Int), Retry, Close }
+  commands { PersistState persists }
+}
+
+[C-01] When Refund(amount) occurs, if status == Open and amount > 0 and refunded + amount <= captured,
+       the system shall stay and set refunded = refunded + amount and emit PersistState.
+[C-02] When Refund(amount) occurs, if status == Open and (amount <= 0 or refunded + amount > captured),
+       the system shall reject with "bad amount".
+[C-03] When Retry occurs, if status == Open,
+       the system shall stay and set attempts = attempts + 1.
+[C-04] When Close occurs, if status == Open,
+       the system shall transition to Closed and emit PersistState.

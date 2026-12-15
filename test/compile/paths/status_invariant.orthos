@@ -1,0 +1,15 @@
+// Invariants over every state that read the status. `create` evaluates the
+// status as the declared initial state (BUG-15).
+
+domain Draftable {
+  entity Draftable { n: Int }
+  states { Draft, Live }
+  initial Draft
+  events { Publish }
+  commands { }
+}
+
+[DR-01] Every Draftable shall have status == Live or n >= 0.
+[DR-02] Every Draftable shall have status == Draft or n == 0.
+[DR-03] When Publish() occurs, if status == Draft,
+        the system shall transition to Live and set n = 0.

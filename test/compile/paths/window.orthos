@@ -1,0 +1,20 @@
+// A spec over shared definitions only (F-19): the linked spec is an
+// ordinary one, so every target, the trace evaluator and Z3 agree on it
+// (the differential test walks it). Closed has no way out, so lint reports
+// a path to it.
+import "./rollout_policy.orthos" as policy
+
+domain Window {
+  entity Window { floor: Int, min_ms: Int }
+  states { Open, Closed }
+  initial Open where floor >= 0 and min_ms == 0
+  events { Ask(min: Int), Close }
+  commands { Granted(min: Int) }
+}
+
+[WIN-01] Every Window shall have min_ms == 0 or policy::within(min_ms, floor).
+[WIN-02] When Ask(min) occurs, if status == Open and policy::within(min, floor),
+         the system shall stay and set min_ms = min and emit Granted(min).
+[WIN-03] When Ask(min) occurs, if status == Open and not policy::within(min, floor),
+         the system shall reject with "outside the window".
+[WIN-04] When Close occurs, if status == Open, the system shall transition to Closed.

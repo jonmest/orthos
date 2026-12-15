@@ -1,0 +1,6 @@
+; Traces of a running system: evaluating and replaying them, scenarios, batch
+; verification, the production monitor and spec mining
+
+(library
+ (name traces)
+ (libraries ears model unix yojson))

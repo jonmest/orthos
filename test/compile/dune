@@ -1,0 +1,52 @@
+; Compile and run the generated code for every example spec (see run.sh).
+; Toolchains that are not installed are skipped with a message.
+
+(rule
+ (alias runtest)
+ (deps
+  run_migrate.sh
+  (glob_files_rec migrate/*)
+  (glob_files_rec %{project_root}/test/migrate/shipment/*))
+ (action
+  (run
+   bash
+   %{dep:run_migrate.sh}
+   %{exe:../../bin/main.exe}
+   migrate
+   %{project_root}/test/migrate/shipment)))
+
+(rule
+ (alias runtest)
+ (deps
+  run.sh
+  (glob_files_rec %{project_root}/examples/*.orthos)
+  (glob_files_rec inits/*.ts)
+  (glob_files_rec create/*)
+  replay_paths.mts
+  (glob_files_rec paths/*.orthos))
+ (action
+  (run
+   bash
+   %{dep:run.sh}
+   %{exe:../../bin/main.exe}
+   %{project_root}/examples
+   inits
+   create
+   paths)))
+
+(rule
+ (alias runtest)
+ (deps
+  run_system.sh
+  replay_system_paths.mts
+  replay_system_paths_rust.mts
+  walk_system.mts
+  (glob_files_rec systems/*)
+  (glob_files %{project_root}/examples/refunds/*))
+ (action
+  (run
+   bash
+   %{dep:run_system.sh}
+   %{exe:../../bin/main.exe}
+   %{project_root}/examples/refunds/refunds.system
+   systems/refunds)))

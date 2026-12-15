@@ -1,0 +1,237 @@
+// SYNTAX TEST "source.orthos" "EARS grammar snapshot"
+
+import "./extension.orthos" as Extension
+// <------ keyword.control.import.orthos
+//     ^^^^^^^^^^^^^^^^^^^^ string.quoted.double.orthos
+//                          ^^ keyword.control.import.as.orthos
+//                             ^^^^^^^^^ entity.name.namespace.orthos
+import "./compat.orthos" as compat
+// <------ keyword.control.import.orthos
+//                          ^^^^^^ entity.name.namespace.orthos
+
+type Cents = Int
+// <---- storage.type.alias.orthos
+//   ^^^^^ entity.name.type.alias.orthos
+//           ^^^ support.type.primitive.orthos
+
+domain Payment {
+// <------ storage.type.domain.orthos
+//     ^^^^^^^ entity.name.namespace.domain.orthos
+  version 2
+//^^^^^^^ storage.type.version.orthos
+//        ^ constant.numeric.integer.decimal.orthos
+  const MAX_CENTS: Int = 100000
+//^^^^^ storage.type.const.orthos
+//      ^^^^^^^^^ variable.other.constant.orthos
+//                     ^ keyword.operator.assignment.orthos
+  config floor: Int where floor >= 0
+//^^^^^^ storage.type.config.orthos
+//       ^^^^^ variable.other.constant.config.orthos
+//                  ^^^^^ keyword.control.orthos
+  type Percent = Int in 0..100
+//^^^^ storage.type.alias.orthos
+//     ^^^^^^^ entity.name.type.alias.orthos
+//               ^^^ support.type.primitive.orthos
+//                   ^^ keyword.operator.word.orthos
+//                      ^ constant.numeric.integer.decimal.orthos
+//                       ^^ keyword.operator.range.orthos
+//                         ^^^ constant.numeric.integer.decimal.orthos
+  type OrderId = String
+//^^^^ storage.type.alias.orthos
+//     ^^^^^^^ entity.name.type.alias.orthos
+//               ^^^^^^ support.type.primitive.orthos
+  enum Slot { Primary, Backup }
+//^^^^ storage.type.enum.orthos
+//     ^^^^ entity.name.type.enum.orthos
+//            ^^^^^^^ variable.other.enummember.orthos
+//                     ^^^^^^ variable.other.enummember.orthos
+  entity Payment { amount: Int, tags: Set<String>, ext: Map<String, Extension> }
+//^^^^^^ storage.type.entity.orthos
+//       ^^^^^^^ entity.name.type.entity.orthos
+//                 ^^^^^^ variable.other.property.orthos
+//                         ^^^ support.type.primitive.orthos
+//                                    ^^^ support.type.collection.orthos
+//                                                                  ^^^^^^^^^ entity.name.type.orthos
+  states { Pending, Authorized { auth_code: String }, Captured, Refunded }
+//^^^^^^ storage.type.states.orthos
+//         ^^^^^^^ entity.name.type.state.orthos
+//                  ^^^^^^^^^^ entity.name.type.state.orthos
+//                               ^^^^^^^^^ variable.other.property.orthos
+//                                          ^^^^^^ support.type.primitive.orthos
+//                                                    ^^^^^^^^ entity.name.type.state.orthos
+  initial Pending where amount > 0 and not ext_ready
+//^^^^^^^ storage.type.initial.orthos
+//        ^^^^^^^ entity.name.type.state.orthos
+//                ^^^^^ keyword.control.orthos
+//                                 ^^^ keyword.operator.logical.orthos
+  terminal Captured, Refunded
+//^^^^^^^^ storage.type.terminal.orthos
+//         ^^^^^^^^ entity.name.type.state.orthos
+//                   ^^^^^^^^ entity.name.type.state.orthos
+  events { Capture(req_amount: Int) at-least-once, Refund }
+//^^^^^^ storage.type.events.orthos
+//         ^^^^^^^ entity.name.function.event.orthos
+//                 ^^^^^^^^^^ variable.other.property.orthos
+//                                  ^^^^^^^^^^^^^ keyword.control.orthos
+//                                                 ^^^^^^ entity.name.function.event.orthos
+  commands { PersistState persists, NotifySettlement(amount: Int),
+//^^^^^^^^ storage.type.commands.orthos
+//           ^^^^^^^^^^^^ entity.name.function.command.orthos
+//                        ^^^^^^^^ keyword.control.orthos
+//                                  ^^^^^^^^^^^^^^^^ entity.name.function.command.orthos
+             Charge(amount: Int) irreversible replies Capture | Refund acquires hold,
+//           ^^^^^^ entity.name.function.command.orthos
+//                               ^^^^^^^^^^^^ keyword.control.orthos
+//                                            ^^^^^^^ keyword.control.orthos
+//                                                    ^^^^^^^ entity.name.function.event.orthos
+//                                                            ^ punctuation.separator.alternative.orthos
+//                                                              ^^^^^^ entity.name.function.event.orthos
+//                                                                     ^^^^^^^^ keyword.control.orthos
+//                                                                              ^^^^ variable.other.constant.resource.orthos
+             Load(attempt: Int) replies Loaded correlated by attempt,
+//           ^^^^ entity.name.function.command.orthos
+//                              ^^^^^^^ keyword.control.orthos
+//                                      ^^^^^^ entity.name.function.event.orthos
+//                                             ^^^^^^^^^^ keyword.control.orthos
+//                                                        ^^ keyword.control.orthos
+//                                                           ^^^^^^^ variable.other.property.orthos
+             Settle releases hold and all fee }
+//           ^^^^^^ entity.name.function.command.orthos
+//                  ^^^^^^^^ keyword.control.orthos
+//                           ^^^^ variable.other.constant.resource.orthos
+//                                ^^^ keyword.operator.logical.orthos
+//                                    ^^^ keyword.operator.quantifier.orthos
+//                                        ^^^ variable.other.constant.resource.orthos
+  define settles(req: Int) = req == amount and status == Authorized
+//^^^^^^ storage.type.define.orthos
+//       ^^^^^^^ entity.name.function.predicate.orthos
+//               ^^^ variable.other.property.orthos
+//                    ^^^ support.type.primitive.orthos
+//                         ^ keyword.operator.assignment.orthos
+//                               ^^ keyword.operator.comparison.orthos
+  pure fn fee(amount: Int) -> Int
+//^^^^ storage.modifier.pure.orthos
+//     ^^ storage.type.function.orthos
+//        ^^^ entity.name.function.pure.orthos
+//            ^^^^^^ variable.other.property.orthos
+//                    ^^^ support.type.primitive.orthos
+//                         ^^ keyword.operator.arrow.orthos
+//                            ^^^ support.type.primitive.orthos
+    requires amount >= 0
+//  ^^^^^^^^ keyword.other.contract.orthos
+    ensures 0 <= result and result <= amount
+//  ^^^^^^^ keyword.other.contract.orthos
+}
+
+[POL-00] Every Payment shall have settles(amount) or not settles(amount).
+//                                ^^^^^^^ entity.name.function.predicate.orthos
+//                                                       ^^^^^^^ entity.name.function.predicate.orthos
+[POL-0C] Every Payment shall have compat::fits(amount, floor, MAX_CENTS).
+//                                ^^^^^^ entity.name.namespace.orthos
+//                                      ^^ punctuation.separator.namespace.orthos
+//                                        ^^^^ entity.name.function.predicate.orthos
+[POL-0Q] Every Payment shall have all s: Slot (s != Slot::Backup or amount > 0).
+//                                ^^^ keyword.operator.quantifier.orthos
+//                                    ^ variable.parameter.orthos
+//                                     ^ punctuation.separator.colon.orthos
+//                                       ^^^^ entity.name.type.enum.orthos
+//                                                  ^^^^ entity.name.namespace.orthos
+//                                                        ^^^^^^ entity.name.type.state.orthos
+
+// Legacy declaration form, still highlighted:
+states: Pending, Authorized
+// <------ storage.type.states.orthos
+//      ^^^^^^^ entity.name.type.state.orthos
+
+[POL-01] Every Payment shall have amount > 0.
+// <-------- entity.name.tag.rule-id.orthos
+//       ^^^^^ keyword.control.orthos
+//             ^^^^^^^ entity.name.type.entity.orthos
+//                     ^^^^^ keyword.control.orthos
+//                                       ^ keyword.operator.comparison.orthos
+//                                         ^ constant.numeric.integer.decimal.orthos
+[POL-1C] @critical Every Payment shall have amount > 0.
+// <-------- entity.name.tag.rule-id.orthos
+//       ^^^^^^^^^ storage.modifier.critical.orthos
+//                 ^^^^^ keyword.control.orthos
+//                       ^^^^^^^ entity.name.type.entity.orthos
+[POL-02] While in Pending, a Payment shall not emit NotifySettlement.
+//       ^^^^^ keyword.control.orthos
+//                ^^^^^^^ entity.name.type.state.orthos
+//                           ^^^^^^^ entity.name.type.entity.orthos
+//                                         ^^^ keyword.operator.logical.orthos
+//                                             ^^^^ keyword.control.orthos
+//                                                  ^^^^^^^^^^^^^^^^ entity.name.function.command.orthos
+//                                                                  ^ punctuation.terminator.rule.orthos
+[POL-03] When Capture(req_amount) occurs,
+//       ^^^^ keyword.control.orthos
+//            ^^^^^^^ entity.name.function.event.orthos
+//                                ^^^^^^ keyword.control.orthos
+         if status == Authorized and req_amount == amount,
+//       ^^ keyword.control.orthos
+//          ^^^^^^ variable.language.status.orthos
+//                    ^^^^^^^^^^ entity.name.type.state.orthos
+         the system shall transition to Captured
+//                        ^^^^^^^^^^ keyword.control.orthos
+//                                      ^^^^^^^^ entity.name.type.state.orthos
+         and set captured = amount + 1
+//           ^^^ keyword.control.orthos
+//               ^^^^^^^^ variable.other.property.orthos
+//                        ^ keyword.operator.assignment.orthos
+         and emit PersistState, NotifySettlement(amount).
+//                ^^^^^^^^^^^^ entity.name.function.command.orthos
+//                              ^^^^^^^^^^^^^^^^ entity.name.function.command.orthos
+//                                               ^^^^^^ - entity.name.function.command.orthos
+
+[REG-04] When Activated(remote_id: String) occurs,
+         if status == Ready and remote_id != "" and ext[remote_id]->status == Extension::Pending,
+//                                                                  ^^^^^^ variable.other.property.orthos
+//                                                                            ^^^^^^^^^ entity.name.namespace.orthos
+//                                                                                       ^^^^^^^ entity.name.type.state.orthos
+         the system shall stay in Ready
+//                        ^^^^ keyword.control.orthos
+//                                ^^^^^ entity.name.type.state.orthos
+         and set ext = set_status(ext, remote_id, Extension::Active).
+//                     ^^^^^^^^^^ support.function.builtin.orthos
+
+[REG-05] When Ping occurs, the system shall stay and emit PersistState.
+//                                          ^^^^ keyword.control.orthos
+//                                               ^^^ keyword.operator.logical.orthos
+//                                                        ^^^^^^^^^^^^ entity.name.function.command.orthos
+
+[DSP-01] After DisputeOpened, the system shall not emit PayoutSeller until DisputeResolved.
+//       ^^^^^ keyword.control.orthos
+//             ^^^^^^^^^^^^^ entity.name.function.event.orthos
+//                                                      ^^^^^^^^^^^^ entity.name.function.command.orthos
+//                                                                   ^^^^^ keyword.control.orthos
+//                                                                         ^^^^^^^^^^^^^^^ entity.name.function.event.orthos
+[DSP-02] When Refund occurs, if status == Pending, the system shall reject.
+//                                                                  ^^^^^^ keyword.control.orthos
+[DSP-03] After Refunded, the system shall never enter Captured or accept Capture.
+//                                        ^^^^^ keyword.control.orthos
+//                                              ^^^^^ keyword.control.orthos
+//                                                    ^^^^^^^^ entity.name.type.state.orthos
+//                                                                ^^^^^^ keyword.control.orthos
+//                                                                       ^^^^^^^ entity.name.function.event.orthos
+[DSP-04] After ChargeCard is emitted, the system shall never emit ChargeCard.
+//             ^^^^^^^^^^ entity.name.function.command.orthos
+//                        ^^ keyword.control.orthos
+//                           ^^^^^^^ keyword.control.orthos
+//                                                                ^^^^^^^^^^ entity.name.function.command.orthos
+[DSP-05] The system shall emit Refund only after Captured.
+//                                    ^^^^^^^^^^ keyword.control.orthos
+//                                               ^^^^^^^^ entity.name.function.event.orthos
+
+// State-scoped fields, one state per line (LANG-01)
+  states {
+//^^^^^^ storage.type.states.orthos
+    Pending,
+//  ^^^^^^^ entity.name.type.state.orthos
+    Captured { auth_code: String, capture_id: String }
+//  ^^^^^^^^ entity.name.type.state.orthos
+//             ^^^^^^^^^ variable.other.property.orthos
+//                        ^^^^^^ support.type.primitive.orthos
+//                                ^^^^^^^^^^ variable.other.property.orthos
+  }
+[PAY-02] When Capture(id) occurs, if status == Authorized, the system shall transition to Captured and set capture_id = id.
+//                                                                                                         ^^^^^^^^^^ variable.other.property.orthos

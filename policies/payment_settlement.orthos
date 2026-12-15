@@ -1,0 +1,48 @@
+// STD-02 Policy Pack: Payment Settlement & Strong Customer Authentication (PSD2)
+// Guarantees: no settlement without SCA verification, state persisted before
+// irreversible money movement, and no settlement after cancellation or refund.
+
+domain PaymentSettlementPolicy {
+  type Cents = Int in 0..
+  entity Payment {
+    amount: Cents,
+    sca_verified: Bool
+  }
+  states { Created, Authenticated, Settled, Cancelled }
+  initial Created where amount > 0 and (not sca_verified)
+  terminal Settled, Cancelled
+  events {
+    VerifySca,
+    Settle,
+    Cancel
+  }
+  commands {
+    PersistState persists,
+    TransferFunds irreversible,
+    EmitAuditLog
+  }
+}
+
+[PSD2-01] Every Payment shall have amount > 0.
+[PSD2-02] While in Created, Payment shall have not sca_verified.
+[PSD2-03] While in Authenticated, Payment shall have sca_verified.
+[PSD2-04] While in Settled, Payment shall have sca_verified.
+[PSD2-05] While in Created, Payment shall not emit TransferFunds.
+[PSD2-06] While in Cancelled, Payment shall not emit TransferFunds.
+[PSD2-07] After Cancelled, the system shall never emit TransferFunds.
+
+[PSD2-10] When VerifySca occurs,
+          if status == Created and (not sca_verified),
+          the system shall transition to Authenticated
+          and set sca_verified = true
+          and emit PersistState, EmitAuditLog.
+
+[PSD2-11] When Settle occurs,
+          if status == Authenticated and sca_verified,
+          the system shall transition to Settled
+          and emit PersistState, TransferFunds, EmitAuditLog.
+
+[PSD2-12] When Cancel occurs,
+          if status == Created or status == Authenticated,
+          the system shall transition to Cancelled
+          and emit PersistState, EmitAuditLog.

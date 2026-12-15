@@ -1,0 +1,40 @@
+// STD-02 Policy Pack: Consumer Cooling-Off & Refund Window Policy
+// Guarantees: refunds never exceed paid amount, refunds happen at most once,
+// and finalized orders cannot be refunded.
+
+domain RefundWindowPolicy {
+  type Cents = Int in 0..
+  entity Order {
+    paid: Cents,
+    refunded: Cents
+  }
+  states { Paid, Refunded, Finalized }
+  initial Paid where paid > 0 and refunded == 0
+  terminal Refunded, Finalized
+  events {
+    IssueRefund(refund_amount: Cents),
+    CloseWindow timeout
+  }
+  commands {
+    PersistState persists,
+    RefundBuyer irreversible,
+    EmitAuditLog
+  }
+}
+
+[REF-01] Every Order shall have paid > 0 and refunded >= 0 and refunded <= paid.
+[REF-02] While in Paid, Order shall have refunded == 0.
+[REF-03] While in Finalized, Order shall have refunded == 0.
+[REF-04] While in Finalized, Order shall not emit RefundBuyer.
+[REF-05] After Finalized, the system shall never emit RefundBuyer.
+
+[REF-10] When IssueRefund(refund_amount) occurs,
+         if status == Paid and refund_amount > 0 and refund_amount <= paid,
+         the system shall transition to Refunded
+         and set refunded = refund_amount
+         and emit PersistState, RefundBuyer, EmitAuditLog.
+
+[REF-11] When CloseWindow occurs,
+         if status == Paid,
+         the system shall transition to Finalized
+         and emit PersistState, EmitAuditLog.

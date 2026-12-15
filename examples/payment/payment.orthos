@@ -1,0 +1,31 @@
+// A payment whose authorization code exists once it is authorized, and
+// whose capture ID exists only once it is captured: state-scoped fields.
+domain Payment {
+  entity Payment { amount: Int }
+  states {
+    Pending,
+    Authorized { auth_code: String },
+    Captured { auth_code: String, capture_id: String }
+  }
+  initial Pending
+  terminal Captured
+  events { Authorize(code: String), Capture(id: String), Void }
+  commands { }
+}
+
+[POL-01] Every Payment shall have amount > 0.
+[POL-02] Every Payment shall have amount > 1.
+[POL-03] While in Captured, Payment shall have capture_id != "".
+
+// Capture carries the authorization code over: Captured declares it too
+[PAY-01] When Authorize(code) occurs, if status == Pending and code != "",
+         the system shall transition to Authorized and set auth_code = code.
+[PAY-02] When Capture(id) occurs, if status == Authorized and id != "",
+         the system shall transition to Captured and set capture_id = id.
+// Voiding drops the authorization code with the state
+[PAY-03] When Void occurs, if status == Authorized,
+         the system shall transition to Pending.
+[PAY-04] When Authorize(code) occurs, if status == Pending and code == "",
+         the system shall reject with "an authorization needs a code".
+[PAY-05] When Capture(id) occurs, if status == Authorized and id == "",
+         the system shall reject with "a capture needs an ID".

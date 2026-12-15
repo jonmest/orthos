@@ -1,0 +1,39 @@
+// Bounded model checking reports a request/reply path: a reply that a state
+// reached before it arrives only ignores. The compile harness replays it
+// through the generated step function. (A rejected or unhandled reply is an
+// error, and `orthos gen` refuses a spec with errors.)
+
+domain Request {
+  entity Request { attempts: Int }
+  states { Idle, Charging, Held, Paid, Failed }
+  initial Idle where attempts == 0
+  terminal Paid, Failed
+  events { Start, Hold, Captured, Declined, Expired }
+  commands { Charge(attempts: Int) replies Captured | Declined | Expired }
+}
+
+[RQ-01] When Start() occurs,
+        if status == Idle,
+        the system shall transition to Charging
+        and set attempts = attempts + 1
+        and emit Charge(attempts + 1).
+
+[RQ-02] When Hold() occurs,
+        if status == Charging,
+        the system shall transition to Held.
+
+[RQ-03] When Captured() occurs,
+        if status == Charging or status == Held,
+        the system shall transition to Paid.
+
+[RQ-04] When Declined() occurs,
+        if status == Charging or status == Held,
+        the system shall transition to Failed.
+
+[RQ-05] When Expired() occurs,
+        if status == Charging,
+        the system shall transition to Failed.
+
+[RQ-06] When Expired() occurs,
+        if status == Held,
+        the system shall ignore because "a held charge does not expire".

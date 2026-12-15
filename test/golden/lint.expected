@@ -1,0 +1,389 @@
+=== examples/escrow/escrow.orthos
+OK: Escrow (23 rules verified consistent; 12 safety rules proved for all reachable states (ESC-01, ESC-02, ESC-03, ESC-04, ESC-05, ESC-06, ESC-07, ESC-08, ESC-09, ESC-10 inductively; ESC-22, ESC-23 by Spacer))
+[exit 0]
+=== examples/onboarding/onboarding.orthos
+note[missing-timeout] ONB-15: waiting state Submitting (entered after emitting SubmitOnboarding) has no timeout handler: add a TimerFired or `timeout` event transition, or mark `waits indefinitely Submitting`
+OK: Onboarding (25 rules verified consistent; 10 safety rules proved for all reachable states; 1 note)
+[exit 0]
+=== examples/order_saga/shipment.orthos
+note[missing-timeout] SHP-08: waiting state InTransit (entered after emitting DispatchCarrier) has no timeout handler: add a TimerFired or `timeout` event transition, or mark `waits indefinitely InTransit`
+note[missing-timeout] SHP-10: waiting state DeliveryFailed (entered after emitting ScheduleRedelivery) has no timeout handler: add a TimerFired or `timeout` event transition, or mark `waits indefinitely DeliveryFailed`
+OK: Shipment (17 rules verified consistent; 6 safety rules proved for all reachable states; 2 notes)
+[exit 0]
+=== examples/payment/payment.orthos
+examples/payment/payment.orthos:16: warning[redundant-invariant] POL-01, POL-02: POL-01 is redundant (subsumed by POL-02)
+OK: Payment (8 rules verified consistent; 3 safety rules proved for all reachable states; 1 warning)
+[exit 0]
+=== examples/refunds/payment.orthos
+OK: Payment (6 rules verified consistent; 2 safety rules proved for all reachable states)
+[exit 0]
+=== examples/refunds/refund.orthos
+OK: Refund (3 rules verified consistent; 1 safety rule proved for all reachable states)
+[exit 0]
+=== examples/refunds/refunds.system
+OK: Refunds (PS-90, PS-91, PS-92, PS-93 proved for any number of payments and refunds; refunds.payment proved for any number of refunds)
+[exit 0]
+=== examples/subscription/subscription.orthos
+OK: Subscription (6 rules verified consistent; 2 safety rules proved for all reachable states; SUB-01 assuming refund's contract)
+[exit 0]
+=== test/compile/paths/gauge.orthos
+test/compile/paths/gauge.orthos:34: warning[coverage-gap] GA-10: Start in Idle is unhandled for some inputs (no guard of GA-10 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`
+  witness: note = ""
+  counterexample (1 step from the initial state):
+    0. initial: status = Idle, used = 0, half = 0, tags = {}, seen = {}
+    1. Start(note = "") [unhandled: no rule matches]
+         (no state change)
+OK: Gauge (7 rules verified consistent; 3 safety rules proved for all reachable states; 1 warning)
+[exit 0]
+=== test/compile/paths/kid.orthos
+test/compile/paths/kid.orthos:6: warning[unreachable-state] Active is not reached within 8 steps of a valid initial state: no rule can lead there, or only through longer paths
+OK: Kid (0 rules verified consistent; 1 warning)
+[exit 0]
+=== test/compile/paths/ledger.orthos
+Note: imported spec test/compile/paths/./kid.orthos has 1 warning (run `orthos lint test/compile/paths/./kid.orthos`)
+test/compile/paths/ledger.orthos:31: warning[coverage-gap] LG-02, LG-03: Add in Open is unhandled for some inputs (no guard of LG-02, LG-03 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`
+  witness: n = 2437, tag = ""
+  counterexample (1 step from the initial state):
+    0. initial: status = Open, total = 0, note = "", tags = {}, amounts = {}, owners = {}, kids = {}
+    1. Add(n = 2437, tag = "") [unhandled: no rule matches]
+         (no state change)
+test/compile/paths/ledger.orthos:42: warning[coverage-gap] LG-04, LG-05: Tag in Open is unhandled for some inputs (no guard of LG-04, LG-05 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`
+  witness: tag = ""
+  counterexample (1 step from the initial state):
+    0. initial: status = Open, total = 0, note = "", tags = {}, amounts = {}, owners = {}, kids = {}
+    1. Tag(tag = "") [unhandled: no rule matches]
+         (no state change)
+test/compile/paths/ledger.orthos:52: warning[coverage-gap] LG-06: Untag in Open is unhandled for some inputs (no guard of LG-06 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`
+  witness: tag = ""
+  counterexample (1 step from the initial state):
+    0. initial: status = Open, total = 0, note = "", tags = {}, amounts = {}, owners = {}, kids = {}
+    1. Untag(tag = "") [unhandled: no rule matches]
+         (no state change)
+test/compile/paths/ledger.orthos:57: warning[coverage-gap] LG-07: Spawn in Open is unhandled for some inputs (no guard of LG-07 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`
+  witness: k = ""
+  counterexample (1 step from the initial state):
+    0. initial: status = Open, total = 0, note = "", tags = {}, amounts = {}, owners = {}, kids = {}
+    1. Spawn(k = "") [unhandled: no rule matches]
+         (no state change)
+test/compile/paths/ledger.orthos:62: warning[coverage-gap] LG-08: StartReview in Open is unhandled for some inputs (no guard of LG-08 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`
+  witness: total = 0
+  counterexample (1 step from the initial state):
+    0. initial: status = Open, total = 0, note = "", tags = {}, amounts = {}, owners = {}, kids = {}
+    1. StartReview [unhandled: no rule matches]
+         (no state change)
+test/compile/paths/ledger.orthos:67: warning[coverage-gap] LG-09: Freeze in Review is unhandled for some inputs (no guard of LG-09 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`
+  witness: code = 26
+  counterexample (4 steps from the initial state):
+    0. initial: status = Open, total = 0, note = "", tags = {}, amounts = {}, owners = {}, kids = {}
+    1. Spawn(k = "a") [LG-07]
+         kids: {} -> {"a": Kid::Active}
+    2. Add(n = 3, tag = "x") [LG-02]
+         total: 0 -> 3
+         tags: {} -> {"x"}
+         amounts: {} -> {3: 0}
+         owners: {} -> {"x": ""}
+         emit Logged(0, 3), PersistState
+    3. StartReview [LG-08]
+         status: Open -> Review
+    4. Freeze(code = 26) [unhandled: no rule matches]
+         (no state change)
+test/compile/paths/ledger.orthos:17: warning[deadlock] Frozen has no way out: no transition can fire in it, and the counterexample below reaches it; declare it `terminal` if the lifecycle ends there, or add a transition out of it
+  counterexample (4 steps from the initial state):
+    0. initial: status = Open, total = 0, note = "", tags = {}, amounts = {}, owners = {}, kids = {}
+    1. Spawn(k = "a") [LG-07]
+         kids: {} -> {"a": Kid::Active}
+    2. Add(n = 9057, tag = "x") [LG-02]
+         total: 0 -> 9057
+         tags: {} -> {"x"}
+         amounts: {} -> {9057: 0}
+         owners: {} -> {"x": ""}
+         emit Logged(0, 9057), PersistState
+    3. StartReview [LG-08]
+         status: Open -> Review
+    4. Freeze(code = 7) [LG-09]
+         status: Review -> Frozen
+         emit PersistState
+OK: Ledger (9 rules verified consistent; 1 safety rule proved for all reachable states; 7 warnings)
+[exit 0]
+=== test/compile/paths/meter.orthos
+OK: Meter (4 rules verified consistent)
+[exit 0]
+=== test/compile/paths/refund_roles.orthos
+OK: Capture (7 rules verified consistent; 4 safety rules proved for all reachable states (captured:money, refunded:money, refunded:at-most:captured inductively; attempts:counter by Spacer))
+[exit 0]
+=== test/compile/paths/request.orthos
+note[missing-timeout] RQ-01: waiting state Charging (entered after emitting Charge) has no timeout handler: add a TimerFired or `timeout` event transition, or mark `waits indefinitely Charging`
+test/compile/paths/request.orthos:37: note[ignored-reply] RQ-06, RQ-01: reply ignored in Held: Expired, a reply to Charge (emitted by RQ-01), is only ever ignored there (RQ-06); make sure this is intended (counterexample below)
+  witness: status = Held
+  counterexample (3 steps from the initial state):
+    0. initial: status = Idle, attempts = 0
+    1. Start [RQ-01]
+         status: Idle -> Charging
+         attempts: 0 -> 1
+         emit Charge(1)
+    2. Hold [RQ-02]
+         status: Charging -> Held
+    3. Expired [ignored by RQ-06]
+         (no state change)
+OK: Request (6 rules verified consistent; 2 notes)
+[exit 0]
+=== test/compile/paths/retest.orthos
+OK: Retest (8 rules verified consistent; 1 safety rule proved for all reachable states)
+[exit 0]
+=== test/compile/paths/rollout.orthos
+test/compile/paths/rollout.orthos:24: warning[coverage-gap] RO-05: Promote in Canary is unhandled for some inputs (no guard of RO-05 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`
+  witness: min_ms = 0
+  counterexample (2 steps from the initial state):
+    config: floor_ms = 0, region = "eu"
+    0. initial: status = Dark, min_ms = 0, owner = "!0!"
+    1. Start(min = 0) [RO-03]
+         status: Dark -> Canary
+         owner: "!0!" -> "eu"
+         emit Notify("eu", 0)
+    2. Promote [unhandled: no rule matches]
+         (no state change)
+test/compile/paths/rollout.orthos:12: warning[deadlock] Live has no way out: no transition can fire in it, and the counterexample below reaches it; declare it `terminal` if the lifecycle ends there, or add a transition out of it
+  counterexample (2 steps from the initial state):
+    config: floor_ms = 0, region = ""
+    0. initial: status = Dark, min_ms = 0, owner = "!0!"
+    1. Start(min = 1) [RO-03]
+         status: Dark -> Canary
+         min_ms: 0 -> 1
+         owner: "!0!" -> ""
+         emit Notify("", 1)
+    2. Promote [RO-05]
+         status: Canary -> Live
+OK: Rollout (6 rules verified consistent; 2 safety rules proved for all reachable states; 2 warnings)
+[exit 0]
+=== test/compile/paths/rollout_policy.orthos
+OK: definitions file test/compile/paths/rollout_policy.orthos (1 constant, 1 predicate)
+[exit 0]
+=== test/compile/paths/share.orthos
+test/compile/paths/share.orthos:22: warning[coverage-gap] SHR-03, SHR-04: Divide in Open is unhandled for some inputs (no guard of SHR-03, SHR-04 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`
+  witness: total = 26286, parts = 1, n = 1
+  counterexample (2 steps from the initial state):
+    0. initial: status = Open, total = 26286, parts = 0, taken = 0
+    1. Add [SHR-02]
+         parts: 0 -> 1
+    2. Divide(n = 1) [unhandled: no rule matches]
+         call portion(26286, 1) = 26287
+         (no state change)
+OK: Share (4 rules verified consistent; 1 safety rule proved for all reachable states; SHR-01 assuming portion's contract; 1 warning)
+[exit 0]
+=== test/compile/paths/status_invariant.orthos
+test/compile/paths/status_invariant.orthos:7: warning[deadlock] Live has no way out: no transition can fire in it, and the counterexample below reaches it; declare it `terminal` if the lifecycle ends there, or add a transition out of it
+  counterexample (1 step from the initial state):
+    0. initial: status = Draft, n = 0
+    1. Publish [DR-03]
+         status: Draft -> Live
+OK: Draftable (3 rules verified consistent; 2 safety rules proved for all reachable states; 1 warning)
+[exit 0]
+=== test/compile/paths/window.orthos
+test/compile/paths/window.orthos:10: warning[deadlock] Closed has no way out: no transition can fire in it, and the counterexample below reaches it; declare it `terminal` if the lifecycle ends there, or add a transition out of it
+  counterexample (1 step from the initial state):
+    0. initial: status = Open, floor = 0, min_ms = 0
+    1. Close [WIN-04]
+         status: Open -> Closed
+OK: Window (4 rules verified consistent; 1 safety rule proved for all reachable states; 1 warning)
+[exit 0]
+=== test/fixtures/exp01/escrow.orthos
+test/fixtures/exp01/escrow.orthos:54: error[effect-before-persist] ESC-11: ESC-11 emits ReserveFunds (command 1 of 3) before PersistState (command 2), which saves the state: a crash after the effect leaves the entity in the state before Fund, and Fund, delivered at least once, comes again, fires ESC-11 again and emits ReserveFunds a second time; the counterexample's last step fires ESC-11; emit PersistState first, before ReserveFunds, so that a redelivery finds the new state (commands after it must be safe to retry: give the receiver an idempotency key)
+  witness: status = Created, amount = 100, kyc_verified = true, deposit_amount = 100
+  counterexample (1 step from the initial state):
+    0. initial: status = Created, amount = 100, fee = 0, kyc_verified = true, dispute_open = false
+    1. Fund(deposit_amount = 100) [ESC-11]
+         status: Created -> Funded
+         emit ReserveFunds, PersistState, EmitAuditLog
+test/fixtures/exp01/escrow.orthos:59: error[effect-before-persist] ESC-12: ESC-12 emits TransferToSeller (command 1 of 3) before PersistState (command 2), which saves the state: a crash after the effect leaves the entity in the state before Release, and Release, delivered at least once, comes again, fires ESC-12 again and emits TransferToSeller a second time; the counterexample's last step fires ESC-12; emit PersistState first, before TransferToSeller, so that a redelivery finds the new state (commands after it must be safe to retry: give the receiver an idempotency key)
+  witness: status = Funded, kyc_verified = true, dispute_open = false, approval_code = 1
+  counterexample (2 steps from the initial state):
+    0. initial: status = Created, amount = 100, fee = 0, kyc_verified = true, dispute_open = false
+    1. Fund(deposit_amount = 100) [ESC-11]
+         status: Created -> Funded
+         emit ReserveFunds, PersistState, EmitAuditLog
+    2. Release(approval_code = 1) [ESC-12]
+         status: Funded -> Released
+         emit TransferToSeller, PersistState, EmitAuditLog
+test/fixtures/exp01/escrow.orthos:70: error[effect-before-persist] ESC-14: ESC-14 emits RefundBuyer (command 1 of 3) before PersistState (command 2), which saves the state: a crash after the effect leaves the entity in the state before ResolveRefund, and ResolveRefund, delivered at least once, comes again, fires ESC-14 again and emits RefundBuyer a second time; the counterexample's last step fires ESC-14; emit PersistState first, before RefundBuyer, so that a redelivery finds the new state (commands after it must be safe to retry: give the receiver an idempotency key)
+  witness: status = Disputed, dispute_open = true, arbitrator_id = 1
+  counterexample (3 steps from the initial state):
+    0. initial: status = Created, amount = 100, fee = 0, kyc_verified = true, dispute_open = false
+    1. Fund(deposit_amount = 100) [ESC-11]
+         status: Created -> Funded
+         emit ReserveFunds, PersistState, EmitAuditLog
+    2. OpenDispute [ESC-13]
+         status: Funded -> Disputed
+         dispute_open: false -> true
+         emit NotifyDispute, PersistState, EmitAuditLog
+    3. ResolveRefund(arbitrator_id = 1) [ESC-14]
+         status: Disputed -> Refunded
+         dispute_open: true -> false
+         emit RefundBuyer, PersistState, EmitAuditLog
+test/fixtures/exp01/escrow.orthos:54: warning[coverage-gap] ESC-11: Fund in Created is unhandled for some inputs (no guard of ESC-11 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`
+  witness: amount = 100, kyc_verified = false, deposit_amount = 6
+  counterexample (1 step from the initial state):
+    0. initial: status = Created, amount = 100, fee = 0, kyc_verified = false, dispute_open = false
+    1. Fund(deposit_amount = 6) [unhandled: no rule matches]
+         (no state change)
+test/fixtures/exp01/escrow.orthos:59: warning[coverage-gap] ESC-12: Release in Funded is unhandled for some inputs (no guard of ESC-12 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`
+  witness: kyc_verified = true, dispute_open = false, approval_code = 0
+  counterexample (2 steps from the initial state):
+    0. initial: status = Created, amount = 100, fee = 0, kyc_verified = true, dispute_open = false
+    1. Fund(deposit_amount = 100) [ESC-11]
+         status: Created -> Funded
+         emit ReserveFunds, PersistState, EmitAuditLog
+    2. Release(approval_code = 0) [unhandled: no rule matches]
+         (no state change)
+test/fixtures/exp01/escrow.orthos:70: warning[coverage-gap] ESC-14: ResolveRefund in Disputed is unhandled for some inputs (no guard of ESC-14 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`
+  witness: dispute_open = true, arbitrator_id = 0
+  counterexample (3 steps from the initial state):
+    0. initial: status = Created, amount = 100, fee = 0, kyc_verified = true, dispute_open = false
+    1. Fund(deposit_amount = 100) [ESC-11]
+         status: Created -> Funded
+         emit ReserveFunds, PersistState, EmitAuditLog
+    2. OpenDispute [ESC-13]
+         status: Funded -> Disputed
+         dispute_open: false -> true
+         emit NotifyDispute, PersistState, EmitAuditLog
+    3. ResolveRefund(arbitrator_id = 0) [unhandled: no rule matches]
+         (no state change)
+test/fixtures/exp01/escrow.orthos:18: warning[deadlock] Released has no way out: no transition can fire in it, and the counterexample below reaches it; declare it `terminal` if the lifecycle ends there, or add a transition out of it
+  counterexample (2 steps from the initial state):
+    0. initial: status = Created, amount = 100, fee = 0, kyc_verified = true, dispute_open = false
+    1. Fund(deposit_amount = 100) [ESC-11]
+         status: Created -> Funded
+         emit ReserveFunds, PersistState, EmitAuditLog
+    2. Release(approval_code = 1) [ESC-12]
+         status: Funded -> Released
+         emit TransferToSeller, PersistState, EmitAuditLog
+test/fixtures/exp01/escrow.orthos:18: warning[deadlock] Refunded has no way out: no transition can fire in it, and the counterexample below reaches it; declare it `terminal` if the lifecycle ends there, or add a transition out of it
+  counterexample (3 steps from the initial state):
+    0. initial: status = Created, amount = 100, fee = 0, kyc_verified = true, dispute_open = false
+    1. Fund(deposit_amount = 100) [ESC-11]
+         status: Created -> Funded
+         emit ReserveFunds, PersistState, EmitAuditLog
+    2. OpenDispute [ESC-13]
+         status: Funded -> Disputed
+         dispute_open: false -> true
+         emit NotifyDispute, PersistState, EmitAuditLog
+    3. ResolveRefund(arbitrator_id = 1) [ESC-14]
+         status: Disputed -> Refunded
+         dispute_open: true -> false
+         emit RefundBuyer, PersistState, EmitAuditLog
+test/fixtures/exp01/escrow.orthos:18: warning[deadlock] Cancelled has no way out: no transition can fire in it, and the counterexample below reaches it; declare it `terminal` if the lifecycle ends there, or add a transition out of it
+  counterexample (1 step from the initial state):
+    0. initial: status = Created, amount = 100, fee = 0, kyc_verified = false, dispute_open = false
+    1. Cancel [ESC-15]
+         status: Created -> Cancelled
+         emit PersistState, EmitAuditLog
+test/fixtures/exp01/escrow.orthos:64: note[coverage-gap] ESC-13: OpenDispute in Funded is unhandled for some inputs (no guard of ESC-13 holds), but only in states not reached within 8 steps (witness is such a state)
+  witness: dispute_open = true
+test/fixtures/exp01/escrow.orthos: 3 errors, 6 warnings
+[exit 1]
+=== test/fixtures/exp01/shipment.orthos
+test/fixtures/exp01/shipment.orthos:44: warning[coverage-gap] SHP-07: GenerateLabel in PendingLabel is unhandled for some inputs (no guard of SHP-07 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`
+  witness: carrier_name = "", tracking = "!0!"
+  counterexample (1 step from the initial state):
+    0. initial: status = PendingLabel, carrier = "", tracking_number = "", delivery_attempts = 0
+    1. GenerateLabel(carrier_name = "", tracking = "!0!") [unhandled: no rule matches]
+         (no state change)
+test/fixtures/exp01/shipment.orthos:66: warning[coverage-gap] SHP-11: RetryDelivery in DeliveryFailed is unhandled for some inputs (no guard of SHP-11 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`
+  witness: carrier = "BF", tracking_number = "A", delivery_attempts = 3
+  counterexample (8 steps from the initial state):
+    0. initial: status = PendingLabel, carrier = "", tracking_number = "", delivery_attempts = 0
+    1. GenerateLabel(carrier_name = "BF", tracking = "A") [SHP-07]
+         status: PendingLabel -> LabelCreated
+         carrier: "" -> "BF"
+         tracking_number: "" -> "A"
+         emit PrintShippingLabel("BF", "A")
+    2. HandOffToCarrier [SHP-08]
+         status: LabelCreated -> InTransit
+         emit DispatchCarrier("BF", "A")
+    3. DeliveryAttemptFailed [SHP-10]
+         status: InTransit -> DeliveryFailed
+         delivery_attempts: 0 -> 1
+         emit ScheduleRedelivery("A")
+    4. RetryDelivery [SHP-11]
+         status: DeliveryFailed -> InTransit
+         emit DispatchCarrier("BF", "A")
+    5. DeliveryAttemptFailed [SHP-10]
+         status: InTransit -> DeliveryFailed
+         delivery_attempts: 1 -> 2
+         emit ScheduleRedelivery("A")
+    6. RetryDelivery [SHP-11]
+         status: DeliveryFailed -> InTransit
+         emit DispatchCarrier("BF", "A")
+    7. DeliveryAttemptFailed [SHP-10]
+         status: InTransit -> DeliveryFailed
+         delivery_attempts: 2 -> 3
+         emit ScheduleRedelivery("A")
+    8. RetryDelivery [unhandled: no rule matches]
+         (no state change)
+test/fixtures/exp01/shipment.orthos:71: warning[coverage-gap] SHP-12: ReturnToSender in DeliveryFailed is unhandled for some inputs (no guard of SHP-12 holds), as the last step of the counterexample below shows; such inputs change nothing and emit nothing: handle them, or declare them with `shall reject with` or `shall ignore because`
+  witness: delivery_attempts = 1
+  counterexample (4 steps from the initial state):
+    0. initial: status = PendingLabel, carrier = "", tracking_number = "", delivery_attempts = 0
+    1. GenerateLabel(carrier_name = "B", tracking = "A") [SHP-07]
+         status: PendingLabel -> LabelCreated
+         carrier: "" -> "B"
+         tracking_number: "" -> "A"
+         emit PrintShippingLabel("B", "A")
+    2. HandOffToCarrier [SHP-08]
+         status: LabelCreated -> InTransit
+         emit DispatchCarrier("B", "A")
+    3. DeliveryAttemptFailed [SHP-10]
+         status: InTransit -> DeliveryFailed
+         delivery_attempts: 0 -> 1
+         emit ScheduleRedelivery("A")
+    4. ReturnToSender [unhandled: no rule matches]
+         (no state change)
+test/fixtures/exp01/shipment.orthos:18: warning[deadlock] Delivered has no way out: no transition can fire in it, and the counterexample below reaches it; declare it `terminal` if the lifecycle ends there, or add a transition out of it
+  counterexample (3 steps from the initial state):
+    0. initial: status = PendingLabel, carrier = "", tracking_number = "", delivery_attempts = 0
+    1. GenerateLabel(carrier_name = "B", tracking = "A") [SHP-07]
+         status: PendingLabel -> LabelCreated
+         carrier: "" -> "B"
+         tracking_number: "" -> "A"
+         emit PrintShippingLabel("B", "A")
+    2. HandOffToCarrier [SHP-08]
+         status: LabelCreated -> InTransit
+         emit DispatchCarrier("B", "A")
+    3. ConfirmDelivery [SHP-09]
+         status: InTransit -> Delivered
+         emit NotifyDelivered("A")
+test/fixtures/exp01/shipment.orthos:18: warning[deadlock] Returned has no way out: no transition can fire in it, and the counterexample below reaches it; declare it `terminal` if the lifecycle ends there, or add a transition out of it
+  counterexample (8 steps from the initial state):
+    0. initial: status = PendingLabel, carrier = "", tracking_number = "", delivery_attempts = 0
+    1. GenerateLabel(carrier_name = "BE", tracking = "A") [SHP-07]
+         status: PendingLabel -> LabelCreated
+         carrier: "" -> "BE"
+         tracking_number: "" -> "A"
+         emit PrintShippingLabel("BE", "A")
+    2. HandOffToCarrier [SHP-08]
+         status: LabelCreated -> InTransit
+         emit DispatchCarrier("BE", "A")
+    3. DeliveryAttemptFailed [SHP-10]
+         status: InTransit -> DeliveryFailed
+         delivery_attempts: 0 -> 1
+         emit ScheduleRedelivery("A")
+    4. RetryDelivery [SHP-11]
+         status: DeliveryFailed -> InTransit
+         emit DispatchCarrier("BE", "A")
+    5. DeliveryAttemptFailed [SHP-10]
+         status: InTransit -> DeliveryFailed
+         delivery_attempts: 1 -> 2
+         emit ScheduleRedelivery("A")
+    6. RetryDelivery [SHP-11]
+         status: DeliveryFailed -> InTransit
+         emit DispatchCarrier("BE", "A")
+    7. DeliveryAttemptFailed [SHP-10]
+         status: InTransit -> DeliveryFailed
+         delivery_attempts: 2 -> 3
+         emit ScheduleRedelivery("A")
+    8. ReturnToSender [SHP-12]
+         status: DeliveryFailed -> Returned
+         emit InitiateCarrierReturn("A")
+test/fixtures/exp01/shipment.orthos:60: note[coverage-gap] SHP-10: DeliveryAttemptFailed in InTransit is unhandled for some inputs (no guard of SHP-10 holds), but only in states not reached within 8 steps (witness is such a state)
+  witness: delivery_attempts = 3
+OK: Shipment (12 rules verified consistent; 6 safety rules proved for all reachable states; 5 warnings; 1 note)
+[exit 0]

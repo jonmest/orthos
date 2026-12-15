@@ -1,0 +1,3 @@
+(library
+ (name migrate)
+ (libraries ears smt lint z3))

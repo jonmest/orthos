@@ -1,0 +1,18 @@
+# Snapshot keys (glob patterns) whose output depends on solver timing and is
+# therefore skipped by scripts/snapshot.sh. Keep this list as short as possible.
+# Z3 picks different counterexamples from run to run (checked 2026-12-09).
+*_harden_--only_questions
+# BMC on this fixture hits its 10s wall-clock budget, so its findings (which gen,
+# review and report also print) depend on load.
+test_fixtures_exp01_order_saga.orthos_lint*
+test_fixtures_exp01_order_saga.orthos_gen_*
+test_fixtures_exp01_order_saga.orthos_doc_--as_review
+test_fixtures_exp01_order_saga.orthos_doc_--as_assurance
+# Z3 picks different values for this example's counterexample paths (checked 2026-12-11).
+examples_order_saga_order_saga.orthos_lint*
+examples_order_saga_order_saga.orthos_gen_*
+examples_order_saga_order_saga.orthos_harden_--only_mutants
+examples_order_saga_order_saga.orthos_doc_--as_review
+examples_order_saga_order_saga.orthos_doc_--as_assurance
+# The first counterexample mutate shows for this fixture depends on load (checked 2026-12-11).
+test_compile_paths_ledger.orthos_harden_--only_mutants

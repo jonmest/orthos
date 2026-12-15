@@ -1,0 +1,104 @@
+; Behaviour snapshot: each command's output over every spec,
+; diffed against the committed .expected file. After an intended change, run
+; `dune test` then `dune promote` and review the diff like any other.
+
+(rule
+ (deps
+  golden.sh
+  %{project_root}/scripts/snapshot.unstable
+  (glob_files_rec %{project_root}/examples/*.{orthos,system,scenarios})
+  (glob_files %{project_root}/test/compile/paths/*)
+  (glob_files %{project_root}/test/fixtures/exp01/*))
+ (action
+  (with-stdout-to
+   lint.out
+   (chdir
+    %{project_root}
+    (run bash %{dep:golden.sh} %{exe:../../bin/main.exe} lint)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff lint.expected lint.out)))
+
+(rule
+ (deps
+  golden.sh
+  %{project_root}/scripts/snapshot.unstable
+  (glob_files_rec %{project_root}/examples/*.{orthos,system,scenarios})
+  (glob_files %{project_root}/test/compile/paths/*)
+  (glob_files %{project_root}/test/fixtures/exp01/*))
+ (action
+  (with-stdout-to
+   lint-json.out
+   (chdir
+    %{project_root}
+    (run bash %{dep:golden.sh} %{exe:../../bin/main.exe} lint --format json)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff lint-json.expected lint-json.out)))
+
+(rule
+ (deps
+  golden.sh
+  %{project_root}/scripts/snapshot.unstable
+  (glob_files_rec %{project_root}/examples/*.{orthos,system,scenarios})
+  (glob_files %{project_root}/test/compile/paths/*)
+  (glob_files %{project_root}/test/fixtures/exp01/*))
+ (action
+  (with-stdout-to
+   doc.out
+   (chdir
+    %{project_root}
+    (run bash %{dep:golden.sh} %{exe:../../bin/main.exe} doc)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff doc.expected doc.out)))
+
+(rule
+ (deps
+  golden.sh
+  %{project_root}/scripts/snapshot.unstable
+  (glob_files_rec %{project_root}/examples/*.{orthos,system,scenarios})
+  (glob_files %{project_root}/test/compile/paths/*)
+  (glob_files %{project_root}/test/fixtures/exp01/*))
+ (action
+  (with-stdout-to
+   report.out
+   (chdir
+    %{project_root}
+    (run bash %{dep:golden.sh} %{exe:../../bin/main.exe} doc --as assurance)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff report.expected report.out)))
+
+(rule
+ (deps
+  golden.sh
+  %{project_root}/scripts/snapshot.unstable
+  (glob_files_rec %{project_root}/examples/*.{orthos,system,scenarios})
+  (glob_files %{project_root}/test/compile/paths/*)
+  (glob_files %{project_root}/test/fixtures/exp01/*))
+ (action
+  (with-stdout-to
+   simplify.out
+   (chdir
+    %{project_root}
+    (run
+     bash
+     %{dep:golden.sh}
+     %{exe:../../bin/main.exe}
+     harden
+     --only
+     simplify)))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff simplify.expected simplify.out)))

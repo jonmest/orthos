@@ -1,0 +1,23 @@
+// A payment that keeps the totals of its refunds: what has been refunded
+// and how many times. The refunds themselves are members of their own
+// (refund.orthos); refunds.system proves the totals right.
+domain Payment {
+  entity Payment { captured: Int, refunded: Int, refund_count: Int }
+  states { Open }
+  initial Open where captured == 0 and refunded == 0 and refund_count == 0
+  events { Capture(amount: Int), Refunded(amount: Int) }
+  commands { }
+}
+
+[P-01] Every Payment shall have refunded >= 0 and refunded <= captured.
+[P-02] Every Payment shall have refund_count >= 0 and refund_count <= 10.
+[P-10] When Capture(amount) occurs, if amount > 0,
+       the system shall stay and set captured = captured + amount.
+[P-11] When Capture(amount) occurs, if amount <= 0,
+       the system shall reject with "nothing to capture".
+[P-12] When Refunded(amount) occurs,
+       if amount > 0 and refunded + amount <= captured and refund_count < 10,
+       the system shall stay and set refunded = refunded + amount, refund_count = refund_count + 1.
+[P-13] When Refunded(amount) occurs,
+       if amount <= 0 or refunded + amount > captured or refund_count >= 10,
+       the system shall reject with "over the capture or the refund limit".

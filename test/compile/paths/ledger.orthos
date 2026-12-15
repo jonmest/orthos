@@ -1,0 +1,70 @@
+// Bounded model checking reports paths (a deadlock and coverage gaps) that
+// touch params, Sets, Int- and String-keyed Maps and a sub-machine Map; the
+// compile harness replays them through the generated step function.
+
+import "./kid.orthos" as Kid
+
+domain Ledger {
+  entity Ledger {
+    total: Int,
+    note: String,
+    tags: Set<String>,
+    amounts: Map<Int, Int>,
+    owners: Map<String, String>,
+    kids: Map<String, Kid>
+  }
+  states { Open, Review, Frozen }
+  initial Open where total == 0 and note == ""
+  events {
+    Add(n: Int, tag: String),
+    Tag(tag: String),
+    Untag(tag: String),
+    Spawn(k: String),
+    StartReview,
+    Freeze(code: Int)
+  }
+  commands { Logged(total: Int, n: Int), Flagged(tag: String), PersistState }
+}
+
+[LG-01] Every Ledger shall have total >= 0.
+
+[LG-02] When Add(n: Int, tag: String) occurs,
+        if status == Open and n > 0 and tag != "",
+        the system shall stay in Open
+        and set total = total + n, tags = add(tags, tag),
+                amounts = put(amounts, n, total), owners = put(owners, tag, note)
+        and emit Logged(total, n), PersistState.
+
+[LG-03] When Add(n: Int, tag: String) occurs,
+        if status == Open and n <= 0,
+        the system shall reject with "amounts are positive".
+
+[LG-04] When Tag(tag: String) occurs,
+        if status == Open and tag in tags,
+        the system shall ignore because "already tagged".
+
+[LG-05] When Tag(tag: String) occurs,
+        if status == Open and not (tag in tags) and tag != "",
+        the system shall stay in Open
+        and set tags = add(tags, tag), note = tag
+        and emit Flagged(tag).
+
+[LG-06] When Untag(tag: String) occurs,
+        if status == Open and tag in tags and tag != "x",
+        the system shall stay in Open
+        and set tags = remove(tags, tag).
+
+[LG-07] When Spawn(k: String) occurs,
+        if status == Open and k != "",
+        the system shall stay in Open
+        and set kids = set_status(kids, k, Kid::Active).
+
+[LG-08] When StartReview() occurs,
+        if status == Open and total > 2 and "x" in tags and "a" in kids
+           and kids["a"]->status == Kid::Active,
+        the system shall transition to Review.
+
+[LG-09] When Freeze(code: Int) occurs,
+        if status == Review and code == 7,
+        the system shall transition to Frozen
+        and emit PersistState.

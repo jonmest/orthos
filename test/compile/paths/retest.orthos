@@ -1,0 +1,34 @@
+// Guards that test the status again after it is known: inside one guard
+// (through a predicate), after an earlier rule returned on a bare status
+// test, and next to a payload read. TypeScript narrows the state on a
+// status test, so the generated code must not let a second test compare
+// a narrowed status (a "no overlap" compile error).
+
+domain Retest {
+  entity Retest { n: Int }
+  states { Idle, Busy { job: String }, Done }
+  initial Idle where n == 0
+  terminal Done
+  events { Start(j: String), Finish, Poke }
+  commands { }
+  define open() = status != Done
+}
+
+[RT-01] While in Busy, Retest shall have job != "".
+
+[RT-10] When Start(j) occurs, if status == Idle and open() and j != "",
+        the system shall transition to Busy and set job = j.
+[RT-11] When Start(j) occurs, if status == Idle and j == "",
+        the system shall reject with "a job needs a name".
+[RT-12] When Start(j) occurs, if status != Idle,
+        the system shall reject with "already started".
+
+[RT-20] When Finish occurs, if status == Busy and job != "" and (status == Busy or n > 0),
+        the system shall transition to Done.
+[RT-21] When Finish occurs, if status == Idle or status == Done,
+        the system shall ignore because "nothing to finish".
+
+[RT-30] When Poke occurs, if status == Done,
+        the system shall ignore because "done".
+[RT-31] When Poke occurs, if status != Done,
+        the system shall stay and set n = n + 1.

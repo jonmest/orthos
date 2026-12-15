@@ -1,0 +1,3 @@
+(library
+ (name lint)
+ (libraries ears smt unix z3))

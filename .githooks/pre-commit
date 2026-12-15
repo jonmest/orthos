@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Rejects a commit that breaks the mechanical rules in docs/STYLE.md:
+# formatting (`dune build @fmt`) and size budgets (scripts/size_budget.sh).
+# Enable once per clone with `just hooks`. Checks the working tree, so
+# stage everything you mean to commit; bypass in an emergency with --no-verify.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+command -v opam >/dev/null && eval "$(opam env)"
+
+if ! dune build @fmt 2>/dev/null; then
+  echo "pre-commit: formatting differs from ocamlformat; run 'just fmt' and re-stage." >&2
+  exit 1
+fi
+scripts/size_budget.sh

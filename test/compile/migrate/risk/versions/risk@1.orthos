@@ -1,0 +1,16 @@
+// Frozen by `orthos version freeze`: Risk version 1.
+// Do not edit: migrations from this version check that it has this hash.
+// hash: sha256:8e58875c128e2a1f8be3c8c36ec857ba17ba691f5666dd6a3bade7b89b69636f
+domain Risk {
+  version 1
+  entity Risk {
+    amount: Int
+  }
+  states { Open, Closed }
+  initial Open where amount >= 0
+  events { Close }
+  commands { }
+}
+
+[R-01] Every Risk shall have amount >= 0.
+[R-02] When Close occurs, if status == Open, the system shall transition to Closed.

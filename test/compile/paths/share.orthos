@@ -1,0 +1,27 @@
+// A guard that calls a pure function: lint reports a path to a Divide the
+// spec does not handle, on which the solver picks a result the ensures
+// allows, above the total. Replaying it through the generated step with
+// the results the path records must give the same outcomes.
+
+domain Share {
+  entity Share { total: Int, parts: Int, taken: Int }
+  states { Open, Split }
+  initial Open where total > 0 and parts == 0 and taken == 0
+  terminal Split
+  events { Add, Divide(n: Int) }
+  commands { Pay(amount: Int) }
+
+  // One part of the total, when it is split in n
+  pure fn portion(total: Int, n: Int) -> Int
+    requires n > 0
+    ensures 0 <= result
+}
+
+[SHR-01] Every Share shall have 0 <= taken and taken <= total.
+[SHR-02] When Add occurs, if status == Open, the system shall stay and set parts = parts + 1.
+[SHR-03] When Divide(n) occurs, if status == Open and n == parts and n > 0 and portion(total, n) <= total,
+         the system shall transition to Split
+         and set taken = portion(total, n)
+         and emit Pay(portion(total, n)).
+[SHR-04] When Divide(n) occurs, if status == Open and (n != parts or n <= 0),
+         the system shall reject with "split in as many parts as were added".

@@ -1,0 +1,27 @@
+// Configuration values (F-23) and a shared definition (F-19). Live has no
+// way out, so lint reports a path to it whose start fixes the
+// configuration: the replay passes it through `configure`.
+import "./rollout_policy.orthos" as policy
+
+domain Rollout {
+  const DEFAULT_REGION: String = "eu"
+  config floor_ms: Int where floor_ms >= 0 and floor_ms <= policy::MAX_MS
+  config region: String
+  entity Rollout { min_ms: Int, owner: String }
+  states { Dark, Canary, Live }
+  initial Dark where min_ms == 0
+  events { Start(min: Int), Promote, Stop }
+  commands { Notify(region: String, min: Int) }
+}
+
+[RO-01] Every Rollout shall have min_ms >= 0.
+[RO-02] While in Canary, Rollout shall have min_ms >= floor_ms.
+[RO-03] When Start(min) occurs, if status == Dark and policy::within(min, floor_ms),
+        the system shall transition to Canary and set min_ms = min, owner = region
+        and emit Notify(region, min).
+[RO-04] When Start(min) occurs, if status == Dark and not policy::within(min, floor_ms),
+        the system shall reject with "outside the canary window".
+[RO-05] When Promote occurs, if status == Canary and (region != DEFAULT_REGION or min_ms > 0),
+        the system shall transition to Live.
+[RO-06] When Stop occurs, if status == Canary,
+        the system shall transition to Dark and set min_ms = 0.

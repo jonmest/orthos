@@ -1,0 +1,48 @@
+// Payments and their refunds. Issuing a refund creates it and updates its
+// payment's totals in one step (PS-20): the payment keeps counters, and the
+// invariants below prove that they are what they count, and that they stay
+// within the capture and the limit, for any number of payments and refunds.
+
+system Refunds
+
+import "./payment.orthos" as Payment
+import "./refund.orthos" as Refund
+
+many payments: Payment by String
+many refunds:  Refund by String on payments via payment
+
+events {
+  Pay(p: String),
+  Capture(p: String, amount: Int),
+  IssueRefund(id: String, p: String, amount: Int)
+}
+
+[PS-10] When Pay(p) occurs, if not (p in payments), the system shall create payments[p].
+
+[PS-11] When Capture(p, amount) occurs, if p in payments,
+        the system shall step payments[p] with Capture(amount).
+
+// The refund and its payment's totals change together, or not at all
+[PS-20] When IssueRefund(id, p, amount) occurs, if p in payments and not (id in refunds)
+        and amount <= payments[p].captured - payments[p].refunded,
+        the system shall create refunds[id] on p and step it with Issue(p, amount)
+        and step payments[p] with Refunded(amount).
+
+[PS-21] When IssueRefund(id, p, amount) occurs, if not (p in payments) or id in refunds,
+        the system shall reject with "no such payment, or the refund exists".
+
+// What is left of the capture is checked here, so the refusal has its own
+// reason instead of the payment refusing the whole step
+[PS-22] When IssueRefund(id, p, amount) occurs, if p in payments and not (id in refunds)
+        and amount > payments[p].captured - payments[p].refunded,
+        the system shall reject with "over what is left of the capture".
+
+// Bookkeeping: a payment's totals are its refunds'
+[PS-90] Every p in payments shall have p.refunded == sum(r in refunds on p, r.amount).
+[PS-91] Every p in payments shall have
+        p.refund_count == count(r in refunds on p where r.status == Refund::Issued).
+
+// Budgets: never more refunded than captured, nor more than 10 refunds
+[PS-92] Every p in payments shall have sum(r in refunds on p, r.amount) <= p.captured.
+[PS-93] Every p in payments shall have
+        count(r in refunds on p where r.status == Refund::Issued) <= 10.

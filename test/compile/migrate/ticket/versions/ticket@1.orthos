@@ -1,0 +1,19 @@
+// Frozen by `orthos version freeze`: Ticket version 1.
+// Do not edit: migrations from this version check that it has this hash.
+// hash: sha256:b40658994ed0976f5161185105991d2df37a3f3d559223f7bde1e07a83340701
+domain Ticket {
+  version 1
+  entity Ticket {
+    amount: Int
+  }
+  states {
+    Open,
+    Closed { note: String }
+  }
+  initial Open where amount >= 0
+  events { Close(text: String) }
+  commands { }
+}
+
+[T-01] Every Ticket shall have amount >= 0.
+[T-02] When Close(text) occurs, if status == Open, the system shall transition to Closed and set note = text.

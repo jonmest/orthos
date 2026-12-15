@@ -1,0 +1,35 @@
+// A prepaid subscription that refunds the unused part of its period when
+// it is cancelled. How much to refund (proration, rounding, fees) is a
+// calculation, not a lifecycle: it lives in the host as a pure function,
+// and the spec states only its contract. SUB-01 is proved from that
+// contract alone, so it holds for every implementation that meets it, and
+// the generated core checks the contract at every call.
+
+domain Subscription {
+  entity Subscription { paid: Int, period_days: Int, used_days: Int, refunded: Int }
+  states { Active, Cancelled, Closed }
+  initial Active where paid > 0 and period_days > 0 and used_days == 0 and refunded == 0
+  terminal Closed
+  events { UseDay, Cancel, Settle }
+  commands { PersistState persists, PayOut(amount: Int) irreversible }
+
+  // The share of [paid] to give back after [used_days] of [period_days]
+  pure fn refund(paid: Int, used_days: Int, period_days: Int) -> Int
+    requires 0 <= paid and period_days > 0 and 0 <= used_days and used_days <= period_days
+    ensures 0 <= result and result <= paid
+}
+
+// Never refund more than was paid, nor a negative amount
+[SUB-01] Every Subscription shall have 0 <= refunded and refunded <= paid.
+[SUB-02] Every Subscription shall have period_days > 0 and 0 <= used_days and used_days <= period_days.
+
+[SUB-03] When UseDay occurs, if status == Active and used_days < period_days,
+         the system shall stay and set used_days = used_days + 1.
+[SUB-04] When UseDay occurs, if status == Active and used_days == period_days,
+         the system shall reject with "the period is used up".
+[SUB-05] When Cancel occurs, if status == Active,
+         the system shall transition to Cancelled.
+[SUB-06] When Settle occurs, if status == Cancelled,
+         the system shall transition to Closed
+         and set refunded = refund(paid, used_days, period_days)
+         and emit PersistState, PayOut(refund(paid, used_days, period_days)).
